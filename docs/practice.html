@@ -1,0 +1,43 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Plexus • Unboxing Neuroanatomy</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1180px;padding:3vw;background:#081522;color:#ebf5ff;font:16px system-ui}header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}small,footer,a{color:#92afc8;font-size:13px}small{letter-spacing:2px;color:#62dfc3;font-weight:bold}h1{font:normal clamp(30px,4vw,48px) Georgia;margin:7px 0 16px}button{background:#152a40;color:inherit;border:1px solid #34516b;border-radius:10px;padding:12px 16px;cursor:pointer;font:bold 15px system-ui}button:hover,button.on{background:#83ecd2;color:#092431}nav{justify-content:start}section{margin:15px 0;border:1px solid #294057;background:radial-gradient(ellipse at center,#142e43,#0d1e30);border-radius:18px;overflow:hidden}#frame{overflow:auto}svg{width:100%;min-width:760px;display:block}text{fill:#e4edf6;font:bold 15px system-ui;text-anchor:middle}.head{font: bold 13px system-ui;letter-spacing:1px;fill:#8caecb}path{fill:none;stroke:#40627c;stroke-width:3}.lit{stroke:#64e6c1;stroke-width:5;stroke-dasharray:10 5;animation:run 1s linear infinite}@keyframes run{to{stroke-dashoffset:-30}}@media(prefers-reduced-motion:reduce){.lit{animation:none}}article{padding:20px;background:#112639;border-top:1px solid #325069}h2{font-size:20px;margin:0 0 12px}#choices{display:flex;flex-wrap:wrap;gap:8px}#msg{margin:12px 0 0;color:#add5ed;line-height:1.5}#bar{height:4px;background:#64e6c1;transition:width .4s}button:disabled{opacity:.5}footer{line-height:1.6}
+</style>
+<a href="./">← Tile puzzle</a><header><a target="_blank" rel="noopener" href="cards.html">Flashcards (100) ↗</a><div><small>UNBOXING NEUROANATOMY &nbsp; / &nbsp; 19.1</small><h1>The brachial plexus</h1></div><button onclick="start(mode)">↻ Restart round</button></header>
+<nav id="tabs"></nav>
+<section><div id="bar"></div><div id="frame"><svg viewBox="0 0 1060 356" id="map"></svg></div><article><h2 id="ask"></h2><div id="choices"></div><div id="msg" aria-live="polite"></div></article></section>
+<footer><span>Typical C5–T1 pattern · A = anterior, P = posterior · Crossings without nodes do not join.</span><a href="https://www.ncbi.nlm.nih.gov/books/NBK531473/" target="_blank" rel="noopener">Anatomy reference ↗</a></footer>
+<script>
+const $=x=>document.getElementById(x),names='C5|C6|C7|C8|T1|Upper|Middle|Lower|Upper A|Upper P|Middle A|Middle P|Lower A|Lower P|Lateral|Posterior|Medial|Musculocutaneous|Median|Axillary|Radial|Ulnar'.split('|'),
+parents=[[],[],[],[],[],[0,1],[2],[3,4],[5],[5],[6],[6],[7],[7],[8,10],[9,11,13],[12],[14],[14,16],[15],[15],[16]],
+layers=[[0,1,2,3,4],[5,6,7],[8,9,10,11,12,13],[14,15,16],[17,18,19,20,21]],titles=['Roots','Trunks','Divisions','Cords','Terminal nerves'],rounds=['Build','Side branches','Trace back','Free exploration'],
+side=[['Dorsal scapular',[0]],['Long thoracic',[0,1,2]],['Suprascapular',[5]],['Nerve to subclavius',[5]],['Lateral pectoral',[14]],['Medial pectoral',[16]],['Medial cutaneous nerve of arm',[16]],['Medial cutaneous nerve of forearm',[16]],['Upper subscapular',[15]],['Thoracodorsal',[15]],['Lower subscapular',[15]]],
+pos=names.map((n,i)=>{let k=layers.findIndex(a=>a.includes(i));return [[70,264,470,685,940][k],k===2?56+layers[k].indexOf(i)*53:65+layers[k].indexOf(i)*248/(layers[k].length-1),[42,65,69,68,104][k],k]}),
+shuffle=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]),join=a=>a.map(i=>names[i]).join(' + '),desc=i=>names[i]+(i>=5&&i<8?' trunk':i>=14&&i<17?' cord':''),
+routes=[[17,14],[18,14,16],[19,15],[20,15],[21,16]],
+tips=['Anterior rami run from C5 through T1 in order.','Pair the top two, leave C7 alone, pair the bottom two.','Each trunk splits into A above and P below.','Two upper anterior divisions unite laterally. All three posterior divisions unite. Lower A continues medially.','Lateral supplies musculocutaneous, medial supplies ulnar. Both contribute to median. Posterior supplies axillary and radial.']
+let mode,q,j,wrong,done,targetNode,review,correct,opts,info,marked
+function draw(hot=[],lit=[]){
+let s=titles.map((t,i)=>'<text class="head" x="'+pos[layers[i][0]][0]+'" y="23">'+layers[i].length+' '+t.toUpperCase()+'</text>').join('')
+for(let on of [false,true])parents.forEach((a,i)=>a.forEach(p=>{if((lit.includes(i)&&lit.includes(p))!==on)return;let [x,y,w]=pos[p],[u,v,r]=pos[i];x+=w;u-=r;let m=(x+u)/2;s+='<path class="'+(on?'lit':'')+'" d="M'+x+' '+y+' C'+m+' '+y+' '+m+' '+v+' '+u+' '+v+'"/>'}))
+pos.forEach(([x,y,w],i)=>{let h=hot.includes(i),l=lit.includes(i),hide=mode===0&&!done&&!review&&i>=targetNode; s+='<rect x="'+(x-w)+'" y="'+(y-19)+'" width="'+2*w+'" height="38" rx="10" fill="'+(h?'#ffcf77':l?'#15554f':'#14293e')+'" stroke="'+(h?'#ffdd91':l?'#70f3d0':'#385774')+'"/><text x="'+x+'" y="'+(y+5)+'" style="fill:'+(h?'#132233':hide?'#7392ab':'#edf7ff')+'">'+(hide?h?'?':'·':names[i])+'</text>'})
+$('map').innerHTML=s
+let f=$('frame');if(hot.length)f.scrollLeft=pos[hot[0]][0]*$('map').clientWidth/1060-f.clientWidth/2
+}
+function buttons(a,fn){$('choices').replaceChildren();a.forEach((v,i)=>{let b=document.createElement('button');b.textContent=v;b.onclick=()=>fn(v,b,i);$('choices').append(b)})}
+function start(m){mode=m;j=wrong=0;done=false;q=m===0?names.map((_,i)=>i):m===1?shuffle(side):m===2?shuffle(routes):[17];$('tabs').innerHTML=rounds.map((x,i)=>'<button class="'+(i===m?'on':'')+'" onclick="start('+i+')">'+(i+1)+' · '+x+'</button>').join('');play()}
+function play(){
+review=false;marked=false;$('bar').style.width=100*j/q.length+'%';$('msg').textContent=''
+if(j===q.length){done=true;draw([],names.map((_,i)=>i));$('ask').textContent=rounds[mode]+' complete · '+j+' solved · '+wrong+' retries';buttons(['Next · '+rounds[mode+1],'Replay'],(_,b,i)=>start(i?mode:mode+1));$('msg').textContent='Close your eyes and reconstruct the sequence. Five roots → three trunks → six divisions → three cords → five terminal nerves.';return}
+let t=q[j],prompt
+if(mode===0){targetNode=t;let k=pos[t][3];correct=names[t];opts=shuffle(layers[k].map(i=>names[i]));prompt='Name the highlighted '+['root','trunk','division','cord','nerve'][k]+'.';info=(t?parents[t].length?join(parents[t])+' → '+desc(t)+'. ':'':'')+tips[k];draw([t],[t,...parents[t]])}
+if(mode===1){draw();prompt='Where does the '+t[0].toLowerCase()+' nerve originate?';prompt=prompt.replace('arm nerve','arm').replace('nerve to subclavius nerve','nerve to subclavius');correct=t[1].map(desc).join(' + ');opts=['C5','C5 + C6 + C7','Upper trunk','Lateral cord','Medial cord','Posterior cord'];info=correct+' → '+t[0]+'. '+(t[1][0]===0?'These fibers branch before the trunks.':'This is a collateral branch.')}
+if(mode===2){targetNode=t[0];draw([targetNode]);prompt='Which cord or cords contribute to the '+names[targetNode].toLowerCase()+' nerve?';correct=join(t.slice(1));opts=shuffle(['Lateral','Posterior','Medial','Lateral + Medial','Lateral + Posterior']);info=names[targetNode]+' ← '+correct+'.'}
+if(mode===3){$('ask').textContent='Select a terminal nerve to light its upstream connections.';buttons(layers[4].map(i=>names[i]),(_,b,i)=>trace(17+i));trace(17);return}
+$('ask').textContent=(j+1)+' / '+q.length+'   ·   '+prompt
+$('msg').textContent=mode===0?'Follow the connections to the gold box.':mode===1?'Choose the usual branch point.':'Follow the lines from right to left.'
+buttons(opts,(v,b)=>{if(v!==correct){wrong++;b.disabled=true;b.textContent='× '+v;$('msg').textContent=mode===0?tips[pos[targetNode][3]]:mode===1?'Look at the highlighted origin.':'Check every incoming line.';if(mode===1)draw(t[1]);if(mode===2)draw([targetNode],t);return}
+review=true;if(mode===0){targetNode++;draw([t],[t,...parents[t]])}else if(mode===1)draw(t[1],t[1]);else trace(t[0])
+$('bar').style.width=100*(j+1)/q.length+'%';$('msg').textContent='✓ '+info;buttons([j+1===q.length?'Finish round':'Continue →'],()=>{j++;play()});$('choices').firstChild.focus({preventScroll:true})})}
+function trace(i){let seen=new Set;function walk(n){seen.add(n);parents[n].forEach(walk)}walk(i);draw([i],[...seen]);info=names[i]+' ← '+join(parents[i])+' cord'+(i===18?'s':'')+' ← '+join(parents[i].flatMap(n=>parents[n]))+'. Highlighted lines show bundle connections. Individual nerves carry selected fibers from these bundles.';$('msg').textContent=info}
+start(0)
+</script></html>

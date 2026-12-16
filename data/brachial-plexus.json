@@ -1,0 +1,337 @@
+{
+  "nodes": [
+    {
+      "id": "c5",
+      "label": "Cervical 5 (C5)",
+      "kind": "root"
+    },
+    {
+      "id": "c6",
+      "label": "Cervical 6 (C6)",
+      "kind": "root"
+    },
+    {
+      "id": "c7",
+      "label": "Cervical 7 (C7)",
+      "kind": "root"
+    },
+    {
+      "id": "c8",
+      "label": "Cervical 8 (C8)",
+      "kind": "root"
+    },
+    {
+      "id": "t1",
+      "label": "Thoracic 1 (T1)",
+      "kind": "root"
+    },
+    {
+      "id": "upper",
+      "label": "Upper trunk",
+      "kind": "trunk"
+    },
+    {
+      "id": "middle",
+      "label": "Middle trunk",
+      "kind": "trunk"
+    },
+    {
+      "id": "lower",
+      "label": "Lower trunk",
+      "kind": "trunk"
+    },
+    {
+      "id": "upper_ant",
+      "label": "Anterior division of upper trunk",
+      "kind": "division"
+    },
+    {
+      "id": "upper_post",
+      "label": "Posterior division of upper trunk",
+      "kind": "division"
+    },
+    {
+      "id": "middle_ant",
+      "label": "Anterior division of middle trunk",
+      "kind": "division"
+    },
+    {
+      "id": "middle_post",
+      "label": "Posterior division of middle trunk",
+      "kind": "division"
+    },
+    {
+      "id": "lower_ant",
+      "label": "Anterior division of lower trunk",
+      "kind": "division"
+    },
+    {
+      "id": "lower_post",
+      "label": "Posterior division of lower trunk",
+      "kind": "division"
+    },
+    {
+      "id": "lateral_cord",
+      "label": "Lateral cord",
+      "kind": "cord"
+    },
+    {
+      "id": "posterior_cord",
+      "label": "Posterior cord",
+      "kind": "cord"
+    },
+    {
+      "id": "medial_cord",
+      "label": "Medial cord",
+      "kind": "cord"
+    },
+    {
+      "id": "musculocutaneous",
+      "label": "Musculocutaneous nerve",
+      "kind": "terminal"
+    },
+    {
+      "id": "median",
+      "label": "Median nerve",
+      "kind": "terminal"
+    },
+    {
+      "id": "axillary",
+      "label": "Axillary nerve",
+      "kind": "terminal"
+    },
+    {
+      "id": "radial",
+      "label": "Radial nerve",
+      "kind": "terminal"
+    },
+    {
+      "id": "ulnar",
+      "label": "Ulnar nerve",
+      "kind": "terminal"
+    },
+    {
+      "id": "dorsal_scapular",
+      "label": "Dorsal scapular nerve",
+      "kind": "collateral"
+    },
+    {
+      "id": "long_thoracic",
+      "label": "Long thoracic nerve",
+      "kind": "collateral"
+    },
+    {
+      "id": "suprascapular",
+      "label": "Suprascapular nerve",
+      "kind": "collateral"
+    },
+    {
+      "id": "subclavius",
+      "label": "Nerve to subclavius",
+      "kind": "collateral"
+    },
+    {
+      "id": "lateral_pectoral",
+      "label": "Lateral pectoral nerve",
+      "kind": "collateral"
+    },
+    {
+      "id": "medial_pectoral",
+      "label": "Medial pectoral nerve",
+      "kind": "collateral"
+    },
+    {
+      "id": "medial_arm",
+      "label": "Medial cutaneous nerve of arm",
+      "kind": "collateral"
+    },
+    {
+      "id": "medial_forearm",
+      "label": "Medial cutaneous nerve of forearm",
+      "kind": "collateral"
+    },
+    {
+      "id": "upper_subscapular",
+      "label": "Upper subscapular nerve",
+      "kind": "collateral"
+    },
+    {
+      "id": "thoracodorsal",
+      "label": "Thoracodorsal nerve",
+      "kind": "collateral"
+    },
+    {
+      "id": "lower_subscapular",
+      "label": "Lower subscapular nerve",
+      "kind": "collateral"
+    }
+  ],
+  "edges": [
+    {
+      "source": "c5",
+      "target": "upper"
+    },
+    {
+      "source": "c6",
+      "target": "upper"
+    },
+    {
+      "source": "c7",
+      "target": "middle"
+    },
+    {
+      "source": "c8",
+      "target": "lower"
+    },
+    {
+      "source": "t1",
+      "target": "lower"
+    },
+    {
+      "source": "upper",
+      "target": "upper_ant"
+    },
+    {
+      "source": "upper",
+      "target": "upper_post"
+    },
+    {
+      "source": "middle",
+      "target": "middle_ant"
+    },
+    {
+      "source": "middle",
+      "target": "middle_post"
+    },
+    {
+      "source": "lower",
+      "target": "lower_ant"
+    },
+    {
+      "source": "lower",
+      "target": "lower_post"
+    },
+    {
+      "source": "upper_ant",
+      "target": "lateral_cord"
+    },
+    {
+      "source": "middle_ant",
+      "target": "lateral_cord"
+    },
+    {
+      "source": "upper_post",
+      "target": "posterior_cord"
+    },
+    {
+      "source": "middle_post",
+      "target": "posterior_cord"
+    },
+    {
+      "source": "lower_post",
+      "target": "posterior_cord"
+    },
+    {
+      "source": "lower_ant",
+      "target": "medial_cord"
+    },
+    {
+      "source": "lateral_cord",
+      "target": "musculocutaneous"
+    },
+    {
+      "source": "lateral_cord",
+      "target": "median"
+    },
+    {
+      "source": "medial_cord",
+      "target": "median"
+    },
+    {
+      "source": "posterior_cord",
+      "target": "axillary"
+    },
+    {
+      "source": "posterior_cord",
+      "target": "radial"
+    },
+    {
+      "source": "medial_cord",
+      "target": "ulnar"
+    },
+    {
+      "source": "c5",
+      "target": "dorsal_scapular"
+    },
+    {
+      "source": "c5",
+      "target": "long_thoracic"
+    },
+    {
+      "source": "c6",
+      "target": "long_thoracic"
+    },
+    {
+      "source": "c7",
+      "target": "long_thoracic"
+    },
+    {
+      "source": "upper",
+      "target": "suprascapular"
+    },
+    {
+      "source": "upper",
+      "target": "subclavius"
+    },
+    {
+      "source": "lateral_cord",
+      "target": "lateral_pectoral"
+    },
+    {
+      "source": "medial_cord",
+      "target": "medial_pectoral"
+    },
+    {
+      "source": "medial_cord",
+      "target": "medial_arm"
+    },
+    {
+      "source": "medial_cord",
+      "target": "medial_forearm"
+    },
+    {
+      "source": "posterior_cord",
+      "target": "upper_subscapular"
+    },
+    {
+      "source": "posterior_cord",
+      "target": "thoracodorsal"
+    },
+    {
+      "source": "posterior_cord",
+      "target": "lower_subscapular"
+    }
+  ],
+  "distractors": [
+    "Cervical 1 (C1)",
+    "Cervical 2 (C2)",
+    "Cervical 3 (C3)",
+    "Cervical 4 (C4)",
+    "Thoracic 2 (T2)",
+    "Thoracic 3 (T3)",
+    "Thoracic 4 (T4)",
+    "Thoracic 5 (T5)",
+    "Superior cord",
+    "Inferior cord",
+    "Medial division of upper trunk",
+    "Lateral division of upper trunk",
+    "Medial division of middle trunk",
+    "Lateral division of middle trunk",
+    "Medial division of lower trunk",
+    "Lateral division of lower trunk"
+  ],
+  "references": [
+    "https://www.ncbi.nlm.nih.gov/books/NBK531473/",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC7484503/"
+  ]
+}

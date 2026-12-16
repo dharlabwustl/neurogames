@@ -9,6 +9,8 @@ From this directory, run `python3 -m http.server 8000 --bind 127.0.0.1 --directo
 ## Project map
 
 - docs/index.html is the topic landing page for the workbook.
+- [Lumbosacral plexus](docs/lumbosacral-plexus.html) offers lumbar, sacral and combined builds and 21 browser-local flashcards. [Model](docs/ls-model.js) and [controls](docs/ls.js) work offline.
+- Scope: six major [lumbar](https://teachmeanatomy.info/lower-limb/nerves/lumbar-plexus/) and five [sacral](https://teachmeanatomy.info/lower-limb/nerves/sacral-plexus/) nerves, omitting T12 contributions and variants. The [lumbosacral trunk](https://www.ncbi.nlm.nih.gov/books/NBK539878/) represents a bundle, not uniform fiber distribution. Root cards specify contributions separately. Independent anatomy review pending.
 - docs/brachial-plexus.html contains the Brachial plexus practice menu.
 - docs/game.html contains the expanded puzzle with 11 collateral branches.
 - docs/core.html contains the 22-node version.

@@ -1,0 +1,243 @@
+const $ = id => document.getElementById(id)
+const main = document.querySelector('main')
+const mode = new URLSearchParams(location.search).get('mode')
+const titles = new Map([
+  ['lumbar','Build the lumbar plexus'], ['sacral','Build the sacral plexus'],
+  ['combined','Build the lumbosacral plexus'], ['cards','Lumbosacral flashcards']
+])
+const {labels, cards} = plexus
+function button(parent, name, action) {
+  const b = document.createElement('button')
+  b.textContent = name
+  b.onclick = action
+  parent.append(b)
+  return b
+}
+function shuffle(items) {
+  for (let i = items.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1))
+    ;[items[i], items[j]] = [items[j], items[i]]
+  }
+  return items
+}
+function deck() {
+  main.innerHTML = `<article><strong id="count"></strong>
+    <button id="flip"></button><div id="tools"></div>
+    <p id="save" role="status"></p></article>`
+  const key = 'neuroUnbox.ls.v1'
+  let pos = 0, known = new Set(), flipped = false
+  try {
+    const data = JSON.parse(localStorage.getItem(key))
+    if (data) {
+      known = new Set(data.known)
+      pos = Math.max(0, cards.findIndex(c => c[0] === data.id))
+    }
+  } catch {}
+  function show(step = 0) {
+    pos = (pos + step + cards.length) % cards.length
+    const [id, question, answer] = cards[pos]
+    $('count').textContent = 'Card ' + (pos+1) + ' / ' + cards.length + ' · ' + known.size + ' learned'
+    $('flip').textContent = flipped ? answer : question
+    mark.textContent = known.has(id) ? 'Review again' : 'Mark learned'
+    try {
+      localStorage.setItem(key, JSON.stringify({id, known:[...known]}))
+      $('save').textContent = 'Tap to flip or use Space. ← / → to navigate. Progress saved here.'
+    } catch { $('save').textContent = 'Tap to flip. Progress is temporary.' }
+  }
+  function move(n) { flipped = false; show(n) }
+  $('flip').onclick = () => { flipped = !flipped; show() }
+  button($('tools'), 'Previous', () => move(-1))
+  const mark = button($('tools'), 'Mark learned', () => {
+    const id = cards[pos][0]
+    if (known.has(id)) known.delete(id)
+    else known.add(id)
+    show()
+  })
+  button($('tools'), 'Next', () => move(1))
+  document.onkeydown = e => {
+    if (e.altKey || e.ctrlKey || e.metaKey) return
+    if (e.key === 'ArrowRight') move(1)
+    if (e.key === 'ArrowLeft') move(-1)
+    if (e.code === 'Space' && e.target === document.body) {
+      e.preventDefault()
+      $('flip').click()
+    }
+  }
+  show()
+}
+
+function game() {
+  document.body.className = 'play'
+  const model = plexus.build(mode)
+  const rows = mode === 'combined' ? 7 : 5
+  main.innerHTML = `<p>Choose a name, then a +. Connect each contributor to its target. Use ${model.ids.length} names; leave six unused. Selected branches only, without T12.</p>
+    <div id="tools"></div><p id="message" role="status"></p>
+    <div id="board"><div id="scroll"><div id="grid"></div></div>
+    <aside><strong id="count"></strong><div id="bank"></div></aside></div>
+    <p id="legend"></p><div id="lines"></div>`
+  const grid = $('grid')
+  const history = []
+  let cells = Array(rows*5).fill(null), edges = [], order = shuffle(model.bank)
+  let tool = 'Place', selected = null, study = false, checked = false
+  let scrollPosition = [0, 0]
+  const hints = {
+    Place:'Choose a name, then an empty spot.',
+    Connect:'Choose the origin, then the destination.',
+    'Move / swap':'Choose a structure, then another spot.',
+    Erase:'Choose a structure to remove it and its arrows.'
+  }
+  function change(nextCells, nextEdges) {
+    history.push({cells, edges})
+    cells = nextCells
+    edges = nextEdges
+    checked = false
+    selected = null
+    draw()
+  }
+  function act(i) {
+    const id = cells[i]
+    if (tool === 'Place') {
+      if (!selected || id) return draw('Choose a name and an empty spot.')
+      if (cells.filter(Boolean).length >= model.ids.length) return draw('Erase a structure before adding another.')
+      const next = cells.slice()
+      next[i] = selected
+      return change(next, edges)
+    }
+    if (!id && !(selected && tool === 'Move / swap')) return draw('Select a filled spot.')
+    if (tool === 'Erase') return change(cells.map(x => x === id ? null : x),
+      edges.filter(edge => !edge.split(':').includes(id)))
+    if (!selected) {
+      selected = id
+      return draw(labels[id] + ' → Choose ' + (tool === 'Connect' ? 'a destination.' : 'another spot.'))
+    }
+    if (selected === id) { selected = null; return draw() }
+    if (tool === 'Move / swap') {
+      const next = cells.slice()
+      next[cells.indexOf(selected)] = id
+      next[i] = selected
+      return change(next, edges)
+    }
+    const edge = selected + ':' + id
+    if (edges.includes(edge)) return draw('Already connected. Choose another destination.')
+    change(cells, [...edges, edge])
+  }
+  function solution() {
+    const layout = Array(55).fill(null)
+    const levels = model.ids.filter(id => /^[LS]\d$/.test(id)).sort()
+    levels.forEach((id,i) => layout[i*5] = id)
+    let branch = 0
+    for (const id of model.ids) {
+      if (id === 'trunk') layout[mode === 'combined' ? 22 : 2] = id
+      else if (!levels.includes(id)) layout[branch++*5+4] = id
+    }
+    return layout.slice(0, Math.max(levels.length, branch)*5)
+  }
+  const describe = edge => edge.split(':').map(id => labels[id]).join(' → ')
+  function feedback(result) {
+    const {wrong, missing, extra} = result
+    const edge = wrong[0]
+    let hint = ''
+    if (extra.length) hint = labels[extra[0]] + ' is outside this model. Erase it.'
+    else if (edge) {
+      const [a,b] = edge.split(':')
+      hint = model.edges.includes(b+':'+a) ? 'Reverse ' + describe(edge) :
+        describe(edge) + ' is not a direct connection here.'
+    }
+    if (missing.length && !extra.length) hint += ' Missing: ' + describe(missing[0])
+    return hint ? (edges.length-wrong.length)+' correct · '+wrong.length+' incorrect · '+missing.length+' missing. '+hint : 'Complete! All connections are correct.'
+  }
+  function draw(message) {
+    const slots = study ? solution() : cells
+    const links = study ? model.edges : edges
+    const result = plexus.grade(model, cells.filter(Boolean), edges)
+    $('message').textContent = study ? 'Answer · Select a structure to isolate its direct connections.' :
+      message || (checked ? feedback(result) : hints[tool])
+    $('tools').replaceChildren()
+    if (!study) {
+      for (const name of Object.keys(hints)) {
+        button($('tools'),name, () => {
+          tool = name
+          selected = null
+          draw(hints[name])
+        }).setAttribute('aria-pressed', tool === name)
+      }
+      button($('tools'),'Undo', () => {
+        ;({cells, edges} = history.pop())
+        selected = null
+        checked = false
+        draw()
+      }).disabled = !history.length
+      button($('tools'),'New puzzle', () => {
+        if (confirm('Clear your build and shuffle names?')) location.reload()
+      })
+      button($('tools'),'Check build', () => { checked = true; selected = null; draw() })
+    }
+    button($('tools'),study ? 'Resume puzzle' : 'Show answer', () => {
+      const viewport = $('scroll')
+      if (!study) scrollPosition = [viewport.scrollLeft, viewport.scrollTop]
+      study = !study
+      selected = null
+      draw()
+      viewport.scrollTo(...(study ? [0, 0] : scrollPosition))
+    })
+    $('bank').parentElement.hidden = study
+    $('board').style.gridTemplateColumns = study ? '100%' : ''
+    $('bank').replaceChildren()
+    $('count').textContent = cells.filter(Boolean).length+' / '+model.ids.length+' placed · '+edges.length+' arrows'
+    for (const id of order.filter(id => !cells.includes(id))) {
+      button($('bank'),labels[id], () => {
+        tool = 'Place'
+        selected = id
+        draw('Place '+labels[id]+' on a +.')
+      }).setAttribute('aria-pressed', selected === id)
+    }
+    $('lines').replaceChildren()
+    $('legend').textContent = !links.length ? '' : study ? 'Direct connections' : 'Select an arrow below to remove it.'
+    grid.style.height = slots.length/5*86+'px'
+    const point = i => [80+160*(i%5),43+86*Math.floor(i/5)]
+    let svg = '<svg aria-hidden="true" viewBox="0 0 800 '+slots.length/5*86+'" preserveAspectRatio="none">'
+    for (const edge of links) {
+      const pair = edge.split(':')
+      if (study && selected && !pair.includes(selected)) continue
+      const [a,b] = pair.map(id => slots.indexOf(id))
+      const [x,y] = point(a), [u,v] = point(b)
+      const dx = u-x, dy = v-y
+      const factor = 1/Math.max(Math.abs(dx)/74,Math.abs(dy)/31)
+      const bad = !study && checked && result.wrong.includes(edge)
+      const color = bad ? '#ff8686' : checked || study ? '#62dfc3' : '#ffdc95'
+      svg += `<g transform="translate(${u-dx*factor} ${v-dy*factor}) rotate(${Math.atan2(dy,dx)*180/Math.PI})">
+        <path d="M0 0 H${-Math.hypot(dx,dy)*(1-2*factor)}" stroke="${color}" stroke-width="2" stroke-dasharray="${bad?'5 3':'none'}"/>
+        <path d="M0 0 L-9 -5 V5 Z" fill="${color}"/></g>`
+      if (study) {
+        const line = document.createElement('div')
+        line.textContent = describe(edge)
+        $('lines').append(line)
+      } else button($('lines'), (checked ? bad ? 'Incorrect: ' : 'Correct: ' : '') + describe(edge)+' ×',
+        () => change(cells, edges.filter(e => e !== edge)))
+    }
+    grid.innerHTML = svg+'</svg>'
+    slots.forEach((id,i) => {
+      if (!id && study) return
+      const [x,y] = point(i)
+      const b = button(grid, labels[id] || '+', () => {
+        if (!study) return act(i)
+        selected = selected === id ? null : id
+        draw()
+      })
+      b.style.left = x/8+'%'
+      b.style.top = y+'px'
+      if (!id) {
+        b.className = 'empty'
+        b.setAttribute('aria-label','Empty spot '+(i+1))
+      } else b.setAttribute('aria-pressed',selected === id)
+    })
+  }
+  draw()
+}
+if (titles.has(mode)) {
+  $('back').href = 'lumbosacral-plexus.html'
+  $('back').textContent = '← Lumbosacral plexus'
+  document.title = document.querySelector('h1').textContent = titles.get(mode)
+  if (mode === 'cards') deck()
+  else game()
+}

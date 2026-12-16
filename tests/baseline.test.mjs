@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs'
 import {runInNewContext} from 'node:vm'
 const read=p=>readFileSync(p,'utf8')
 const {nodes,edges,distractors}=JSON.parse(read('data/brachial-plexus.json'))
-for (const [page,count,size] of [['index',33,36],['core',22,23]]) {
+for (const [page,count,size] of [['game',33,36],['core',22,23]]) {
  test(page+' graph and resume',()=>{
  const live=nodes.slice(0,count)
  const pairs=edges.filter(e=>live.some(n=>n.id===e.target)).map(e=>e.source+'>'+e.target)

@@ -8,7 +8,8 @@ From this directory, run `python3 -m http.server 8000 --bind 127.0.0.1 --directo
 
 ## Project map
 
-- docs/index.html is the landing page for the workbook.
+- docs/index.html is the topic landing page for the workbook.
+- docs/brachial-plexus.html contains the Brachial plexus practice menu.
 - docs/game.html contains the expanded puzzle with 11 collateral branches.
 - docs/core.html contains the 22-node version.
 - docs/tiles.html provides pre-drawn connections. docs/practice.html provides guided rounds.

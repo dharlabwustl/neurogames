@@ -6,12 +6,14 @@ usage() {
   cat <<'USAGE'
 Usage: ./create_github_repo.sh [--public|--private|--internal]
 
-Creates a GitHub repository named after the current directory and pushes the
-current directory to it. The default visibility is private.
+Creates a public GitHub repository named after the current directory, pushes
+the current directory to it, and enables GitHub Pages from the docs/ directory.
+The --private and --internal options are available, but GitHub Pages may
+require a paid GitHub plan for non-public repositories.
 USAGE
 }
 
-visibility="private"
+visibility="public"
 while (($# > 0)); do
   case "$1" in
     --public|--private|--internal)
@@ -68,4 +70,17 @@ gh repo create "$repo_name" \
   --remote=origin \
   --push
 
+branch="$(git branch --show-current)"
+pages_path="/"
+if [[ -d docs ]]; then
+  pages_path="/docs"
+fi
+
+printf 'Enabling GitHub Pages from %s on branch %s\n' "$pages_path" "$branch"
+gh api --method POST "repos/{owner}/$repo_name/pages" \
+  -f "source[branch]=$branch" \
+  -f "source[path]=$pages_path" >/dev/null
+
+pages_url="$(gh api "repos/{owner}/$repo_name/pages" --jq '.html_url')"
 printf 'Done: %s\n' "$(git remote get-url origin)"
+printf 'GitHub Pages: %s\n' "$pages_url"

@@ -8,7 +8,8 @@ From this directory, run `python3 -m http.server 8000 --bind 127.0.0.1 --directo
 
 ## Project map
 
-- docs/index.html contains the expanded puzzle with 11 collateral branches.
+- docs/index.html is the landing page for the workbook.
+- docs/game.html contains the expanded puzzle with 11 collateral branches.
 - docs/core.html contains the 22-node version.
 - docs/tiles.html provides pre-drawn connections. docs/practice.html provides guided rounds.
 - docs/cards.html contains 100 cards. Progress is local to the browser and origin. A new host will not inherit progress from the old one.

@@ -1,103 +1,81 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Plexus • Unboxing Neuroanatomy</title>
-<style>
-*{box-sizing:border-box}body{margin:auto;max-width:1180px;padding:3vw;background:#081522;color:#ebf5ff;font:16px system-ui}header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}small,footer,a{color:#92afc8;font-size:13px}small{letter-spacing:2px;color:#62dfc3;font-weight:bold}h1{font:normal clamp(30px,4vw,48px) Georgia;margin:7px 0 16px}button{background:#152a40;color:inherit;border:1px solid #34516b;border-radius:10px;padding:12px 16px;cursor:pointer;font:bold 15px system-ui}button:hover,button.on{background:#83ecd2;color:#092431}nav{justify-content:start}section{margin:15px 0;border:1px solid #294057;background:radial-gradient(ellipse at center,#142e43,#0d1e30);border-radius:18px;overflow:hidden}#frame{overflow:auto}svg{width:100%;min-width:760px;display:block}text{fill:#e4edf6;font:bold 15px system-ui;text-anchor:middle}.head{font: bold 13px system-ui;letter-spacing:1px;fill:#8caecb}path{fill:none;stroke:#40627c;stroke-width:3}.lit{stroke:#64e6c1;stroke-width:5;stroke-dasharray:10 5;animation:run 1s linear infinite}@keyframes run{to{stroke-dashoffset:-30}}@media(prefers-reduced-motion:reduce){.lit{animation:none}}article{padding:20px;background:#112639;border-top:1px solid #325069}h2{font-size:20px;margin:0 0 12px}#choices{display:flex;flex-wrap:wrap;gap:8px}#msg{margin:12px 0 0;color:#add5ed;line-height:1.5}#bar{height:4px;background:#64e6c1;transition:width .4s}button:disabled{opacity:.5}footer{line-height:1.6}
-body{padding:14px;max-width:1350px}h1{font-size:32px;margin:4px 0}button{padding:9px 12px;font-size:14px}#status{color:#92f1d5;font-weight:bold}main{display:grid;grid-template-columns:1fr 228px;gap:12px;margin:10px 0}#scroll{overflow:auto;border:1px solid #304963;border-radius:14px}#grid{min-width:960px;height:765px;position:relative;background:radial-gradient(#254059 1px,transparent 1px) 0 0/14px 14px}#grid svg{position:absolute;inset:0;height:100%;pointer-events:none}#grid path{stroke:#e7bb71;stroke-width:2.6;pointer-events:stroke;cursor:pointer}#grid path:hover{stroke:white;stroke-width:6}.node{position:absolute;transform:translate(-50%,-50%);width:13%;height:42px;padding:1px;font-size:13px;background:#173753;border:1px solid #75a7c7}.empty{width:34px;height:34px;background:#0c1d2c66;border:1px dashed #385570;color:#6484a4;border-radius:50%}.sel{background:#ffdc95!important;color:#082333}.missing{border:2px solid #ffad85}aside{padding:12px;background:#11253a;border-radius:15px}#bank{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}#bank button{font-size:13px;padding:6px 9px}nav{justify-content:start;margin-top:10px}#help{min-height:25px;margin-top:9px;color:#b9cee1}a{color:#93dccd}#grid .yes{stroke:#59ecca}#grid .no{stroke:#ff7878;stroke-dasharray:6 4}#grid .win{stroke-dasharray:10 4;animation:run 1s linear infinite}@media(max-width:1100px){main{display:block}aside{margin-top:8px}#grid{height:675px}}
-.note{font-size:14px;color:#b4ccd9;margin-top:6px}#grid .node:not(.empty){font-size:12px;line-height:1.06;overflow-wrap:anywhere;padding:0 2px}aside{max-height:765px;overflow:auto}#bank button{font-size:13px;padding:6px;text-align:left}aside small{letter-spacing:1px}main{grid-template-columns:minmax(0,1fr) 260px}#scroll{min-width:0}@media(max-width:1100px){aside{max-height:250px}}.node.missing{border-color:#ff9468}#reveal{border-color:#ffcf77;color:#ffcf77}#reveal:hover{color:#122536}.study .empty,.study aside{display:none}.study main{grid-template-columns:1fr}.study nav button:not(#reveal){display:none}.study #grid path{pointer-events:none}.study .node{cursor:pointer}.study #grid path.dim{opacity:.13}.study #grid path.strong{stroke:#ffcf77;stroke-width:3.6}.study #grid .node.sel{background:#ffcf77;color:#102336}</style><header><a target="_blank" rel="noopener" href="cards.html">Flashcards (100) ↗</a><div><small>UNBOXING NEUROANATOMY / COLLATERAL BRANCHES</small><h1>Build the brachial plexus</h1></div><span id="status"></span></header>
-<nav><button id="box" onclick="tool('box')">□ Box</button><button id="link" onclick="tool('link')">↗ Connect</button><button id="move" onclick="tool('move')">Move / swap</button><button id="erase" onclick="tool('erase')">Erase</button><button onclick="undo()">↶ Undo</button><button onclick="if(confirm('Clear your work and reshuffle?'))reset()">New puzzle</button><button class="on" onclick="check()">Check build</button><button id="reveal" onclick="reveal()">Show answer</button></nav>
-<div id="help" role="status"></div>
-<div class="note">Build the standard plexus with 11 collateral branches. Draw a separate arrow from each contributing root for a multi-root branch. Choose five anterior rami from the cervical and thoracic spinal nerves. Leave 16 names unused. Some labels combine real terms incorrectly. Anatomical variants are excluded.</div><details><summary style="cursor:pointer;color:#8ce4cf;margin:8px 0">Show collateral branch origins</summary><div id="guide" style="line-height:1.6"></div></details><main><div id="scroll"><div id="grid"></div></div><aside><small>49 NAMES · USE 33</small><div id="bank"></div></aside></main>
-<footer><span>Draw from origin to branch. Click a line to remove it.</span><a href="core.html">Practice without collateral branches</a><a href="tiles.html">Play with pre-drawn lines →</a></footer>
-<script>
-const $=x=>document.getElementById(x),names='Cervical 5 (C5)|Cervical 6 (C6)|Cervical 7 (C7)|Cervical 8 (C8)|Thoracic 1 (T1)|Upper trunk|Middle trunk|Lower trunk|Anterior division of upper trunk|Posterior division of upper trunk|Anterior division of middle trunk|Posterior division of middle trunk|Anterior division of lower trunk|Posterior division of lower trunk|Lateral cord|Posterior cord|Medial cord|Musculocutaneous nerve|Median nerve|Axillary nerve|Radial nerve|Ulnar nerve|Dorsal scapular nerve|Long thoracic nerve|Suprascapular nerve|Nerve to subclavius|Lateral pectoral nerve|Medial pectoral nerve|Medial cutaneous nerve of arm|Medial cutaneous nerve of forearm|Upper subscapular nerve|Thoracodorsal nerve|Lower subscapular nerve|Cervical 1 (C1)|Cervical 2 (C2)|Cervical 3 (C3)|Cervical 4 (C4)|Thoracic 2 (T2)|Thoracic 3 (T3)|Thoracic 4 (T4)|Thoracic 5 (T5)|Superior cord|Inferior cord|Medial division of upper trunk|Lateral division of upper trunk|Medial division of middle trunk|Lateral division of middle trunk|Medial division of lower trunk|Lateral division of lower trunk'.split('|'),
-parents=[[],[],[],[],[],[0,1],[2],[3,4],[5],[5],[6],[6],[7],[7],[8,10],[9,11,13],[12],[14],[14,16],[15],[15],[16],[0],[0,1,2],[5],[5],[14],[16],[16],[16],[15],[15],[15]],
-answer=new Set(parents.flatMap((ps,b)=>ps.map(a=>a+':'+b)))
-$('guide').innerHTML=[0,5,14,16,15].map((k,i)=>'<b>'+['Roots','Upper trunk','Lateral cord','Medial cord','Posterior cord'][i]+'</b> — '+parents.map((a,b)=>b>=22&&a[0]===k?names[b]+(b===22?' (C5)':b===23?' (C5, C6 and C7)':''):'').filter(Boolean).join(' · ')).join('<br>')
-let cells,edges,order,mode,first,label,stack,marked
-const hints={box:'Tap + to place an empty box, or choose a name first to place a labeled box.',link:'Choose the origin box, then the destination. Repeat to add more branches.',move:'Select a box, then another spot. Connections move with the boxes.',erase:'Tap a box to return its name and remove its connections. Undo restores it.'}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NeuroUnbox</title>
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 2rem 1rem;
+      background: #081522;
+      color: #ebf5ff;
+      font: 16px/1.5 system-ui, sans-serif;
+    }
+    main { width: min(760px, 100%); margin: auto; }
+    header { margin-bottom: 2rem; }
+    small { color: #62dfc3; font-weight: 700; letter-spacing: 2px; }
+    h1 { margin: .4rem 0; font: normal clamp(2.4rem, 8vw, 4.5rem) Georgia, serif; }
+    header p { max-width: 600px; color: #b9cee1; }
+    section {
+      display: grid;
+      gap: .8rem;
+      padding: 1.2rem;
+      border: 1px solid #294057;
+      border-radius: 18px;
+      background: radial-gradient(ellipse at center, #142e43, #0d1e30);
+    }
+    a {
+      display: block;
+      padding: 1rem;
+      border: 1px solid #34516b;
+      border-radius: 12px;
+      color: #93dccd;
+      text-decoration: none;
+      background: #112639;
+    }
+    a:hover, a:focus-visible { color: #092431; background: #83ecd2; outline: none; }
+    a strong { display: block; margin-bottom: .2rem; color: inherit; font-size: 1.05rem; }
+    a span { color: #b9cee1; font-size: .92rem; }
+    a:hover span, a:focus-visible span { color: #092431; }
+    footer { margin-top: 1.5rem; color: #92afc8; font-size: .85rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <small>NEUROANATOMY WORKBOOK</small>
+      <h1>NeuroUnbox</h1>
+      <p>Practice reconstructing the brachial plexus, test your predictions, and review the anatomy at your own pace.</p>
+    </header>
 
-function mix(a){for(let i=a.length-1;i;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function arrange(){order=mix(names.map((_,i)=>i))}
-let saved=null,inspect=null
-const layout=parents.length===33?
-[[215,148],[215,246],[215,348],[215,475],[215,578],[370,199],[370,348],[370,525],[523,150],[523,240],[523,302],[523,394],[523,465],[523,564],[682,140],[682,365],[682,600],[890,95],[890,205],[890,272],[890,452],[890,555],[72,99],[72,288],[370,43],[370,106],[890,35],[890,612],[890,667],[890,727],[890,332],[890,392],[890,502]]:
-[[72,62],[72,152],[72,250],[72,352],[72,445],[260,100],[260,250],[260,400],[450,48],[450,128],[450,208],[450,292],[450,372],[450,452],[650,88],[650,250],[650,410],[880,55],[880,152],[880,226],[880,308],[880,439]]
-function reveal(){
- if(saved){
- let old=saved;saved=null;inspect=null;document.body.className=''
- ;({cells,edges,mode,first,label,marked}=old)
- $('reveal').textContent='Show answer';paint(old.msg);$('scroll').scrollLeft=old.left;document.querySelector('aside').scrollTop=old.top;return
- }
- saved={cells,edges,mode,first,label,marked,msg:$('help').textContent,left:$('scroll').scrollLeft,top:document.querySelector('aside').scrollTop}
- document.body.className='study';$('reveal').textContent='Resume puzzle'
- cells=cells.map((_,i)=>i<parents.length?i:null);edges=parents.flatMap((a,i)=>a.map(p=>[p,i]));first=label=null;marked=true
- study(null);$('scroll').scrollLeft=0
-}
-function study(i){
- inspect=i;first=i
- let incoming=i===null?[]:parents[i].map(k=>names[k]),outgoing=edges.filter(e=>e[0]===i).map(e=>names[e[1]])
- paint(i===null?'Select any structure to highlight its direct connections. Select it again to see all connections.':[incoming.join(' + '),names[i],outgoing.join(' + ')].filter(Boolean).join(' → '))
-}
-function reset(){cells=Array(54).fill(null);edges=[];stack=[];marked=false;arrange();$('bank').scrollTop=0;tool('box')}
-function tool(m){mode=m;first=label=null;paint(hints[m])}
-function save(){stack.push(JSON.stringify([cells,edges]));marked=false}
-function undo(){if(stack.length)[cells,edges]=JSON.parse(stack.pop());marked=false;tool(mode)}
-function choose(v){first=null;label=v;mode='box';paint('Place '+names[v]+' on a + or on a box. An existing name returns to the tray.')}
-function removeLine(k){if(saved)return;save();edges.splice(k,1);tool(mode)}
-function act(i){if(saved)return study(inspect===i?null:i);
-let v=cells[i],a=first
-if(mode==='box'){
-if(label===null&&v!==null)return paint('Choose a name tile to label this box, or switch to Connect.')
-if(v===null&&cells.filter(x=>x!==null).length===33)return paint('All boxes placed. Select a box to label or move it.')
-save();cells[i]=label??-1
-}else if(mode==='erase'){if(v===null)return;save();cells[i]=null;edges=edges.filter(e=>!e.includes(i))}
-else if(a===null){if(v===null)return;first=i;return paint(mode==='link'?'Now choose the destination box.':'Choose a new location.')}
-else if(a===i)return tool(mode)
-else if(mode==='move'){save();[cells[a],cells[i]]=[v,cells[a]];edges=edges.map(e=>e.map(x=>x===a?i:x===i?a:x))}
-else{if(v===null)return paint('Choose a destination box.');if(edges.some(e=>e.includes(a)&&e.includes(i)))return paint('Already connected. Click the line to remove it.');if(edges.length>=answer.size)return paint('All connectors used. Remove a line to reuse it.');save();edges.push([a,i])}
-tool(mode)}
-const right=([a,b])=>answer.has(cells[a]+':'+cells[b])
-function score(){return edges.filter(right).length}
-function explain(){
-let errors=cells.filter(x=>x>=33)
-let hints=[]
-if(errors.some(x=>x<41))hints.push('The standard roots run from C5 through T1.')
-if(errors.some(x=>x===41||x===42))hints.push('Superior and inferior describe the upper and lower trunks. The cords are lateral, medial and posterior relative to the axillary artery.')
-if(errors.some(x=>x>=43))hints.push('Each trunk has anterior and posterior divisions. Medial and lateral describe cords.')
-return errors.length?' Replace '+errors.map(x=>names[x]).join(', ')+'. '+hints.join(' '):''
-}
-function branchHint(){
-for(let i=22;i<33;i++){
-if(!cells.includes(i))continue
-let missing=parents[i].filter(p=>!edges.some(([a,b])=>cells[a]===p&&cells[b]===i))
-if(missing.length)return ' Missing connection to '+names[i]+' from '+missing.map(p=>names[p]).join(', ')+'.'
-}return ''}
-function check(){marked=true;first=label=null;let c=score();paint(c===answer.size?'✓ Complete! All 33 structures and 36 directed connections are correct. The standard roots are C5 through T1.':c+' correct · '+(edges.length-c)+' incorrect (red dashes) · '+(answer.size-c)+' connections still needed. Orange borders mark incomplete boxes or extra names.'+explain()+branchHint())}
-function xy(i){if(saved&&layout[i])return layout[i];return [80+160*(i%6),42.5+85*Math.floor(i/6)]}
-function line([a,b],k){
-let [x,y]=xy(a),[u,v]=xy(b),dx=u-x,dy=v-y
-let f=1/Math.max(Math.abs(dx)/64,Math.abs(dy)/22)
-let X=x+dx*f,Y=y+dy*f,U=u-dx*f,V=v-dy*f
-let bend=(!dy&&Math.abs(dx)>160)||(!dx&&Math.abs(dy)>85)
-let d='M'+X+' '+Y+' L'+U+' '+V
-if(bend&&!saved){if(!dy){let h=y+(y>382?-35:35);d='M'+x+' '+y+' L'+(x+Math.sign(dx)*36)+' '+h+' H'+(u-Math.sign(dx)*36)+' L'+(u-Math.sign(dx)*24)+' '+(y+Math.sign(h-y)*23)}
-else{let h=x+(x>480?-75:75);d='M'+x+' '+y+' L'+h+' '+(y+Math.sign(dy)*36)+' V'+(v-Math.sign(dy)*36)+' L'+(x+Math.sign(h-x)*64)+' '+(v-Math.sign(dy)*14)}}
-if(saved){
- let cls=inspect===null?'yes':[a,b].includes(inspect)?'strong':'dim'
- if(parents.length===33&&a===16&&b===18)d='M747 600 H781 V217 L826 205'
- return '<path class="'+cls+'" d="'+d+'" marker-end="url(#yes)"/>'
-}
-let c=marked?right([a,b])?'yes':'no':'raw'
-return '<path onclick="removeLine('+k+')" class="'+c+(marked&&score()===36?' win':'')+'" d="'+d+'" marker-end="url(#'+c+')"/>'}
-function paint(msg){
-$('help').textContent=msg;let left=order.filter(i=>!cells.includes(i))
-$('status').textContent=(33-cells.filter(x=>x!==null).length)+' boxes left · '+cells.filter(x=>x!==null&&x>=0).length+' / 33 labeled · '+(answer.size-edges.length)+' arrows left'
-if(saved)$('status').textContent='Study view · '+parents.length+' structures · '+answer.size+' connections'
-Object.keys(hints).forEach(m=>$(m).className=m===mode&&label===null?'on':'')
-$('bank').innerHTML=left.map(i=>'<button draggable="true" ondragstart="event.dataTransfer.setData(\'text/plain\',\''+i+'\')" class="'+(label===i?'sel':'')+'" onclick="choose('+i+')">'+names[i]+'</button>').join('')
-let defs=['raw','yes','no'].map((id,i)=>'<marker id="'+id+'" markerWidth="5" markerHeight="5" refX="4.8" refY="2.5" orient="auto"><polygon points="0,0 5,2.5 0,5" fill="'+['#e7bb71','#59ecca','#ff7878'][i]+'"/></marker>').join('')
-$('grid').innerHTML='<svg viewBox="0 0 960 765" preserveAspectRatio="none"><defs>'+defs+'</defs>'+edges.map(line).join('')+'</svg>'+cells.map((v,i)=>{
-let [x,y]=xy(i),bad=marked&&v!==null&&(v<0||v>=33||edges.filter(e=>e.includes(i)&&right(e)).length!==[...answer].filter(t=>t.split(':').includes(String(v))).length)
-return '<button class="node '+(v===null?'empty ':'')+(i===first?'sel ':'')+(bad?'missing':'')+'" style="left:'+x/9.6+'%;top:'+y/7.65+'%" onclick="act('+i+')" ondragover="event.preventDefault()" ondrop="dropName(event,'+i+')">'+(v===null?'+':names[v]||'□')+'</button>'}).join('')}
-function dropName(e,i){if(saved)return;e.preventDefault();let s=e.dataTransfer.getData('text/plain');if(s!==''&&names[+s]&&!cells.includes(+s)){choose(+s);act(i)}}
-reset()
-</script></html>
+    <section aria-label="Pages">
+      <a href="game.html">
+        <strong>Build the brachial plexus</strong>
+        <span>Play the expanded game with collateral branches.</span>
+      </a>
+      <a href="core.html">
+        <strong>Core practice</strong>
+        <span>Practice the 22-node version of the plexus.</span>
+      </a>
+      <a href="tiles.html">
+        <strong>Pre-drawn connections</strong>
+        <span>Play with connections already placed on the board.</span>
+      </a>
+      <a href="practice.html">
+        <strong>Guided practice</strong>
+        <span>Work through guided rounds step by step.</span>
+      </a>
+      <a href="cards.html">
+        <strong>Flashcards</strong>
+        <span>Review the 100-card neuroanatomy deck.</span>
+      </a>
+    </section>
+
+    <footer>Progress is saved locally in your browser.</footer>
+  </main>
+</body>
+</html>

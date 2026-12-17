@@ -4,6 +4,26 @@ import {readFileSync} from 'node:fs'
 import {runInNewContext} from 'node:vm'
 const read=p=>readFileSync(p,'utf8')
 const {nodes,edges,distractors}=JSON.parse(read('data/brachial-plexus.json'))
+test('Grand Challenge answer preview cannot unlock root recall',()=>{
+ const els={}
+ const document={body:{},querySelector:k=>els[k]??={},getElementById:k=>els[k]??={after(){}},
+   querySelectorAll:()=>[],createElement:()=>els.advance={}}
+ const scripts=read('docs/game.html').split('<script>').slice(1).map(s=>s.split('</script>')[0])
+ const result=runInNewContext([read('docs/plexus-model.js'),...scripts,`
+   const advance=document.getElementById('advance')
+   choose(0);act(1);reveal();check()
+   const locked=advance.hidden
+   reveal()
+   const restored=advance.hidden && cells[1]===0 && !edges.length
+   cells=parents.map((_,i)=>i)
+   edges=parents.flatMap((ps,i)=>ps.map(p=>[p,i]))
+   check();reveal()
+   const hiddenDuringReview=advance.hidden
+   reveal()
+   locked && restored && hiddenDuringReview && !advance.hidden
+ `].join('\n'),{document,location:{search:'?grand'}})
+ assert.equal(result,true)
+})
 for (const [page,count,size] of [['game',33,36],['core',22,23]]) {
  test(page+' graph and resume',()=>{
  const live=nodes.slice(0,count)

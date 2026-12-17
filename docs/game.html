@@ -11,6 +11,9 @@
 *{box-sizing:border-box}body{margin:auto;max-width:1180px;padding:3vw;background:#081522;color:#ebf5ff;font:16px system-ui}header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}small,footer,a{color:#92afc8;font-size:13px}small{letter-spacing:2px;color:#62dfc3;font-weight:bold}h1{font:normal clamp(30px,4vw,48px) Georgia;margin:7px 0 16px}button{background:#152a40;color:inherit;border:1px solid #34516b;border-radius:10px;padding:12px 16px;cursor:pointer;font:bold 15px system-ui}button:hover,button.on{background:#83ecd2;color:#092431}nav{justify-content:start}section{margin:15px 0;border:1px solid #294057;background:radial-gradient(ellipse at center,#142e43,#0d1e30);border-radius:18px;overflow:hidden}#frame{overflow:auto}svg{width:100%;min-width:760px;display:block}text{fill:#e4edf6;font:bold 15px system-ui;text-anchor:middle}.head{font: bold 13px system-ui;letter-spacing:1px;fill:#8caecb}path{fill:none;stroke:#40627c;stroke-width:3}.lit{stroke:#64e6c1;stroke-width:5;stroke-dasharray:10 5;animation:run 1s linear infinite}@keyframes run{to{stroke-dashoffset:-30}}@media(prefers-reduced-motion:reduce){.lit{animation:none}}article{padding:20px;background:#112639;border-top:1px solid #325069}h2{font-size:20px;margin:0 0 12px}#choices{display:flex;flex-wrap:wrap;gap:8px}#msg{margin:12px 0 0;color:#add5ed;line-height:1.5}#bar{height:4px;background:#64e6c1;transition:width .4s}button:disabled{opacity:.5}footer{line-height:1.6}
 body{padding:14px;max-width:1350px}h1{font-size:32px;margin:4px 0}button{padding:9px 12px;font-size:14px}#status{color:#92f1d5;font-weight:bold}main{display:grid;grid-template-columns:1fr 228px;gap:12px;margin:10px 0}#scroll{overflow:auto;border:1px solid #304963;border-radius:14px}#grid{min-width:960px;height:765px;position:relative;background:radial-gradient(#254059 1px,transparent 1px) 0 0/14px 14px}#grid svg{position:absolute;inset:0;height:100%;pointer-events:none}#grid path{stroke:#e7bb71;stroke-width:2.6;pointer-events:stroke;cursor:pointer}#grid path:hover{stroke:white;stroke-width:6}.node{position:absolute;transform:translate(-50%,-50%);width:13%;height:42px;padding:1px;font-size:13px;background:#173753;border:1px solid #75a7c7}.empty{width:34px;height:34px;background:#0c1d2c66;border:1px dashed #385570;color:#6484a4;border-radius:50%}.sel{background:#ffdc95!important;color:#082333}.missing{border:2px solid #ffad85}aside{padding:12px;background:#11253a;border-radius:15px}#bank{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}#bank button{font-size:13px;padding:6px 9px}nav{justify-content:start;margin-top:10px}#help{min-height:25px;margin-top:9px;color:#b9cee1}a{color:#93dccd}#grid .yes{stroke:#59ecca}#grid .no{stroke:#ff7878;stroke-dasharray:6 4}#grid .win{stroke-dasharray:10 4;animation:run 1s linear infinite}@media(max-width:1100px){main{display:block}aside{margin-top:8px}#grid{height:675px}}
 .note{font-size:14px;color:#b4ccd9;margin-top:6px}#grid .node:not(.empty){font-size:12px;line-height:1.06;overflow-wrap:anywhere;padding:0 2px}aside{max-height:765px;overflow:auto}#bank button{font-size:13px;padding:6px;text-align:left}aside small{letter-spacing:1px}main{grid-template-columns:minmax(0,1fr) 260px}#scroll{min-width:0}@media(max-width:1100px){aside{max-height:250px}}.node.missing{border-color:#ff9468}#reveal{border-color:#ffcf77;color:#ffcf77}#reveal:hover{color:#122536}.study .empty,.study aside{display:none}.study main{grid-template-columns:1fr}.study nav button:not(#reveal){display:none}.study #grid path{pointer-events:none}.study .node{cursor:pointer}.study #grid path.dim{opacity:.13}.study #grid path.strong{stroke:#ffcf77;stroke-width:3.6}.study #grid .node.sel{background:#ffcf77;color:#102336}</style><header><a target="_blank" rel="noopener" href="cards.html">Flashcards (100) ↗</a><div><small>UNBOXING NEUROANATOMY / COLLATERAL BRANCHES</small><h1>Build the brachial plexus</h1></div><span id="status"></span></header>
+<link rel="manifest" href="app.webmanifest">
+<link rel="stylesheet" href="mobile.css">
+<script defer src="mobile.js"></script>
 <style>.root-tracker{margin-top:16px;border-top:1px solid #304963;padding-top:12px}.root-tracker h2{font-size:15px;margin:0 0 6px;color:#8ce4cf}.root-tracker p{font-size:13px;color:#b9cee1;line-height:1.35;margin:6px 0}.root-tracker button{display:block;width:100%;margin:4px 0;text-align:left;font-size:12px;padding:6px}.root-tracker button.on{background:#ffdc95;color:#082333}.trail{stroke:#ffcf77!important;stroke-width:5!important}.trail-fade{opacity:.12}.trail-node{box-shadow:0 0 0 2px #ffcf77}</style><nav><button id="box" onclick="tool('box')">□ Box</button><button id="link" onclick="tool('link')">↗ Connect</button><button id="move" onclick="tool('move')">Move / swap</button><button id="erase" onclick="tool('erase')">Erase</button><button onclick="undo()">↶ Undo</button><button onclick="if(confirm('Clear your work and reshuffle?'))reset()">New puzzle</button><button class="on" onclick="check()">Check build</button><button id="reveal" onclick="reveal()">Show answer</button></nav>
 <div id="help" role="status"></div>
 <div class="note">Build the standard plexus with 11 collateral branches. Draw a separate arrow from each contributing root for a multi-root branch. Choose five anterior rami from the cervical and thoracic spinal nerves. Leave 16 names unused. Some labels combine real terms incorrectly. Anatomical variants are excluded.</div><details><summary style="cursor:pointer;color:#8ce4cf;margin:8px 0">Show collateral branch origins</summary><div id="guide" style="line-height:1.6"></div></details><main><div id="scroll"><div id="grid"></div></div><aside><small>49 NAMES · USE 33</small>
@@ -140,11 +143,11 @@ if(saved){
  if(rootFocus!==null)cls=trailEdges().has(a+':'+b)?'trail':'trail-fade'
  if(a===5&&b===24)d='M306 199 H296 V43 H305'
  if(parents.length===33&&a===16&&b===18)d='M747 600 H781 V217 L826 205'
- return '<path class="'+cls+'" d="'+d+'" marker-end="url(#yes)"/>'
+ return '<path data-pair="'+a+':'+b+'" class="'+cls+'" d="'+d+'" marker-end="url(#yes)"/>'
 }
 let c=marked?right([a,b])?'yes':'no':'raw'
 let focused=trailEdges(),edgeKey=cells[a]+':'+cells[b],trailClass=rootFocus===null?'':focused.has(edgeKey)?' trail':' trail-fade'
-return '<path onclick="removeLine('+k+')" class="'+c+(marked&&score()===36?' win':'')+trailClass+'" d="'+d+'" marker-end="url(#'+c+')"/>'}
+return '<path data-pair="'+a+':'+b+'" onclick="removeLine('+k+')" class="'+c+(marked&&score()===36?' win':'')+trailClass+'" d="'+d+'" marker-end="url(#'+c+')"/>'}
 function renderBank(){
  const terms=$('search').value.toLowerCase().trim().split(/\s+/)
  const left=order.filter(i=>!cells.includes(i) && terms.every(term=>names[i].toLowerCase().includes(term)))
@@ -168,7 +171,8 @@ reset()
 <script>
 if(location.search==='?grand'){
  document.title=document.querySelector('h1').textContent='Grand Challenge · 1 of 2'
- document.querySelectorAll('#reveal,details,.root-tracker,.note').forEach(el=>el.hidden=true)
+ document.querySelectorAll('details,.root-tracker').forEach(el=>el.hidden=true)
+ document.querySelector('.note').textContent='One challenge, two rounds. Round 1: Place 33 structures and draw 36 arrows, then select Check build. When all connections are correct, select Continue to root recall. Round 2: Assign spinal roots to all 28 non-root structures.'
  const advance=document.createElement('a')
  advance.href='anatomy.html?grand'
  advance.textContent='Continue to root recall →'
@@ -176,14 +180,15 @@ if(location.search==='?grand'){
  $('help').after(advance)
  const originalPaint=paint
  paint=function(message){
-   advance.hidden=true
+   advance.hidden=!!saved || !marked || score()!==answer.size
    originalPaint(message)
  }
  check=function(){
+   if(saved)return
    const total=score()
+   marked=total===answer.size
    paint(total+' / 36 correct connections · '+(edges.length-total)+' incorrect. '+(total===36?'Build complete!':'Keep reconstructing from memory.'))
-   advance.hidden=total!==36
  }
- paint('Build 33 structures and 36 arrows from memory. Check your build to unlock root recall.')
+ paint(hints.box)
 }
 </script></html>

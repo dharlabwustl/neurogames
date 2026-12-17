@@ -72,14 +72,15 @@ function game() {
   const challenge = expanded && new URLSearchParams(location.search).has('grand')
   if (challenge) {
     document.querySelector('details').hidden = true
-    document.querySelector('h1').textContent = 'Grand Challenge · 1 of 2 · ' + mode
+    document.title = document.querySelector('h1').textContent = 'Grand Challenge · 1 of 2 · ' + mode
   }
   document.body.className = 'play'
   const model = plexus.build(mode, expanded)
+  const anatomy = expanded ? lowerModel(mode) : null
   const rows = Math.max(mode === 'combined' ? 7 : 5, Math.ceil(model.ids.length / 3))
-  const scope = challenge ? 'Check your build to unlock root recall.' :
+  const scope = challenge ? `One challenge, two rounds. Round 1: Place ${model.ids.length} structures and draw ${model.edges.length} arrows, then select Check build. When your build is correct, select Continue to root recall. Round 2: Assign spinal roots to all ${anatomy.parts.length} non-root structures.` :
     expanded ? 'Include divisions and muscular branches. See model scope for variants.' : 'Selected branches only, without T12.'
-  main.innerHTML = `<p>Choose a name, then a +. Connect each contributor to its target. Use ${model.ids.length} names; leave six unused. ${scope}</p>
+  main.innerHTML = `<p>Choose a name, then a +. Connect each contributor to its target. Leave six names unused. ${scope}</p>
     <div id="tools"></div><p id="message" role="status"></p>
     <div id="board"><div id="scroll"><div id="grid"></div></div>
     <aside><strong id="count"></strong>
@@ -185,10 +186,10 @@ function game() {
       })
       button($('tools'),'Check build', () => { checked = true; selected = null; draw() })
     }
-    if (challenge && checked && !result.wrong.length && !result.missing.length && !result.extra.length) {
+    if (!study && challenge && checked && !result.wrong.length && !result.missing.length && !result.extra.length) {
       button($('tools'),'Continue to root recall →',()=> location.href='anatomy.html?grand&region='+mode)
     }
-    if (!challenge) button($('tools'),study ? 'Resume puzzle' : 'Show answer', () => {
+    button($('tools'),study ? 'Resume puzzle' : 'Show answer', () => {
       const viewport = $('scroll')
       if (!study) scrollPosition = [viewport.scrollLeft, viewport.scrollTop]
       study = !study
@@ -196,6 +197,9 @@ function game() {
       draw()
       viewport.scrollTo(...(study ? [0, 0] : scrollPosition))
     })
+    for (const b of $('tools').children) {
+      b.classList.toggle('quick',study || ['Connect','Check build'].includes(b.textContent) || b.textContent.startsWith('Continue'))
+    }
     $('bank').parentElement.hidden = study
     $('board').style.gridTemplateColumns = study ? '100%' : ''
     $('bank').replaceChildren()
@@ -224,7 +228,7 @@ function game() {
       const factor = 1/Math.max(Math.abs(dx)/74,Math.abs(dy)/31)
       const bad = !study && checked && result.wrong.includes(edge)
       const color = bad ? '#ff8686' : checked || study ? '#62dfc3' : '#ffdc95'
-      svg += `<g transform="translate(${u-dx*factor} ${v-dy*factor}) rotate(${Math.atan2(dy,dx)*180/Math.PI})">
+      svg += `<g data-pair="${study ? slots.slice(0,a).filter(Boolean).length : a}:${study ? slots.slice(0,b).filter(Boolean).length : b}" transform="translate(${u-dx*factor} ${v-dy*factor}) rotate(${Math.atan2(dy,dx)*180/Math.PI})">
         <path d="M0 0 H${-Math.hypot(dx,dy)*(1-2*factor)}" stroke="${color}" stroke-width="2" stroke-dasharray="${bad?'5 3':'none'}"/>
         <path d="M0 0 L-9 -5 V5 Z" fill="${color}"/></g>`
       if (study) {
@@ -244,6 +248,13 @@ function game() {
         draw()
       })
       b.style.left = x/8+'%'
+      if (study && anatomy && anatomy.byId[id].from.length) {
+        const tag = document.createElement('span')
+        tag.className = 'levels'
+        tag.textContent = anatomy.byId[id].levels.join(' · ')
+        b.classList.add('with-levels')
+        b.append(tag)
+      }
       b.style.top = y+'px'
       if (!id) {
         b.className = 'empty'
@@ -254,7 +265,7 @@ function game() {
   draw()
 }
 if (titles.has(mode)) {
-  $('back').href = 'lumbosacral-plexus.html'
+  $('back').href = 'lumbosacral-plexus.html' + (mode==='cards' ? '' : '#'+mode)
   $('back').textContent = '← Lumbosacral plexus'
   document.title = document.querySelector('h1').textContent = titles.get(mode) + (expanded ? ' · Detailed' : '')
   if (mode === 'cards') deck()
@@ -265,18 +276,43 @@ if (titles.has(mode)) {
     pack:'Pack the Roots', trace:'Trace the Nerve', follow:'Follow the Root',
     fix:'Find the Mistake', grand:'Grand Challenge'
   }
-  for (const region of ['lumbar','sacral','combined']) {
+  const regions = ['lumbar','sacral','combined']
+  for (const region of regions) {
+    const name = region[0].toUpperCase()+region.slice(1)
+    button($('regions'),name,()=>{location.hash=region})
+    const anatomy = lowerModel(region)
+    const descriptions = {
+      arrange:'Place all '+anatomy.nodes.length+' names on a connected map.',
+      connect:'Draw '+anatomy.links.length+' arrows between labeled structures.',
+      build:'Reconstruct the entire network from a shuffled name bank.',
+      pack:'Assign spinal levels to '+anatomy.parts.length+' structures.',
+      trace:'Trace each contributing root to '+anatomy.targets.length+' targets.',
+      follow:'Find every destination of one spinal level.',
+      fix:'Repair 10 incorrect connections or root sets.',
+      grand:'Rebuild the plexus, then recall every root set from memory.'
+    }
     const group = document.createElement('div')
     const heading = document.createElement('strong')
-    heading.textContent = region[0].toUpperCase()+region.slice(1)+' · '+plexus.build(region,true).ids.length+' structures'
+    heading.textContent = name+' · '+anatomy.nodes.length+' structures'
     group.append(heading)
     Object.entries(games).forEach(([key,label],i)=>{
       const link = document.createElement('a')
       link.href = key==='build' || key==='grand' ? '?mode='+region+'&detail'+(key==='grand'?'&grand':'') :
         'anatomy.html?'+key+'&region='+region
-      link.textContent = (i+1)+' · '+label
+      const title = document.createElement('strong')
+      title.textContent = '0'+(i+1)+' · '+label
+      link.append(title,descriptions[key])
       group.append(link)
     })
     $('rounds').append(group)
   }
+  function showRegion() {
+    const current = Math.max(0,regions.indexOf(location.hash.slice(1)))
+    regions.forEach((region,i)=>{
+      $('regions').children[i].setAttribute('aria-pressed',String(i===current))
+      $('rounds').children[i].hidden = i!==current
+    })
+  }
+  window.addEventListener('hashchange',showRegion)
+  showRegion()
 }

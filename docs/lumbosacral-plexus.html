@@ -3,10 +3,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lumbosacral plexus · NeuroUnbox</title>
+<link rel="manifest" href="app.webmanifest">
+<link rel="stylesheet" href="mobile.css">
+<script defer src="mobile.js"></script>
 <style>
   #search{width:100%;padding:9px;background:#081522;color:inherit;border:1px solid #527797;border-radius:8px;font:16px system-ui;margin-bottom:8px;position:sticky;top:0;color-scheme:dark}
-  #rounds{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
-  #rounds a{margin:6px 0;padding:10px;font-size:15px}
+  #regions{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+  #regions button{flex:1}
+  #regions [aria-pressed=true]{background:#83ecd2;color:#081522}
+  #rounds div:not([hidden]){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:12px}
+  #rounds div>strong{grid-column:1/-1}
+  #rounds a{margin:0;font-size:15px;color:#b9cee1}
+  #rounds a strong{font-size:17px}
+  #rounds a:is(:hover,:focus-visible),#rounds a:is(:hover,:focus-visible) strong{background:#83ecd2;color:#092431}
+  #grid .levels{display:block;color:#91f5dc;margin-top:2px;font-size:12px}
+  #grid [aria-pressed=true] .levels{color:inherit}
+  #grid .with-levels{height:72px;line-height:1.1}
   * {box-sizing:border-box}
   body {background:#081522;color:#ebf5ff;font:16px/1.5 system-ui;margin:2rem auto;padding:0 16px;max-width:800px}
   body.play {max-width:1220px}
@@ -48,6 +60,7 @@
 <main>
   <h2>Anatomy games</h2>
   <p>Choose a region and a challenge. Each uses the detailed model. Rounds last while the page is open.</p>
+  <div id="regions" role="group" aria-label="Choose a region"></div>
   <nav id="rounds" aria-label="Anatomy games"></nav>
   <h2>Detailed practice</h2>
   <nav aria-label="Detailed practice">

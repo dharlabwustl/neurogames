@@ -6,6 +6,12 @@ An interactive neuroanatomy workbook for residents. Start with the brachial plex
 
 From this directory, run `python3 -m http.server 8000 --bind 127.0.0.1 --directory docs` and open http://127.0.0.1:8000/. For a quick offline preview, open docs/index.html directly. Run `node --test` with Node 20 or newer for baseline checks. No npm install or API key is needed.
 
+## Mobile and offline use
+
+At widths up to 1024 CSS pixels, games use a compact board. Each box shows a position number; an arrow followed by numbers identifies its outgoing connections. Use **Names** to open the tray and **More** for additional controls, including **Diagram** to pan the original board or **List** to return. Browser pinch zoom remains enabled. Full screen is offered when the browser supports it. Switching views or rotating keeps the current attempt; reloading starts a new one.
+
+On HTTPS or localhost the service worker caches the workbook after a successful online visit. Use the browser's Install or Add to Home Screen option where supported. Open once online before going offline. Direct file access does not register the worker. No progress is uploaded.
+
 ## Project map
 
 - docs/index.html is the topic landing page for the workbook.

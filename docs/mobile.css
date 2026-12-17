@@ -1,0 +1,79 @@
+.phone-tools,.phone-links,.phone-tip{display:none}
+@media(max-width:1024px){
+  .compact .phone-tip{display:block;font-size:13px;line-height:1.35;color:#b9cee1;margin:6px 0}
+  html.compact body #board:has(#grid) .phone-tip{grid-column:1/-1}
+  html body .phone-drawer{display:none}
+  .phone-tools>button[aria-controls]{order:-3}
+  .phone-tools .phone-more{order:3;margin-left:auto}
+  .phone-tools .phone-toggle,.phone-tools .phone-full{order:2}
+  .phone-tools:not(.expanded) :is(.phone-full,.phone-toggle,#move,#erase,#box,#reset){display:none}
+  body:not(.study) .phone-tools:not(.expanded) nav:has(#link) button:not(#link,[onclick="check()"]){display:none}
+  .phone-tools:not(.expanded) #tools button:not(.quick){display:none}
+  .phone-tools:not(.expanded) nav:has(#answer) #undo{display:none}
+  .phone-tools:not(.expanded) nav:has(#next:not([hidden])) #answer{display:none}
+  .phone-tools:not(.expanded) nav:has(#answer) #check:disabled{display:none}
+  html{scroll-padding:145px 0 120px}
+  html body{padding:12px;margin:auto;overflow-wrap:anywhere}
+  html body h1{font-size:clamp(25px,6vw,36px)}
+  html body button,html body select,html body #bank button,html body #lines button{
+    min-height:44px;max-width:100%;font-size:14px
+  }
+  html body input,html body select{font-size:16px}
+  html body .phone-tools{
+    display:flex;align-items:center;flex-wrap:wrap;overflow:auto;gap:5px;max-height:48dvh;
+    position:fixed;bottom:0;left:0;right:0;z-index:20;
+    padding:7px 10px calc(7px + env(safe-area-inset-bottom));
+    background:#0c2032;border-top:1px solid #34516b
+  }
+  html body .phone-tools :is(nav,#tools,div){display:contents}
+  html body .phone-tools button{padding:6px 8px;font-size:13px}
+  html body:has(.phone-tools){padding-bottom:calc(125px + env(safe-area-inset-bottom))}
+  html body .phone-drawer{
+    position:fixed;bottom:calc(58px + env(safe-area-inset-bottom));left:0;right:0;
+    padding:12px;max-height:46dvh;overflow:auto;z-index:18;
+    background:#102639;border:1px solid #527797;border-radius:16px 16px 0 0;
+    box-shadow:0 -12px 30px #0005;overscroll-behavior:contain
+  }
+  html body:not(.study) .phone-drawer.open:not([hidden]){display:block}
+  html body #tray.phone-drawer.open{display:flex}
+  html body #tray.phone-drawer{display:none;margin:0}
+  html body #board:has(#grid){display:block}
+  html body #panel,html body #help,html body #message,html body #msg,.phone-status{
+    position:sticky;top:0;z-index:5;background:#0d2033;padding:8px;
+    font-size:14px;border-radius:9px;max-height:32dvh;overflow:auto
+  }
+  html body #controls{gap:4px}
+  html body #controls button{min-width:44px;padding:5px}
+  html body #controls strong{width:100%}
+  html body #targets{max-height:24dvh}
+  html body #scroll,html body #frame{max-height:65dvh;touch-action:pan-x pan-y pinch-zoom}
+  html body .tile,html body .slot{touch-action:pan-x pan-y pinch-zoom}
+  html body .phone-board button{scroll-margin:8px}
+  html.compact body #scroll,html.compact body #frame{overflow:visible;max-height:none}
+  html.compact body .phone-board:is(#board,#grid){
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(min(132px,100%),1fr));
+    min-width:0;width:100%;height:auto!important;gap:8px;padding:6px;align-items:stretch
+  }
+  html.compact .phone-board svg{display:none}
+  html.compact #slots{display:contents}
+  html.compact body .phone-board:is(#board,#grid) button{
+    position:static;transform:none;width:100%!important;height:auto;min-height:62px;
+    min-width:0;padding:6px 4px;border-radius:10px;overflow-wrap:anywhere;
+    font:bold 13px/1.2 system-ui;white-space:normal
+  }
+  .compact .phone-board button::before,.compact .phone-board button[data-out]::after{
+    display:block;font:600 12px/1.25 system-ui;opacity:.9
+  }
+  .compact .phone-board button::before{content:attr(data-number);margin-bottom:3px}
+  .compact .phone-board button[data-out]::after{content:attr(data-out);margin-top:4px}
+  .compact .phone-board button[data-lit]{outline:2px solid #ffcf77}
+  .compact .phone-links:not(:empty){display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+  html.compact body section:has(#slots){overflow:visible}
+  html.compact body #board:has(#slots){aspect-ratio:auto}
+  html body #topic{width:100%}
+  html body #actions{flex-wrap:wrap}
+  @media(max-height:500px){
+    html body #panel,html body #help,html body #message,html body #msg,.phone-status{position:static;max-height:none}
+    html{scroll-padding-top:8px}
+  }
+}

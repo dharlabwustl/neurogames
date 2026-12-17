@@ -9,7 +9,7 @@ if (lower) {
   $('board').style.height = height+'px'
   document.querySelector('svg').setAttribute('viewBox','0 0 960 '+height)
   const back = document.querySelector('header a')
-  back.href = 'lumbosacral-plexus.html'
+  back.href = 'lumbosacral-plexus.html#'+region
   back.textContent = '← Lumbosacral plexus'
   document.querySelector('footer').innerHTML = 'Detailed teaching model · Contributions vary. Independent review pending. <a href="lumbosacral-plexus.html">Scope and references</a>'
 }
@@ -53,7 +53,8 @@ function start() {
   if (fix) {
     const {id,from,levels} = question
     if (wiring) {
-      const bad = random(nodes.filter(n=>n.x<question.x && !from.includes(n.id)))
+      // Root branches can sit to the left of every other box.
+      const bad = random(nodes.filter(n=>(!n.from.length || n.x<question.x) && !from.includes(n.id)))
       state.arrows[state.arrows.indexOf(random(from)+':'+id)] = bad.id+':'+id
     } else {
       const other = roots.filter(r=>!levels.includes(r))
@@ -120,7 +121,7 @@ function grade() {
     solved = ok
     if (ok) completed.add(state.active)
     const n = byId[extra[0] || missing[0]]
-    message = correct+' correctly marked · '+missing.length+' missing · '+extra.length+' extra. '
+    message = correct+' correct · '+missing.length+' missing (+ add) · '+extra.length+' wrong (× remove). '
     if (n) message += n.name+' carries '+n.levels.join(', ').toUpperCase()+'.'
   } else {
     const errors = ids.filter(n=>!compare(n.levels,state.values[n.id]).ok)
@@ -185,7 +186,7 @@ function draw(arrows) {
     let d = 'M'+(a.x+dx*f)+' '+(a.y+dy*f)+' L'+(b.x-dx*f)+' '+(b.y-dy*f)
     if (pair==='medial_cord:median') d='M748 600 H781 V217 L823 205'
     if (pair==='upper:suprascapular') d='M304 199 H290 V43 H303'
-    return '<path d="'+d+'" stroke="'+color+'" stroke-width="2.5" marker-end="url(#tip)"/>'
+    return '<path data-pair="'+pair+'" d="'+d+'" stroke="'+color+'" stroke-width="2.5" marker-end="url(#tip)"/>'
   })
   document.querySelector('svg').innerHTML =
     '<defs><marker id="tip" markerWidth="5" markerHeight="5" refX="5" refY="2.5" orient="auto"><path fill="#afd5e8" d="M0 0 L5 2.5 L0 5Z"/></marker></defs><g fill="none">'+paths.join('')+'</g>'
@@ -195,6 +196,7 @@ function render() {
   const {active,arrows,values} = state
   if (follow) selections[active] = state.marked
   const marked = follow && reviewing ? destinations(active) : state.marked
+  const feedback = follow && checked && !reviewing ? compare(destinations(active),marked) : null
   const displayed = grand ? [] : reviewing ? links : arrows
   const count = parts.filter(n=>values[n.id].length).length
   $('score').textContent = fix ? 'Repair '+(round+1)+' / 10' : follow ? completed.size+' / '+roots.length+' roots complete' :
@@ -221,10 +223,18 @@ function render() {
     const levels = reviewing ? n.levels : values[n.id]
     const wrong = checked && !reviewing && !grand && (wiring ?
       !compare(n.from,arrows.filter(p=>p.endsWith(':'+n.id)).map(p=>p.split(':')[0])).ok :
-      follow ? n.from.length && n.levels.includes(active)!==chosen :
+      follow ? feedback.extra.includes(n.id) :
       levels && !compare(n.levels,levels).ok)
+    const missing = feedback?.missing.includes(n.id)
     b.classList.toggle('wrong',!!wrong)
-    b.textContent = (wrong?'! ':chosen?'✓ ':'') + n.name
+    b.classList.toggle('missing',!!missing)
+    b.textContent = (wrong && !follow?'! ':chosen && !wrong?'✓ ':'') + n.name
+    if (missing || (follow && wrong)) {
+      const cue = document.createElement('small')
+      cue.textContent = missing ? '+ Missing' : '× Wrong'
+      b.classList.add('correction')
+      b.append(cue)
+    }
     if (!wiring && !follow && levels?.length) {
       const tag = document.createElement('small')
       tag.textContent = roots.filter(r=>levels.includes(r)).join(' ').toUpperCase()

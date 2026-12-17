@@ -37,6 +37,7 @@ function choose(id) {
 function pan() {
   const stage = stageOf(target)
   const next = stage ? route(target,attempts[target].at(-stage))[stage] : 'c7'
+  if (document.documentElement.classList.contains('compact')) return
   const scroller = byId('scroll')
   const [x,y] = positions[next]
   scroller.scrollLeft = x * scroller.scrollWidth / 960 - scroller.clientWidth / 2
@@ -115,7 +116,7 @@ function render(error) {
     let d = 'M'+(x+dx*f)+' '+(y+dy*f)+' L'+(u-dx*f)+' '+(v-dy*f)
     if (id==='suprascapular') d='M308 199 H296 V43 H308'
     if (id==='median' && steps[i-1]==='medial_cord') d='M744 600 H781 V217 L828 205'
-    lines.add('<path d="'+d+'"/>')
+    lines.add('<path data-pair="'+steps[i-1]+':'+id+'" d="'+d+'"/>')
   })
   document.querySelector('svg').innerHTML = '<g fill="none" stroke="#83ecd2" stroke-width="4">' + [...lines].join('') + '</g>'
 }

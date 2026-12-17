@@ -7,6 +7,8 @@ for (const [region,count,routeCount] of [['lumbar',20,23],['sacral',27,41],['com
   test(region+' board covers each structure and every modeled route',()=>{
     const m = lowerModel(region,plexus)
     assert.equal(m.nodes.length,count)
+    assert.equal(m.parts.length,{lumbar:15,sacral:21,combined:36}[region])
+    assert.equal(m.links.length,{lumbar:29,sacral:41,combined:70}[region])
     assert.equal(new Set(m.nodes.map(n=>n.x+':'+n.y)).size,count)
     assert.deepEqual(m.roots,region==='lumbar' ? ['T12','L1','L2','L3','L4'] :
       region==='sacral' ? ['L4','L5','S1','S2','S3','S4'] :

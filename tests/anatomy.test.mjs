@@ -32,3 +32,17 @@ test('checking is order independent but directional',()=>{
     correct:0,ok:false,missing:['c5:upper'],extra:['upper:c5']
   })
 })
+test('Follow the Root separates omitted branches from incorrectly selected ones',()=>{
+  const expected = destinations('c7')
+  const marked = expected.filter(id=>id!=='lateral_pectoral').concat('axillary')
+  const result = compare(expected,marked)
+  assert.deepEqual(result.missing,['lateral_pectoral'])
+  assert.deepEqual(result.extra,['axillary'])
+  assert.equal(result.correct,expected.length-1)
+})
+test('left-hand collateral repairs have alternative root origins',()=>{
+  for (const id of ['dorsal_scapular','long_thoracic']) {
+    const branch=byId[id]
+    assert.ok(roots.some(r=>!branch.from.includes(r)))
+  }
+})

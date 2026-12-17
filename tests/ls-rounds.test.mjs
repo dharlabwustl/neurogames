@@ -26,6 +26,24 @@ for (const [region,count,routeCount] of [['lumbar',20,23],['sacral',27,41],['com
     const traced = paths.flatMap(p=>p.slice(1).map((id,i)=>p[i]+':'+id))
     assert.deepEqual(new Set(traced),new Set(m.links))
   })
+  test(region+' curves separate incoming arrows and use only displayed links',()=>{
+    const m=lowerModel(region,plexus)
+    const curves=lowerModel.lowerCurves(m.links,m.byId,80)
+    const ends=new Set()
+    for (const edge of m.links) {
+      const {d,u,v}=curves[edge]
+      const target=m.byId[edge.split(':')[1]]
+      assert.match(d,/ C/)
+      assert.equal(u,target.x-80)
+      assert.ok(Math.abs(v-target.y)<=26)
+      ends.add(u+':'+v)
+    }
+    assert.equal(ends.size,m.links.length)
+    const edge=m.links[0]
+    const partial=lowerModel.lowerCurves([edge],m.byId,80)
+    assert.deepEqual(Object.keys(partial),[edge])
+    assert.equal(partial[edge].v,m.byId[edge.split(':')[1]].y)
+  })
 }
 test('trunk contributions and parallel sacral paths remain distinct',()=>{
   const m = lowerModel('combined',plexus)

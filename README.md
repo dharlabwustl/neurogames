@@ -14,6 +14,9 @@ On HTTPS or localhost the service worker caches the workbook after a successful 
 
 ## Project map
 
+- [Phase 2: brachial motor anatomy](docs/motor.html) has eight rounds and a searchable guide. The 51 entries include grouped muscles and separately scored heads or digit territories. Selected actions and usual supply follow the [UAMS upper limb tables](https://medicine.uams.edu/neuroscience/education/medical-school-courses/human-structure-module/anatomy-tables/muscle-tables/muscles-of-the-upper-limb/). Distal branches use parent nerve names; the short thumb flexor and deep finger flexor splits vary, and secondary radial supply to brachialis is omitted. Plexus routes and roots refer only to nerves, not muscle-specific contributions or deficits. Independent anatomy review pending.
+- [Movement cues](docs/motor-cues.js) precede the [image prompts](motor-drafts/gpt2.jsonl). Generated offline for the site using the image CLI generate-batch, gpt-image-2, low, 1024×1024, WebP compression 78, no prompt augmentation. Eleven illustrations are used; opposition is cue-only because the draft missed fingertip contact. No credentials or API calls are needed by players.
+
 - docs/index.html is the topic landing page for the workbook.
 - [Lumbosacral plexus](docs/lumbosacral-plexus.html) offers lumbar, sacral and combined builds and 21 browser-local flashcards. [Model](docs/ls-model.js) and [controls](docs/ls.js) work offline.
 - Scope: six major [lumbar](https://teachmeanatomy.info/lower-limb/nerves/lumbar-plexus/) and five [sacral](https://teachmeanatomy.info/lower-limb/nerves/sacral-plexus/) nerves, omitting T12 contributions and variants. The [lumbosacral trunk](https://www.ncbi.nlm.nih.gov/books/NBK539878/) represents a bundle, not uniform fiber distribution. Root cards specify contributions separately. Independent anatomy review pending.

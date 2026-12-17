@@ -218,6 +218,12 @@ function game() {
     $('legend').textContent = !links.length ? '' : study ? 'Direct connections' : 'Select an arrow below to remove it.'
     grid.style.height = slots.length/5*86+'px'
     const point = i => [80+160*(i%5),43+86*Math.floor(i/5)]
+    const points = {}
+    slots.forEach((id,i)=>{
+      const [x,y] = point(i)
+      if (id) points[id]={x,y}
+    })
+    const curves = lowerCurves(links,points,73)
     let svg = '<svg aria-hidden="true" viewBox="0 0 800 '+slots.length/5*86+'" preserveAspectRatio="none">'
     for (const edge of links) {
       const pair = edge.split(':')
@@ -228,7 +234,12 @@ function game() {
       const factor = 1/Math.max(Math.abs(dx)/74,Math.abs(dy)/31)
       const bad = !study && checked && result.wrong.includes(edge)
       const color = bad ? '#ff8686' : checked || study ? '#62dfc3' : '#ffdc95'
-      svg += `<g data-pair="${study ? slots.slice(0,a).filter(Boolean).length : a}:${study ? slots.slice(0,b).filter(Boolean).length : b}" transform="translate(${u-dx*factor} ${v-dy*factor}) rotate(${Math.atan2(dy,dx)*180/Math.PI})">
+      const curve = curves[edge]
+      const key = study ? [a,b].map(i=>slots.slice(0,i).filter(Boolean).length).join(':') : a+':'+b
+      if (curve) svg += `<g data-pair="${key}">
+        <path d="${curve.d}" stroke="${color}" fill="none" stroke-width="2" stroke-dasharray="${bad?'5 3':'none'}"/>
+        <path transform="translate(${curve.u} ${curve.v})" d="M0 0 L-8 -4 V4 Z" fill="${color}"/></g>`
+      else svg += `<g data-pair="${key}" transform="translate(${u-dx*factor} ${v-dy*factor}) rotate(${Math.atan2(dy,dx)*180/Math.PI})">
         <path d="M0 0 H${-Math.hypot(dx,dy)*(1-2*factor)}" stroke="${color}" stroke-width="2" stroke-dasharray="${bad?'5 3':'none'}"/>
         <path d="M0 0 L-9 -5 V5 Z" fill="${color}"/></g>`
       if (study) {

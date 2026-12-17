@@ -66,4 +66,27 @@ function lowerModel(mode, model = plexus) {
   const routes = id => roots.flatMap(root=>paths(id,root))
   return {nodes,byId,roots,parts,links:edges,destinations,targets,routes,height:slots.length/5*84}
 }
-if (typeof module!=='undefined') module.exports = lowerModel
+// Fan out visible arrows only: hidden routes must not hint at other inputs.
+function lowerCurves(edges, points, halfWidth) {
+  const pairs = edges.map(edge=>edge.split(':').map(id=>points[id]))
+  function port(node,other,end) {
+    const peers = pairs.filter(pair=>pair[end]===node).map(pair=>pair[1-end])
+      .sort((a,b)=>a.y-b.y || a.x-b.x)
+    const step = Math.min(16,52/Math.max(1,peers.length-1))
+    return node.y+(peers.indexOf(other)-(peers.length-1)/2)*step
+  }
+  return Object.fromEntries(edges.map((edge,i)=>{
+    const [a,b] = pairs[i]
+    if (a.x>=b.x) return [edge,null]
+    const x=a.x+halfWidth, u=b.x-halfWidth
+    const y=port(a,b,0), v=port(b,a,1)
+    const middle=(x+u)/2
+    // Direct lumbar branches must clear the central division column.
+    const turn=x+(u-x)*0.35
+    const d=u-x>halfWidth*6 ?
+      `M${x} ${y} C${x+50} ${y} ${turn-50} ${v} ${turn} ${v} H${u}` :
+      `M${x} ${y} C${middle} ${y} ${middle} ${v} ${u} ${v}`
+    return [edge,{d,u,v}]
+  }))
+}
+if (typeof module!=='undefined') module.exports = Object.assign(lowerModel,{lowerCurves})

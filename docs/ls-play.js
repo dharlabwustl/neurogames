@@ -2,14 +2,22 @@ function playLower(mode, model, buttons, draw) {
   const {nodes,byId,links,targets,routes} = model
   const arrange = mode==='arrange'
   const get = id => document.getElementById(id)
-  const menu = document.createElement('select')
-  menu.setAttribute('aria-label',arrange ? 'Unused names' : 'Trace target')
-  get('controls').replaceChildren(menu)
+  const current = document.createElement('strong')
+  const clear = document.createElement('button')
+  clear.textContent = 'Clear selection'
+  get('controls').replaceChildren(current,clear)
+  const tray = document.createElement('aside')
+  tray.className = 'lower-names'
+  tray.innerHTML = `<label>${arrange?'Unused names':'Trace targets'}
+    <input type="search" placeholder="Search names or groups…" autocomplete="off"></label>
+    <div id="bank"></div>`
+  const layout = document.createElement('div')
+  layout.className = 'lower-layout'
+  get('scroll').before(layout)
+  layout.append(get('scroll'),tray)
+  const search = tray.querySelector('input')
+  let selected = ''
   const order = nodes.map(n=>n.id)
-  for (let i=order.length-1;i>0;i--) {
-    const j = Math.floor(Math.random()*(i+1))
-    ;[order[i],order[j]] = [order[j],order[i]]
-  }
   const attempts = Object.fromEntries(targets.map(id=>[id,{done:[],path:[],history:[]}]))
   let target = targets[0]
   let placed = {}
@@ -17,21 +25,64 @@ function playLower(mode, model, buttons, draw) {
   let answer = false
   const describe = path => path.map(id=>byId[id].name).join(' → ')
   const complete = id => attempts[id].done.length===routes(id).length
-  function options() {
-    menu.replaceChildren()
-    if (arrange) menu.add(new Option('Choose an unused name',''))
-    const list = arrange ? order.filter(id=>!Object.values(placed).includes(id)) : targets
-    for (const id of list) {
-      const prefix = !arrange && complete(id) ? '✓ ' : ''
-      menu.add(new Option(prefix+byId[id].name,id))
+  const groups = [
+    ['Spinal roots',model.roots],
+    ['Trunk',['trunk']],
+    ['Anterior divisions',order.filter(id=>/^ant[A-Z]/.test(id))],
+    ['Posterior divisions',order.filter(id=>/^post[A-Z]/.test(id))],
+    ['Lumbar · upper branches',['hypogastric','inguinal','genital']],
+    ['Lumbar · muscular branches',['minor','major','lumborum']],
+    ['Lumbar · lower limb',['cutaneous','femoral','obturator']],
+    ['Sacral · gluteal & deep muscles',['superior','inferior','piriformis','quadratus','internus']],
+    ['Sacral · sciatic & components',['sciatic','fibular','tibial']],
+    ['Sacral · cutaneous branches',['posterior','perforating']],
+    ['Sacral · perineum',['pudendal']]
+  ]
+  const choices = new Map()
+  const sections = []
+  for (const [name,ids] of groups) {
+    const section = document.createElement('section')
+    const heading = document.createElement('h3')
+    heading.textContent = name
+    section.append(heading)
+    for (const id of ids) {
+      if (!(arrange ? order : targets).includes(id) || choices.has(id)) continue
+      const b = document.createElement('button')
+      b.onclick = () => {
+        if (arrange) selected = selected===id ? '' : id
+        else target = id
+        render()
+      }
+      section.append(b)
+      choices.set(id,{b,name})
     }
-    if (!arrange) menu.value = target
+    sections.push(section)
+    get('bank').append(section)
   }
+  const empty = document.createElement('p')
+  empty.setAttribute('role','status')
+  get('bank').append(empty)
+  function options() {
+    const query = search.value.toLowerCase().trim().split(/\s+/)
+    const used = new Set(Object.values(placed))
+    for (const [id,{b,name}] of choices) {
+      const text = (name+' '+byId[id].name).toLowerCase()
+      b.hidden = (arrange && used.has(id)) || !query.every(word=>text.includes(word))
+      b.disabled = answer
+      b.setAttribute('aria-pressed',id===(arrange?selected:target))
+      b.textContent = (!arrange && complete(id)?'✓ ':'')+byId[id].name
+    }
+    for (const section of sections) section.hidden = !section.querySelector('button:not([hidden])')
+    empty.hidden = sections.some(section=>!section.hidden)
+    empty.textContent = arrange && order.every(id=>used.has(id)) ? 'All names placed.' : 'No matches. Try another search.'
+  }
+  search.oninput = options
+  clear.onclick = () => { selected=''; render() }
   function place(id) {
-    if (!menu.value && !placed[id]) return render('Select an unused name first.')
+    if (!selected && !placed[id]) return render('Select an unused name first.')
     moves.push({...placed})
-    placed[id] = menu.value
-    options()
+    placed[id] = selected
+    selected = search.value = ''
     render()
   }
   function trace(id) {
@@ -92,33 +143,30 @@ function playLower(mode, model, buttons, draw) {
         '✓ Target complete.' : path.length ? describe(path) : 'Start at a spinal root.'
       note = answer ? routes(target).map(describe).join(' · ') : note || status +
         (done.length ? ' Last route: '+describe(done.at(-1)) : '')
-      menu.selectedOptions[0].textContent = (complete(target)?'✓ ':'')+byId[target].name
     }
+    current.textContent = arrange ? selected ? 'Place: '+byId[selected].name : 'Choose from Names' : 'Target: '+byId[target].name
+    clear.hidden = !selected || answer
+    options()
     get('feedback').textContent = answer && arrange ? 'Answer view · Your placements are preserved.' : note
     get('undo').disabled = answer || !(arrange ? moves : history).length
     get('answer').textContent = answer ? 'Resume' : 'Show answer'
     get('check').hidden = !arrange
-    get('check').disabled = menu.disabled = get('reset').disabled = answer
+    get('check').disabled = search.disabled = get('reset').disabled = answer
     get('next').hidden = arrange || answer || !complete(target) || finished===targets.length
     get('next').textContent = 'Next target'
   }
   for (const id of order) buttons[id].onclick = () => arrange ? place(id) : trace(id)
-  menu.onchange = () => {
-    if (arrange) render(menu.value ? 'Place '+byId[menu.value].name+'.' : '')
-    else { target = menu.value; render() }
-  }
   get('answer').onclick = () => { answer = !answer; render() }
   get('check').onclick = () => render('',true)
   get('next').onclick = () => {
     target = targets.find(id=>!complete(id))
-    menu.value = target
+    search.value = ''
     render()
   }
   get('undo').onclick = () => {
-    if (arrange) { placed = moves.pop(); options() }
+    if (arrange) { placed = moves.pop(); selected = search.value = '' }
     else Object.assign(attempts[target],attempts[target].history.pop())
     render()
   }
-  options()
   render()
 }

@@ -1,6 +1,6 @@
 const Motor = (() => {
   const plexus = typeof module === 'undefined' ? Plexus : require('./plexus-model.js')
-  const trace = typeof module === 'undefined' ? route : require('./trace-model.js').route
+  const trace = typeof module === 'undefined' && typeof route === 'function' ? route : typeof module !== 'undefined' ? require('./trace-model.js').route : null
   const actions = {
     protract:'Scapular protraction', retract:'Scapular retraction', rotate:'Upward scapular rotation',
     depress:'Clavicle depression', shoulder:'Shoulder abduction', adduct:'Shoulder adduction',
@@ -18,70 +18,187 @@ const Motor = (() => {
   }
   // Selected actions, not an exhaustive biomechanics model. Branches grouped by parent.
   const rows = [
-    ['Rhomboid major','dorsal_scapular','retract'],
-    ['Rhomboid minor','dorsal_scapular','retract'],
-    ['Serratus anterior','long_thoracic','protract rotate'],
-    ['Subclavius','subclavius','depress'],
-    ['Pectoralis minor','medial_pectoral','protract'],
-    ['Pectoralis major','lateral_pectoral medial_pectoral','adduct internal forward'],
-    ['Latissimus dorsi','thoracodorsal','back adduct internal'],
-    ['Supraspinatus','suprascapular','shoulder'],
-    ['Infraspinatus','suprascapular','external'],
-    ['Subscapularis','upper_subscapular lower_subscapular','internal adduct'],
-    ['Teres major','lower_subscapular','adduct internal back'],
-    ['Teres minor','axillary','external'],
-    ['Deltoid','axillary','shoulder forward back internal external'],
-    ['Coracobrachialis','musculocutaneous','forward adduct'],
-    ['Biceps brachii','musculocutaneous','elbow supine forward'],
-    ['Brachialis (primary supply)','musculocutaneous','elbow'],
-    ['Triceps brachii','radial','straighten back adduct'],
-    ['Anconeus','radial','straighten'],
-    ['Brachioradialis','radial','elbow'],
-    ['Supinator','radial','supine'],
-    ['Pronator teres','median','prone elbow'],
-    ['Pronator quadratus','median','prone'],
-    ['Flexor carpi radialis','median','flex radialShift'],
-    ['Palmaris longus','median','flex'],
-    ['Flexor carpi ulnaris','ulnar','flex ulnarShift'],
-    ['Extensor carpi radialis longus','radial','wrist radialShift'],
-    ['Extensor carpi radialis brevis','radial','wrist radialShift'],
-    ['Extensor carpi ulnaris','radial','wrist ulnarShift'],
-    ['Flexor digitorum superficialis','median','pip'],
-    ['Flexor digitorum profundus (digits 2–3)','median','dip'],
-    ['Flexor digitorum profundus (digits 4–5)','ulnar','dip'],
-    ['Flexor pollicis longus','median','thumbTip'],
-    ['Extensor digitorum','radial','knuckle'],
-    ['Extensor indicis','radial','knuckle'],
-    ['Extensor digiti minimi','radial','knuckle'],
-    ['Extensor pollicis longus','radial','thumbOpen'],
-    ['Extensor pollicis brevis','radial','thumbMcp'],
-    ['Abductor pollicis longus','radial','thumbRadial'],
-    ['Abductor pollicis brevis','median','lift'],
-    ['Flexor pollicis brevis (superficial head)','median','thumbBend'],
-    ['Flexor pollicis brevis (deep head)','ulnar','thumbBend'],
-    ['Opponens pollicis','median','opposition'],
-    ['Adductor pollicis','ulnar','pinch'],
-    ['Lumbricals 1–2','median','curl'],
-    ['Lumbricals 3–4','ulnar','curl'],
-    ['Dorsal interossei','ulnar','spread curl'],
-    ['Palmar interossei','ulnar','close curl'],
-    ['Abductor digiti minimi','ulnar','spread'],
-    ['Opponens digiti minimi','ulnar','little'],
-    ['Flexor digiti minimi brevis','ulnar','littleFlex'],
-    ['Palmaris brevis','ulnar','palm']
+    ['Rhomboid major','dorsal_scapular','retract','backGroup'],
+    ['Rhomboid minor','dorsal_scapular','retract','backGroup'],
+    ['Serratus anterior','long_thoracic','protract rotate','pectoral'],
+    ['Subclavius','subclavius','depress','pectoral'],
+    ['Pectoralis minor','medial_pectoral','protract','pectoral'],
+    ['Pectoralis major','lateral_pectoral medial_pectoral','adduct internal forward','pectoral'],
+    ['Latissimus dorsi','thoracodorsal','back adduct internal','backGroup'],
+    ['Supraspinatus','suprascapular','shoulder','cuff'],
+    ['Infraspinatus','suprascapular','external','cuff'],
+    ['Subscapularis','upper_subscapular lower_subscapular','internal adduct','cuff'],
+    ['Teres major','lower_subscapular','adduct internal back','otherShoulder'],
+    ['Teres minor','axillary','external','cuff'],
+    ['Deltoid','axillary','shoulder forward back internal external','otherShoulder'],
+    ['Coracobrachialis','musculocutaneous','forward adduct','armFront'],
+    ['Biceps brachii','musculocutaneous','elbow supine forward','armFront'],
+    ['Brachialis (primary supply)','musculocutaneous','elbow','armFront'],
+    ['Triceps brachii','radial','straighten back adduct','armBack'],
+    ['Anconeus','radial','straighten','backSurface'],
+    ['Brachioradialis','radial','elbow','backSurface'],
+    ['Supinator','radial','supine','backDeep'],
+    ['Pronator teres','median','prone elbow','frontSurface'],
+    ['Pronator quadratus','median','prone','frontDeep'],
+    ['Flexor carpi radialis','median','flex radialShift','frontSurface'],
+    ['Palmaris longus','median','flex','frontSurface'],
+    ['Flexor carpi ulnaris','ulnar','flex ulnarShift','frontSurface'],
+    ['Extensor carpi radialis longus','radial','wrist radialShift','backSurface'],
+    ['Extensor carpi radialis brevis','radial','wrist radialShift','backSurface'],
+    ['Extensor carpi ulnaris','radial','wrist ulnarShift','backSurface'],
+    ['Flexor digitorum superficialis','median','pip','frontMiddle'],
+    ['Flexor digitorum profundus (digits 2–3)','median','dip','frontDeep'],
+    ['Flexor digitorum profundus (digits 4–5)','ulnar','dip','frontDeep'],
+    ['Flexor pollicis longus','median','thumbTip','frontDeep'],
+    ['Extensor digitorum','radial','knuckle','backSurface'],
+    ['Extensor indicis','radial','knuckle','backDeep'],
+    ['Extensor digiti minimi','radial','knuckle','backSurface'],
+    ['Extensor pollicis longus','radial','thumbOpen','backDeep'],
+    ['Extensor pollicis brevis','radial','thumbMcp','backDeep'],
+    ['Abductor pollicis longus','radial','thumbRadial','backDeep'],
+    ['Abductor pollicis brevis','median','lift','thenar'],
+    ['Flexor pollicis brevis (superficial head)','median','thumbBend','thenar'],
+    ['Flexor pollicis brevis (deep head)','ulnar','thumbBend','thenar'],
+    ['Opponens pollicis','median','opposition','thenar'],
+    ['Adductor pollicis','ulnar','pinch','otherPalm'],
+    ['Lumbricals 1–2','median','curl','central'],
+    ['Lumbricals 3–4','ulnar','curl','central'],
+    ['Dorsal interossei','ulnar','spread curl','interossei'],
+    ['Palmar interossei','ulnar','close curl','interossei'],
+    ['Abductor digiti minimi','ulnar','spread','hypothenar'],
+    ['Opponens digiti minimi','ulnar','little','hypothenar'],
+    ['Flexor digiti minimi brevis','ulnar','littleFlex','hypothenar'],
+    ['Palmaris brevis','ulnar','palm','otherPalm']
   ]
   Object.assign(actions, {thumbMcp:'Thumb MCP extension', thumbRadial:'Thumb radial abduction',
     thumbBend:'Thumb MCP flexion'})
-  const muscles = rows.map(([name,n,a])=>({
+  const muscles = rows.map(([name,n,a,area])=>({
+    area,
     id:'muscle-'+name.toLowerCase().replace(/[^a-z0-9]+/g,'-'), name, nerves:n.split(' '), actions:a.split(' ')
   }))
   const nerves = [...new Set(muscles.flatMap(m=>m.nerves))]
   const labels = Object.fromEntries([...plexus.nodes,...muscles].map(x=>[x.id,x.name]))
   Object.assign(labels,actions)
-  const paths = nerves.flatMap(n=>plexus.byId[n].levels.map(root=>trace(n,root)))
+  const paths = trace ? nerves.flatMap(n=>plexus.byId[n].levels.map(root=>trace(n,root))).filter(Boolean) : []
   function matches(field,id) {
     return muscles.filter(m=>m[field].includes(id)).map(m=>m.id)
   }
-  return {actions,muscles,nerves,labels,paths,matches}
+  const chains = Object.fromEntries(Object.keys(actions).map(action=>{
+    const muscleIds=matches('actions',action)
+    return [action,{muscles:muscleIds,nerves:[...new Set(muscleIds.flatMap(id=>muscles.find(m=>m.id===id).nerves))]}]
+  }))
+  const relation = (from, target) => Object.fromEntries(from.map(item=>[item.id, target(item)]))
+  const actionMuscle = Object.fromEntries(Object.keys(actions).map(action=>[action,matches('actions',action)]))
+  const muscleNerve = relation(muscles, m=>m.nerves)
+  const actionNerve = Object.fromEntries(Object.keys(actions).map(action=>[
+    action,[...new Set(actionMuscle[action].flatMap(id=>muscleNerve[id]))]
+  ]))
+  const nerveRoots = relation(plexus.nodes.filter(n=>n.from.length), n=>n.levels)
+  const actionRoot = Object.fromEntries(Object.keys(actions).map(action=>[
+    action,[...new Set(actionNerve[action].flatMap(id=>nerveRoots[id] || []))]
+  ]))
+  const muscleRoot = Object.fromEntries(muscles.map(m=>[
+    m.id,[...new Set(m.nerves.flatMap(id=>nerveRoots[id] || []))]
+  ]))
+  const areas = {
+    backGroup:'Posterior axioappendicular group',
+    pectoral:'Pectoral region',
+    cuff:'Shoulder · rotator cuff',
+    otherShoulder:'Shoulder · other intrinsic muscles',
+    armFront:'Anterior arm',
+    armBack:'Posterior arm',
+    frontSurface:'Anterior forearm · superficial',
+    frontMiddle:'Anterior forearm · intermediate',
+    frontDeep:'Anterior forearm · deep',
+    backSurface:'Posterior forearm · superficial',
+    backDeep:'Posterior forearm · deep',
+    thenar:'Hand · thenar muscles',
+    hypothenar:'Hand · hypothenar muscles',
+    central:'Hand · lumbricals',
+    interossei:'Hand · interossei',
+    otherPalm:'Hand · other intrinsic muscles'
+  }
+  Object.assign(labels,areas)
+  const areaMuscle = Object.fromEntries(Object.keys(areas).map(id=>[
+    id,muscles.filter(m=>m.area===id).map(m=>m.id)
+  ]))
+  const areaNerve = Object.fromEntries(Object.entries(areaMuscle).map(([id,ids])=>[
+    id,[...new Set(ids.flatMap(m=>muscleNerve[m]))]
+  ]))
+  const relations = {areaMuscle,areaNerve,actionMuscle,muscleNerve,actionNerve,actionRoot,muscleRoot}
+  const base = ['Movement','Compartment','Muscle','Nerve']
+  const levels = {
+    Beginner:base.slice(0,2),
+    Elementary:base.slice(0,3),
+    Intermediate:base,
+    Advanced:[...base,'Root'],
+    Expert:[...base,'Cord','Division','Trunk','Root']
+  }
+  const groups = {
+    Cord:['lateral_cord','posterior_cord','medial_cord'],
+    Division:plexus.parts.filter(n=>/_ant$|_post$/.test(n.id)).map(n=>n.id),
+    Trunk:['upper','middle','lower'],
+    Root:plexus.roots
+  }
+  function unbox(action,level){
+    const steps=[]
+    const movements=Array.isArray(action)?action:[action]
+    const collect=field=>[...new Set(movements.flatMap(id=>chains[id][field]))]
+    const chain={muscles:collect('muscles'),nerves:collect('nerves')}
+    const areasFor=id=>Object.keys(areas).filter(area=>areaMuscle[area].some(m=>chains[id].muscles.includes(m)))
+    const activeAreas=[...new Set(movements.flatMap(areasFor))]
+    function add(title,sources,targets,pool){
+      steps.push({title,pool,expected:new Map(sources.map(id=>[id,targets(id)]))})
+    }
+    add('Movement → Compartment',movements,areasFor,Object.keys(areas))
+    if(level==='Beginner')return steps
+    add('Compartment → Muscle',activeAreas,
+      id=>areaMuscle[id].filter(m=>chain.muscles.includes(m)),muscles.map(m=>m.id))
+    if(level==='Elementary')return steps
+    add('Muscle → Nerve',chain.muscles,id=>muscleNerve[id],nerves)
+    if(level==='Advanced')add('Nerve → Root',chain.nerves,id=>nerveRoots[id],plexus.roots)
+    if(level!=='Expert')return steps
+
+    // Reverse only explicit nerve routes. Early branches bypass some layers.
+    const routes=paths.filter(path=>chain.nerves.includes(path.at(-1)))
+    for(const kind of ['Nerve','Cord','Division','Trunk']){
+      const links=new Map()
+      for(const path of routes){
+        const i=path.findIndex(id=>(kind==='Nerve'?nerves:groups[kind]).includes(id))
+        if(i<1)continue
+        if(!links.has(path[i]))links.set(path[i],new Set())
+        links.get(path[i]).add(path[i-1])
+      }
+      if(!links.size)continue
+      const parents=[...links.values()].flatMap(set=>[...set])
+      const types=Object.keys(groups).filter(k=>groups[k].some(id=>parents.includes(id)))
+      add(kind+' → '+types.join(' / '),[...links.keys()],id=>[...links.get(id)],types.flatMap(k=>groups[k]))
+    }
+    return steps
+  }
+  const joints={
+    girdle:['Shoulder girdle','protract','retract','rotate','depress'],
+    shoulder:['Shoulder','shoulder','adduct','internal','external','forward','back'],
+    elbow:['Elbow','elbow','straighten'],
+    forearm:['Radioulnar','prone','supine'],
+    wrist:['Wrist','wrist','flex','radialShift','ulnarShift'],
+    mcp:['Finger MCP','knuckle','spread','close','curl','littleFlex'],
+    pip:['Finger PIP','pip','curl'],
+    dip:['Finger DIP','dip','curl'],
+    thumbBase:['Thumb CMC','opposition','pinch','lift','thumbRadial'],
+    thumbMcp:['Thumb MCP','thumbMcp','thumbBend'],
+    thumbIp:['Thumb IP','thumbTip','thumbOpen'],
+    hand:['Hypothenar region','little','littleFlex','palm']
+  }
+  function board(level,joint){
+    const ids={Movement:Object.keys(actions),Compartment:Object.keys(areas),
+      Muscle:muscles.map(m=>m.id),Nerve:nerves,...groups}
+    if(joint)ids.Movement=joints[joint].slice(1)
+    const expected=new Map(unbox(ids.Movement,level).flatMap(step=>[...step.expected]))
+    const active=new Set([...expected.keys(),...[...expected.values()].flat()])
+    const columns=levels[level].map(title=>({title,ids:ids[title].filter(id=>!joint||active.has(id))}))
+    return {columns,expected}
+  }
+  return {areas,actions,muscles,nerves,labels,paths,matches,chains,relations,levels,joints,unbox,board}
 })()
 if (typeof module !== 'undefined') module.exports = Motor

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beginner · Sensory connections · NeuroUnbox</title>
+<link rel="manifest" href="app.webmanifest">
+<link rel="stylesheet" href="connections.css">
+<style>
+.sequence .column:first-of-type{flex:1.25;max-width:270px}
+.column strong{font-size:14px}
+</style>
+</head>
+<body>
+<nav><a href="brachial-plexus.html">← Brachial plexus</a><a href="motor.html">Motor connections</a></nav>
+<small>PHASE 3 · BRACHIAL PLEXUS</small>
+<div id="app"></div>
+<dialog id="preview" aria-labelledby="preview-title" aria-describedby="caption">
+  <div class="bar"><h2 id="preview-title"></h2><form method="dialog"><button autofocus>Close</button></form></div>
+  <div id="picture"></div><p id="caption"></p>
+</dialog>
+<details><summary>Scope &amp; anatomy notes</summary>
+<p>Match typical skin supply, not spinal dermatomes. Digital branches are grouped by parent nerve. The medial cutaneous nerves arise directly from the medial cord. The medial cutaneous nerves of the arm and forearm are separate choices. Skin territories overlap and vary, especially at the ring finger and medial arm. The axilla and shoulder tip are excluded.</p>
+<p>Arrows show associations, not predicted deficits. Independent anatomical review pending.
+<a href="https://medicine.uams.edu/neuroscience/education/medical-school-courses/human-structure-module/anatomy-tables/nerve-tables/nerves-of-the-upper-limb/">UAMS upper limb nerve table</a></p></details>
+<script src="plexus-model.js"></script>
+<script src="trace-model.js"></script>
+<script src="motor-model.js"></script>
+<script src="sensory-model.js"></script>
+<script src="sensory-images.js"></script>
+<script src="brachial-arrows.js"></script>
+<script src="motor.js"></script>
+</body>
+</html>

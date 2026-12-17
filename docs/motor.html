@@ -3,54 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Motor anatomy · NeuroUnbox</title>
+<title>Motor connections · NeuroUnbox</title>
 <link rel="manifest" href="app.webmanifest">
+<link rel="stylesheet" href="connections.css">
+<style>#areas [hidden]{display:none}#areas a{display:flex;align-items:center}</style>
 <style>
-*{box-sizing:border-box}
-body{background:#081522;color:#edf5ff;margin:0;font:16px/1.5 system-ui,sans-serif}
-main{max-width:960px;margin:auto;padding:clamp(16px,4vw,44px)}
-nav,.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-a,small,summary{color:#7ce6d1}
-small{font-weight:700;letter-spacing:.1em}
-h1{font:normal clamp(36px,6vw,60px) Georgia;margin:20px 0 8px}
-h2{line-height:1.25;margin:10px 0}
-p,details,span{color:#bad0e4}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:12px}
-button,input,article,.tile{font:inherit;border-radius:14px;border:1px solid #35536c;background:#10263b;color:inherit;padding:12px;min-width:0}
-button,.tile,summary{cursor:pointer}
-.tile{padding:19px;text-decoration:none;background:linear-gradient(120deg,#15324a,#0e2134)}
-.tile strong,.tile span{display:block}
-.tile strong{font-size:20px;margin:6px 0}
-button:hover,.tile:hover,button[aria-pressed=true]{background:#1c4657;border-color:#81edd7}
-:focus-visible{outline:3px solid #f6c878}
-button[aria-pressed=true]{box-shadow:inset 4px 0 #81edd7}
-button.primary{background:#80edd5;color:#062132;font-weight:bold}
-article{padding:clamp(14px,3vw,26px);margin:16px 0}
-#choices button{text-align:left;background-color:#0a1c2c}
-#choices .bad{border-color:#ff9f96;color:#ffb4ae}
-#choices .miss{border-color:#f8cb75;color:#f8cb75}
-#choices .good{border-color:#80edd5;color:#80edd5}
-input{width:100%;margin-bottom:12px;background:#081522}
-img{width:min(100%,350px);border-radius:12px;display:block;margin:auto}
-details{margin:16px 0}
-#feedback{margin:14px 0;color:#f2dbac;overflow-wrap:anywhere}
-progress{width:100%;height:9px;accent-color:#7ce6d1}
+.joints{gap:6px}
+.joints button{padding:8px 12px;font-size:14px}
+.joints [aria-pressed=true]{background:#83ecd2;color:#082333;font-weight:bold}
 </style>
-<script defer src="mobile.js"></script>
-<script defer src="plexus-model.js"></script>
-<script defer src="trace-model.js"></script>
-<script defer src="motor-model.js"></script>
-<script defer src="motor-cues.js"></script>
-<script defer src="motor.js"></script>
 </head>
 <body>
-<main>
-<nav><a href="brachial-plexus.html">← Brachial plexus</a><a href="motor.html">All motor games</a></nav>
+<nav><a href="brachial-plexus.html">← Brachial plexus</a><a href="motor.html">All motor builders</a></nav>
 <div id="app"></div>
-<details><summary>Scope &amp; anatomy notes</summary>
-<p>Practice selected actions, including contributions from different muscle heads. Branches are grouped under their parent nerve. We use the usual split of the deep finger flexor and short thumb flexor; supply can vary. Brachialis is scored by its primary nerve only. MCP = knuckle; IP = joint between phalanges.</p>
-<p>Roots and paths describe the nerve bundle, not a muscle’s myotome or a predicted deficit. Illustrations are learning aids. Independent anatomical review pending. <a href="https://medicine.uams.edu/neuroscience/education/medical-school-courses/human-structure-module/anatomy-tables/muscle-tables/muscles-of-the-upper-limb/">UAMS upper limb reference</a></p>
-</details>
-</main>
+<dialog id="preview" aria-labelledby="preview-title">
+  <div class="bar"><h2 id="preview-title"></h2><form method="dialog"><button autofocus>Close</button></form></div>
+  <div id="picture"></div><p id="caption"></p>
+</dialog>
+<details><summary>Scope &amp; anatomy notes</summary><p>Selected movements and usual upper-limb muscle supply are used for practice. Nerves and roots describe the nerve bundle, not a muscle myotome or a predicted clinical deficit. Some supply varies; independent anatomical review remains pending.</p><p><a href="https://medicine.uams.edu/neuroscience/education/medical-school-courses/human-structure-module/anatomy-tables/muscle-tables/muscles-of-the-upper-limb/">UAMS upper limb reference</a></p></details>
+<script src="plexus-model.js"></script>
+<script src="trace-model.js"></script>
+<script src="motor-model.js"></script>
+<script src="motor-cues.js"></script>
+<script src="motor-images.js"></script>
+<script src="brachial-arrows.js"></script>
+<script src="motor.js"></script>
 </body>
 </html>

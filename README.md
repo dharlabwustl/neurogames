@@ -14,8 +14,8 @@ On HTTPS or localhost the service worker caches the workbook after a successful 
 
 ## Project map
 
-- [Phase 2: brachial motor anatomy](docs/motor.html) has eight rounds and a searchable guide. The 51 entries include grouped muscles and separately scored heads or digit territories. Selected actions and usual supply follow the [UAMS upper limb tables](https://medicine.uams.edu/neuroscience/education/medical-school-courses/human-structure-module/anatomy-tables/muscle-tables/muscles-of-the-upper-limb/). Distal branches use parent nerve names; the short thumb flexor and deep finger flexor splits vary, and secondary radial supply to brachialis is omitted. Plexus routes and roots refer only to nerves, not muscle-specific contributions or deficits. Independent anatomy review pending.
-- [Movement cues](docs/motor-cues.js) precede the [image prompts](motor-drafts/gpt2.jsonl). Generated offline for the site using the image CLI generate-batch, gpt-image-2, low, 1024×1024, WebP compression 78, no prompt augmentation. Eleven illustrations are used; opposition is cue-only because the draft missed fingertip contact. No credentials or API calls are needed by players.
+- [Phase 2: motor connections](docs/motor.html) uses arrow-matching builders for movement → muscles, muscle → nerves, movement → nerves, movement → nerve roots and muscle → nerve roots, plus a five-stage Grand Challenge. Each builder starts empty, mixes correct names with distractors and grades directed relationships independently. The 51 entries include grouped muscles and separately scored heads or digit territories. Selected actions and usual supply follow the [UAMS upper limb tables](https://medicine.uams.edu/neuroscience/education/medical-school-courses/human-structure-module/anatomy-tables/muscle-tables/muscles-of-the-upper-limb/). Distal branches use parent nerve names; the short thumb flexor and deep finger flexor splits vary, and secondary radial supply to brachialis is omitted. Plexus routes and roots refer only to nerves, not muscle-specific contributions or deficits. Independent anatomy review pending.
+- [Movement cues](docs/motor-cues.js) precede the [image prompts](motor-drafts/gpt2.jsonl). Generated offline for the site using the image CLI generate-batch, gpt-image-2, low, 1024×1024, WebP compression 78, no prompt augmentation. Eleven illustrations are used; opposition uses a schematic because the draft missed fingertip contact. No credentials or API calls are needed by players.
 
 - docs/index.html is the topic landing page for the workbook.
 - [Lumbosacral plexus](docs/lumbosacral-plexus.html) offers lumbar, sacral and combined builds and 21 browser-local flashcards. [Model](docs/ls-model.js) and [controls](docs/ls.js) work offline.
@@ -43,6 +43,42 @@ Root sets follow the terminal conventions above and [Kenhub's plexus anatomy](ht
 The [lumbosacral menu](docs/lumbosacral-plexus.html) offers eight games each for lumbar, sacral and combined anatomy. The detailed models above supply 20, 27 and 46 structures respectively. Build and Grand Challenge use the existing builder; the other boards share controls with brachial practice. Grand Challenge unlocks root recall after a correct build. Attempts are in memory. The original basic and detailed links and both flashcard storage keys remain available.
 
 [Route data](docs/ls-rounds.js) follows the detailed scope and references above. Trace includes direct muscular branches and separate routes through each sciatic component. S2 reaches the posterior femoral cutaneous nerve via both divisions in this pattern. L4 contributes to lumbar divisions and the trunk, but not to the inferior gluteal nerve or nerve to obturator internus. Pack and Follow test explicit level sets without connection hints. Variants are not graded; independent anatomy review pending.
+
+## Motor regions
+
+Right-click a movement, tap its camera or use Shift+F10 to preview it without editing arrows. Eleven original WebPs are supplemented by 24 schematic start/finish diagrams in [motor-images.js](docs/motor-images.js), including opposition. These illustrate the selected actions from the UAMS table above, not measured ranges of motion. Independent review pending.
+
+All five levels show a single scrollable board with all 35 movements and every column for the chosen depth available immediately. Draw links in any order and check the entire board. Elementary adds group → muscle and Intermediate adds muscle → nerve. Advanced matches whole nerves to roots. Expert instead reverses the explicit Phase 1 routes, skipping absent layers for early branches. Shared groups and bundles show direct relationships only: not every muscle in a group performs every linked movement, and nerve roots do not establish muscle-specific fiber paths. The original drills remain under the difficulty list.
+
+[Area → muscles](docs/motor.html?assignment=areaMuscle) and [Area → supplying nerves](docs/motor.html?assignment=areaNerve) sample three of 16 teaching groups. Search the motor menu to practice muscle → nerve within one group. The original five-stage challenge is unchanged.
+
+These are regional study groups, not all fascial compartments. Only the workbook's 51 entries count. Follow [TeachMeAnatomy’s regional guide](https://teachmeanatomy.info/upper-limb/muscles/) and the UAMS table above. The [anterior forearm](https://teachmeanatomy.info/upper-limb/muscles/anterior-forearm/) has three layers; the [posterior forearm](https://teachmeanatomy.info/upper-limb/muscles/posterior-forearm/) includes anconeus and brachioradialis in the superficial group. In the [hand](https://teachmeanatomy.info/upper-limb/muscles/hand/), adductor pollicis and palmaris brevis are grouped separately from the thenar and hypothenar trios. Nerve matches use listed muscle supply only, not sensory territory or passage through an area. Variants follow Phase 2 above; independent review pending.
+
+## Sensory anatomy · Beginner
+
+The [sensory board](docs/sensory.html) traces 40 representative sites through
+cutaneous branches to parent nerves or directly to the medial cord in six
+regional exercises and a combined challenge. Digital branches are grouped
+by parent nerve. The dorsal proximal digits use the conventional lateral
+3½ / medial 1½ split; nail beds follow palmar digital supply. These are
+not dermatomes or exclusive sensory boundaries: adjacent
+territories overlap and branching varies. The axilla and proximal medial arm
+are excluded to avoid intercostobrachial overlap. Proximal tracing to roots is
+not graded at this level. Educational content pending clinical review.
+Each site in [the model](docs/sensory-model.js) pairs a local anatomical view
+with a [teal skin patch](docs/sensory-images.js) keyed by stable ID. The five
+views were generated with GPT Image 2 ([prompts](sensory-drafts/gpt2.jsonl)).
+The outlines locate example sites, not exact nerve borders. No API is used during play.
+Sources: [UAMS upper limb nerves](https://medicine.uams.edu/neuroscience/education/medical-school-courses/human-structure-module/anatomy-tables/nerve-tables/nerves-of-the-upper-limb/)
+and [NCBI Bookshelf](https://www.ncbi.nlm.nih.gov/sites/books/NBK547735/).
+
+## Beginner reflexes
+
+[Reflex matching](docs/reflexes.html) uses typical biceps, triceps and
+brachioradialis tap sites and parent nerves, not a full reflex arc or a
+localization test. Technique and response vary. Clinical review pending.
+Sources: [SIU exam guide](https://www.siumed.edu/sites/default/files/2024-01/HEAD%20to%20TOE%20Guidelines%202023-2024.pdf#page=15)
+and [UAMS upper limb nerves](https://medicine.uams.edu/neuroscience/education/medical-school-courses/human-structure-module/anatomy-tables/nerve-tables/nerves-of-the-upper-limb/).
 
 ## Release
 

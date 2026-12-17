@@ -1,6 +1,6 @@
 // Points are [center x, center y, optional half width] in SVG coordinates.
 // Space endpoints using only the displayed edges, never the hidden answer.
-function brachialArrows(edges, points, width=64, height=22) {
+function brachialArrows(edges, points, width=64, height=22, bypass=new Map()) {
   function offset(id, peer, end) {
     const side = Math.sign(points[peer][0]-points[id][0])
     const group = edges.filter(pair=>pair[end]===id)
@@ -17,7 +17,12 @@ function brachialArrows(edges, points, width=64, height=22) {
     const first=y+offset(a,b,0), last=v+offset(b,a,1)
     const mid=(start+finish)/2
     let d=`M${start} ${first} C${mid} ${first} ${mid} ${last} ${finish} ${last}`
-    if (!side) {
+    const detour=bypass.get(a+':'+b)
+    if (detour) {
+      const {lane,gap}=detour
+      const left=start+gap,right=finish-gap
+      d=`M${start} ${first} Q${left} ${first} ${left} ${first-10} V${lane+10} Q${left} ${lane} ${left+10} ${lane} H${right-10} Q${right} ${lane} ${right} ${lane+10} V${last-10} Q${right} ${last} ${finish} ${last}`
+    } else if (!side) {
       // Pass around the nerve to subclavius on the way to suprascapular.
       if (Math.abs(y-v)>120) {
         const lane=x-w-10

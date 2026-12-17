@@ -1,170 +1,375 @@
-const {muscles,actions,labels,matches,paths} = Motor
-const modes = [
-  ['Name the movement','Read the poses from left to right, or use the movement cue.'],
-  ['Muscle → movement','Recall the selected actions of one muscle.'],
-  ['Movement → muscles','Find the muscles that work together.'],
-  ['Muscle → nerve','Identify the supply, including dual innervation.'],
-  ['Nerve → muscles','Collect the muscle groups supplied by one nerve.'],
-  ['Pack the roots','Recall the typical spinal contributions to each nerve.'],
-  ['Trace the supply','Rebuild the route to a motor nerve, then identify its muscles.'],
-  ['Grand Challenge','Combine movement, muscle, nerve and root recall in one round.']
-]
-const app = document.querySelector('#app')
-const mode = Number(location.search.slice(1))-1
-const key = i=>'neuro.motor.best.'+i
-const list = ids=>ids.map(id=>labels[id]).join(' · ')
-const pool = muscles.map(m=>m.id)
-const moves = Object.keys(actions)
-function shuffle(items) {
-  const a = [...items]
-  for(let i=a.length-1;i>0;i--) {
-    const j = Math.floor(Math.random()*(i+1))
-    ;[a[i],a[j]]=[a[j],a[i]]
-  }
-  return a
+const {actions,muscles,nerves:motorNerves,labels,relations} = Motor
+const rootIds = Plexus.roots
+const rootDistractors = ['c1','c2','c3','c4','t2','t3','t4','t5']
+const rootLabels = Object.fromEntries([...rootIds,...rootDistractors].map(id=>[id,Plexus.byId[id]?.name||({'c1':'Cervical 1 (C1)','c2':'Cervical 2 (C2)','c3':'Cervical 3 (C3)','c4':'Cervical 4 (C4)','t2':'Thoracic 2 (T2)','t3':'Thoracic 3 (T3)','t4':'Thoracic 4 (T4)','t5':'Thoracic 5 (T5)'}[id])]))
+const pools = {area:Object.keys(Motor.areas),action:Object.keys(actions),muscle:muscles.map(m=>m.id),nerve:motorNerves,root:[...rootIds,...rootDistractors]}
+const specs = {
+  areaMuscle:{title:'Area → muscles',from:'area',to:'muscle',relation:relations.areaMuscle,fromLabel:'areas and layers',toLabel:'muscles'},
+  areaNerve:{title:'Area → supplying nerves',from:'area',to:'nerve',relation:relations.areaNerve,fromLabel:'areas and layers',toLabel:'motor nerves'},
+  actionMuscle:{title:'Movement → muscles',from:'action',to:'muscle',relation:relations.actionMuscle,fromLabel:'movement names',toLabel:'muscle names'},
+  muscleNerve:{title:'Muscle → nerves',from:'muscle',to:'nerve',relation:relations.muscleNerve,fromLabel:'muscle names',toLabel:'nerve names'},
+  actionNerve:{title:'Movement → nerves',from:'action',to:'nerve',relation:relations.actionNerve,fromLabel:'movement names',toLabel:'nerve names'},
+  actionRoot:{title:'Movement → nerve roots',from:'action',to:'root',relation:relations.actionRoot,fromLabel:'movement names',toLabel:'nerve roots'},
+  muscleRoot:{title:'Muscle → nerve roots',from:'muscle',to:'root',relation:relations.muscleRoot,fromLabel:'muscle names',toLabel:'nerve roots'}
 }
-function best(i) {
-  try { return localStorage.getItem(key(i)) || '—' } catch { return '—' }
-}
-function menu() {
-  app.innerHTML = `<h1>Motor anatomy</h1><p>Phase 2 · 51 muscle entries, 35 actions and 14 motor nerves. Choose a short round. Best first-try scores stay on this device.</p>
-    <section class="grid">${modes.map(([title,desc],i)=>`
-      <a class="tile" href="motor.html?${i+1}"><small>0${i+1} · BEST ${best(i)}</small>
-      <strong>${title}</strong><span>${desc}</span></a>`).join('')}</section>
-    <details><summary>Study guide · Find a muscle, action or nerve</summary>
-    <input type="search" aria-label="Search motor reference" placeholder="Try deltoid, wrist or radial nerve">
-    <div id="guide"></div></details>`
-  const search=app.querySelector('input')
-  function reference() {
-    const cards=muscles.map(m=>`<article><strong>${m.name}</strong><p>${list(m.actions)}</p>
-      ${m.nerves.map(n=>labels[n]+' · nerve roots: '+Plexus.byId[n].levels.join(', ').toUpperCase()).join('<br>')}</article>`)
-    document.getElementById('guide').innerHTML=cards.filter(card=>card.toLowerCase().includes(search.value.trim().toLowerCase())).join('') || 'No matching entries.'
-  }
-  search.oninput=reference
-  reference()
-}
-function question(title,task,answer,bank,visual) {
-  const others = shuffle(bank.filter(id=>!answer.includes(id))).slice(0,Math.max(3,6-answer.length))
-  return {title,task,answer,options:shuffle([...answer,...others]),visual}
-}
-function deck(i) {
-  switch(i) {
-    case 0: return Object.keys(cues).map(id=>question('What movement is shown?','Choose one action.',[id],moves,id))
-    case 1: return muscles.map(m=>question(m.name,'Select the actions listed for this muscle.',m.actions,moves))
-    case 2: return moves.map(id=>question(labels[id],'Select the muscles listed for this action.',matches('actions',id),pool,id))
-    case 3: return muscles.map(m=>question(m.name,'Select the supplying nerve(s).',m.nerves,Motor.nerves))
-    case 4: return Motor.nerves.map(id=>question(labels[id],'Select the muscles supplied by this nerve.',matches('nerves',id),pool))
-    case 5: return Motor.nerves.map(id=>question(labels[id],'Select the roots of the whole nerve, not an individual muscle.',Plexus.byId[id].levels,Plexus.roots))
-    case 6: return shuffle(paths).slice(0,4).flatMap(path=>{
-      const nerve = path.at(-1)
-      const steps = path.slice(1,-1)
-      const target = deck(4).find(q=>q.title===labels[nerve])
-      if(!steps.length) return [{...target,title:list(path)}]
-      return [{...question(list([path[0],nerve]),'Choose intervening structures in order from root to nerve.',steps,
-        Plexus.parts.filter(n=>!Object.hasOwn(supplies,n.id)).map(n=>n.id)),ordered:true},target]
-    })
-    case 7: return shuffle([0,1,2,3,4,5].flatMap(j=>shuffle(deck(j)).slice(0,2)))
-  }
-}
-let rounds,index,score,selected,attempted,solved
-function start(retry) {
-  rounds = retry || (mode>=6 ? deck(mode) : shuffle(deck(mode)).slice(0,mode===0?12:10))
-  index=score=0
-  render()
-}
-function render() {
-  const q=rounds[index]
-  if(!q) return finish()
-  selected=[]
-  attempted=solved=false
-  const cue=cues[q.visual]
-  const picture=cue && q.visual!=='opposition'
-  app.innerHTML=`<h1 tabindex="-1">${modes[mode][0]}</h1>
-    <div class="bar"><small>${index+1} / ${rounds.length}</small><span>First try · ${score}</span></div>
-    <progress value="${index}" max="${rounds.length}"></progress>
-    <article><h2>${q.title}</h2>
-    ${picture?`<img src="movements/${q.visual}.webp" alt="Start on left, finish on right. ${cue}">`:''}
-    ${cue?`<details ${picture?'':'open'}><summary>Movement cue</summary>${cue}</details>`:''}
-    <p>${q.task} <b id="count"></b></p>
-    ${q.options.length>8?'<input type="search" placeholder="Filter names…" aria-label="Filter names">':''}
-    <div class="grid" id="choices"></div>
-    <div id="feedback" role="status"></div>
-    <div class="bar"><button class="primary" id="check">Check answer</button>
-    <button id="show">Show answer</button><button id="next" disabled>Next →</button></div></article>`
-  const find=id=>document.getElementById(id)
-  const feedback=find('feedback')
-  const search=app.querySelector('input')
-  const buttons=q.options.map(id=>{
-    const b=document.createElement('button')
-    find('choices').append(b)
-    b.onclick=()=>{
-      if(solved) return
-      selected=selected.includes(id)?selected.filter(x=>x!==id):q.answer.length===1?[id]:[...selected,id]
-      feedback.textContent=''
-      paint()
+const app=document.querySelector('#app'),query=new URLSearchParams(location.search)
+const sensory=typeof Sensory!=='undefined'
+const reflexes=typeof Reflexes!=='undefined'
+const groups=reflexes?Reflexes.sites:Motor.joints
+const region=sensory && Object.hasOwn(Sensory.regions,query.get('region'))?query.get('region'):'all'
+const level=sensory||reflexes?'Beginner':Object.hasOwn(Motor.levels,query.get('level'))?query.get('level'):null
+let joint=!sensory && level && Object.hasOwn(groups,query.get('joint'))?query.get('joint'):null
+const drafts=new Map()
+const requested=query.get('assignment'),challenge=query.get('challenge')==='1',grand=query.get('grand')==='1'
+const focusArea=!grand && requested==='muscleNerve' && pools.area.includes(query.get('area')) ? query.get('area') : null
+const label=id=>(reflexes && (Reflexes.labels[id] || Plexus.byId[id]?.name))||(sensory && (Sensory.labels[id] || Plexus.byId[id]?.name))||labels[id]||rootLabels[id]||id
+const shuffle=items=>{const copy=[...items];for(let i=copy.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[copy[i],copy[j]]=[copy[j],copy[i]]}return copy}
+const scoreKey=name=>'neuro.motor.builder.'+name+(focusArea?'.'+focusArea:'')
+function best(name){try{return localStorage.getItem(scoreKey(name))||'—'}catch{return'—'}}
+function setBest(name,percent){try{localStorage.setItem(scoreKey(name),Math.max(parseInt(best(name))||0,percent)+'%')}catch{}}
+function menu(){
+  const tiles=Object.entries(specs).map(([id,s])=>`<a class="tile" href="motor.html?assignment=${id}"><small>${s.fromLabel.toUpperCase()} → ${s.toLabel.toUpperCase()} · BEST ${best(id)}</small><strong>${s.title}</strong><span>Draw every directed match from the left list to the mixed name bank.</span></a>`).join('')
+  app.innerHTML=`<h1>Motor connections</h1><p>Build the relationships from memory. Start with no arrows, choose a left-hand name, then choose its matching name on the right. Distractors are intentionally mixed into the bank.</p><section class="grid">${tiles}<a class="tile" href="motor.html?grand=1"><small>01 · BEST ${best('grand')}</small><strong>Grand Challenge</strong><span>Complete all five relationship builders in sequence.</span></a></section><details><summary>Study guide · Search motor names</summary><input type="search" aria-label="Search motor reference" placeholder="Try deltoid, wrist or radial nerve"><div id="guide"></div></details>`
+  app.querySelector('.grid').insertAdjacentHTML('afterend',`
+    <h2>Practice by area</h2>
+    <p>Match each muscle in one group to its supplying nerve or nerves.</p>
+    <input id="area-search" type="search" aria-label="Search areas" placeholder="Try forearm, shoulder or hand">
+    <div id="areas" class="grid">${pools.area.map(id=>
+      `<a class="button" href="motor.html?assignment=muscleNerve&area=${id}">${label(id)}</a>`).join('')}</div>
+    <p id="empty" hidden>No matching areas.</p>`)
+  get('area-search').oninput=e=>{
+    const terms=e.target.value.toLowerCase().trim().split(/\s+/)
+    for(const link of get('areas').children){
+      link.hidden=!terms.every(term=>link.textContent.toLowerCase().includes(term))
     }
-    return b
-  })
-  function paint(mark=false) {
-    find('count').textContent=selected.length+' / '+q.answer.length+' selected'
-    buttons.forEach((b,i)=>{
-      const id=q.options[i], pos=selected.indexOf(id), expected=q.answer.indexOf(id)
-      const chosen=pos>=0
-      b.hidden=!!search && !labels[id].toLowerCase().includes(search.value.trim().toLowerCase())
-      b.setAttribute('aria-pressed',chosen)
-      let prefix=chosen?(q.ordered?(pos+1)+'. ':'✓ '):''
-      b.className=''
-      if(mark && (chosen || expected>=0)) {
-        const status=!chosen?'Missing':expected<0?'Wrong':q.ordered && pos!==expected?'Wrong order':'Correct'
-        b.className=status==='Correct'?'good':status==='Missing'?'miss':'bad'
-        prefix=status+' · '+prefix
-      }
-      b.textContent=prefix+labels[id]
-    })
+    get('empty').hidden=!!get('areas').querySelector('a:not([hidden])')
   }
-  if(search) search.oninput=()=>paint(attempted && !!feedback.textContent)
-  function check(reveal) {
-    const result=Plexus.compare(q.answer,selected)
-    const ok=result.ok && (!q.ordered || q.answer.every((id,i)=>selected[i]===id))
-    if(!attempted && !reveal && ok) {score++;q.first=true}
-    attempted=true
-    solved=ok || reveal
-    if(search) {search.value='';search.disabled=solved}
-    paint(true)
-    feedback.textContent=(reveal?'Answer shown. ':ok?'Correct. ':'Review the marked choices and try again. ')+
-      (solved || q.ordered ? q.answer.map(id=>labels[id]).join(q.ordered?' → ':' · '):'')+
-      (result.extra.length?' Not in this set: '+list(result.extra)+'.':'')+
-      (result.missing.length?' Missing: '+list(result.missing)+'.':'')
-    if(solved) {
-      const muscle=muscles.find(m=>m.name===q.title)
-      if(muscle) feedback.textContent+=' — '+muscle.name+': '+list(muscle.nerves)+' → '+list(muscle.actions)+'.'
-      if(q.visual) feedback.textContent+=' — '+labels[q.visual]+': '+list(matches('actions',q.visual))+'.'
-      app.querySelector('.bar span').textContent='First try · '+score
-      buttons.forEach(b=>b.disabled=true)
-      find('show').disabled=find('check').disabled=true
-      find('next').disabled=false
-      find('next').focus()
+  const search=app.querySelector('details input'),guide=app.querySelector('#guide'),entries=[...pools.action,...pools.muscle,...pools.nerve,...pools.root]
+  const render=()=>guide.innerHTML=entries.filter(id=>label(id).toLowerCase().includes(search.value.trim().toLowerCase())).map(id=>`<article><strong>${label(id)}</strong></article>`).join('')||'No matching entries.'
+  search.oninput=render;render()
+  const drills=document.createElement('details')
+  drills.innerHTML='<summary>Individual drills, area practice and Grand Challenge</summary>'
+  drills.append(...app.childNodes)
+  app.innerHTML=`<small>PHASE 2 · UPPER LIMB</small><h1>Motor connections</h1>
+    <p>All ${pools.action.length} movements share one board. Choose a depth and connect the columns in any order.</p>
+    <a class="tile" href="motor.html?level=Expert&joint=shoulder"><strong>Practice by joint →</strong><span>Trace one joint or region at a time, from movements to roots.</span></a>
+    <section class="depth">
+      <div><b>Difficulty</b><b>Unboxing depth</b></div>
+      ${Object.entries(Motor.levels).map(([name,path])=>
+        `<a href="motor.html?level=${name}"><strong>${name}</strong><span>${path.join(' → ')}</span></a>`).join('')}
+    </section>
+    <p>Compartments include regional muscle groups and layers. Roots refer to whole nerves. Expert follows each nerve back to its origin, skipping layers where appropriate.</p>`
+  drills.querySelector('h1').remove()
+  app.append(drills)
+}
+function assignmentDeck(id,isChallenge){
+  const spec=specs[id]
+  const count=spec.from==='area'?3:isChallenge?8:12
+  const sources=focusArea ? shuffle(relations.areaMuscle[focusArea]) : shuffle(pools[spec.from]).slice(0,count)
+  const expected=new Map(sources.map(source=>[source,spec.relation[source]]))
+  const needed=[...new Set(sources.flatMap(source=>expected.get(source)))]
+  const extras=spec.from==='area'||focusArea?4:isChallenge?5:8
+  const distractors=shuffle(pools[spec.to].filter(id=>!needed.includes(id))).slice(0,extras)
+  return {id,spec,sources,targets:shuffle([...needed,...distractors]),expected}
+}
+function grandDeck(){return Object.keys(specs).filter(id=>specs[id].from!=='area').map(id=>assignmentDeck(id,true))}
+let rounds,roundIndex,edges,marked,studyMode,score
+function levelDeck(){
+  const {columns,expected}=reflexes?Reflexes.board(joint):sensory?Sensory.board(region):Motor.board(level,joint)
+  for(const column of columns){
+    const extras=!joint && column.title==='Root'?shuffle(rootDistractors).slice(0,4):[]
+    column.ids=shuffle([...column.ids,...extras])
+  }
+  const title=reflexes?'Beginner · Tendon reflexes':sensory?'Beginner · Sensory connections':level+' · '+(joint?Motor.joints[joint][0]:'Motor connections')
+  return [{id:level,spec:{title},columns,expected}]
+}
+function start(){
+  rounds=level?levelDeck():grand?grandDeck():[assignmentDeck(requested||'actionMuscle',challenge)]
+  roundIndex=score=0
+  renderRound()
+}
+let selected, observer
+const undoStack=[]
+const get=id=>document.getElementById(id)
+const visibleEdges=()=>studyMode ? expectedEdges(rounds[roundIndex]) : edges
+
+function selectNode(id,side){
+  const round=rounds[roundIndex]
+  if(level && !studyMode){
+    const origin=round.columns.findIndex(c=>c.ids.includes(selected))
+    const target=round.columns.findIndex(c=>c.ids.includes(id))
+    const forward=target===origin+1 || (level==='Expert' && origin===3 && target>=6)
+    side=selected && forward?'to':target<round.columns.length-1?'from':'to'
+    if(selected && side==='to' && !forward){
+      setMessage(reflexes?'Connect the tap site to a reflex first.':sensory?'Select a cutaneous nerve before its parent.':'Connect to the next column. Only early nerve branches can skip layers.')
+      return
     }
   }
-  find('check').onclick=()=>check(false)
-  find('show').onclick=()=>check(true)
-  find('next').onclick=()=>{index++;render()}
+  if(studyMode || side==='from'){
+    selected=selected===id ? null : id
+    if(level && !studyMode)setMessage(selected?'Choose a destination to the right.':'Selection cleared.')
+    paint()
+    return
+  }
+  if(!selected){
+    get('help').textContent='Choose a left-hand name first.'
+    return
+  }
+  const index=edges.findIndex(([a,b])=>a===selected && b===id)
+  undoStack.push(edges.slice())
+  if(index<0) edges.push([selected,id])
+  else edges.splice(index,1)
+  get('help').textContent=(index<0?'Added: ':'Removed: ')+label(selected)+' → '+label(id)
+  selected=null
+  marked=false
   paint()
-  app.querySelector('h1').focus()
-  window.scrollTo(0,0)
 }
-function finish() {
-  const percent=Math.round(100*score/rounds.length)
-  if(!rounds.review) {
-    try {localStorage.setItem(key(mode),Math.max(parseInt(best(mode))||0,percent)+'%')} catch {}
+function undo(){
+  if(studyMode || !undoStack.length)return
+  edges=undoStack.pop()
+  selected=null
+  marked=false
+  setMessage('Last change undone. Arrows on board: '+edges.length)
+  paint()
+}
+function setMessage(message){get('help').textContent=message}
+function expectedEdges(round){return [...round.expected].flatMap(([source,targets])=>targets.map(target=>[source,target]))}
+function correctEdges(round){const answer=new Set(expectedEdges(round).map(([a,b])=>a+'>'+b));return edges.filter(([a,b])=>answer.has(a+'>'+b))}
+function explain(round){
+  if(sensory || reflexes){
+    const wrong=edges.find(([a,b])=>!round.expected.get(a).includes(b))
+    if(wrong){
+      const [a,b]=wrong
+      if(!round.expected.get(a).length)return label(a)+' is not tested at this tap site. Remove its arrow.'
+      return label(a)+': '+'connect to '+label(round.expected.get(a)[0])+', not '+label(b)+'.'
+    }
+    const missing=[...round.expected.keys()].find(a=>round.expected.get(a).length && !edges.some(edge=>edge[0]===a))
+    return missing?'Still unmatched: '+label(missing)+'.':''
   }
-  const missed=rounds.filter(q=>!q.first)
-  app.innerHTML=`<h1>Round complete</h1><article><h2>${score} / ${rounds.length} on the first try</h2>
-    <p>${missed.length} to review · Best full round: ${best(mode)}</p>
-    <div class="bar"><button class="primary">New round</button>${missed.length?'<button id="retry">Retry missed</button>':''}</div></article>`
-  app.querySelector('button').onclick=()=>start()
-  if(missed.length) document.querySelector('#retry').onclick=()=>{missed.review=true;start(missed)}
-  app.querySelector('button').focus()
+  const right=new Set(expectedEdges(round).map(([a,b])=>a+'>'+b)),missing=expectedEdges(round).filter(([a,b])=>!edges.some(edge=>edge[0]===a&&edge[1]===b)),extra=edges.filter(([a,b])=>!right.has(a+'>'+b)),bits=[];if(extra.length)bits.push('Red arrows are not part of this assignment.');if(missing.length)bits.push('At least one expected arrow is still missing.');return bits.join(' ')}
+function check(){marked=true;const round=rounds[roundIndex],answer=expectedEdges(round),correct=correctEdges(round);setMessage((correct.length===answer.length&&edges.length===answer.length?'Complete! Every directed relationship is correct.':`${correct.length} correct · ${edges.length-correct.length} incorrect · ${answer.length-correct.length} connections still needed.`)+' '+explain(round));paint()}
+function reveal(){
+  studyMode=!studyMode
+  selected=null
+  get('reveal').textContent=studyMode?'Resume build':'Show answer'
+  setMessage(studyMode?'Study view: select a name to isolate its arrows.':'Your arrows are restored.')
+  paint()
 }
-if(modes[mode]) start()
+function next(){const round=rounds[roundIndex],answer=expectedEdges(round),complete=correctEdges(round).length===answer.length&&edges.length===answer.length;if(studyMode || !marked || !complete)return;if(!studyMode)score++;if(roundIndex+1>=rounds.length){finish();return}roundIndex++;edges=[];marked=false;studyMode=false;selected=null;renderRound()}
+function finish(){
+  observer.disconnect()
+  if(reflexes){
+    app.innerHTML='<h1>Reflex connections complete</h1><button id="again">Practice again</button> <a href="reflexes.html">All reflexes</a>'
+    get('again').onclick=start
+    get('again').focus()
+    return
+  }
+  if(sensory){
+    app.innerHTML='<h1>All '+rounds[0].columns[0].ids.length+' territories matched</h1><button id="again">Practice again</button> <a href="brachial-plexus.html">Brachial plexus</a>'
+    get('again').onclick=start
+    get('again').focus()
+    return
+  }
+  const percent=Math.round(score/rounds.length*100);if(!challenge&&!grand)setBest(rounds[0].id,percent);if(grand)setBest('grand',percent);app.innerHTML=`<h1>Round complete</h1><article><h2>${score} / ${rounds.length} builders completed</h2><p>Best score: ${grand?best('grand'):best(rounds[0].id)}</p><div class="bar"><button class="primary" id="again">New round</button><a class="button" href="motor.html">All motor builders</a></div></article>`;app.querySelector('#again').onclick=start}
+
+function attachPreview(button,id){
+  const icon=document.createElement('span')
+  icon.className='photo'
+  icon.textContent='📷'
+  icon.setAttribute('aria-hidden','true')
+  button.append(icon)
+  button.title='Right-click, tap the camera or press Shift+F10 for an illustration'
+  button.setAttribute('aria-keyshortcuts','Shift+F10')
+  function preview(event){
+    event.preventDefault()
+    event.stopPropagation()
+    if(get('preview').open)return
+    const {html,cue}=sensory?sensoryIllustrations.preview(Sensory.sites.find(s=>s.id===id)):movementImage(id,cues)
+    get('preview-title').textContent=label(id)
+    get('picture').innerHTML=html
+    get('caption').textContent=cue
+    get('preview').showModal()
+  }
+  icon.onclick=preview
+  button.oncontextmenu=preview
+  button.onkeydown=e=>{
+    if(e.key==='ContextMenu'||(e.shiftKey && e.key==='F10'))preview(e)
+  }
+}
+
+function jointTabs(){
+  const tabs=[['',[reflexes?'All reflexes':'All movements']],...Object.entries(groups)]
+  return '<nav class="joints" aria-label="Practice by joint or region">'+tabs.map(([key,[name]])=>
+    `<button data-joint="${key}" aria-pressed="${key===(joint||'')}">${name}</button>`).join('')+'</nav>'
+}
+function switchJoint(key){
+  if(key===joint)return
+  drafts.set(joint,{rounds,edges,history:undoStack.slice()})
+  joint=key
+  const url=new URL(location.href)
+  if(joint)url.searchParams.set('joint',joint)
+  else url.searchParams.delete('joint')
+  history.replaceState(null,'',url)
+  const saved=drafts.get(joint)
+  rounds=saved?.rounds || levelDeck()
+  renderRound()
+  if(saved){
+    edges=saved.edges
+    undoStack.push(...saved.history)
+    paint()
+  }
+  app.querySelector('[data-joint][aria-pressed=true]').focus()
+}
+function renderRound(){
+  observer?.disconnect()
+  const round=rounds[roundIndex]
+  edges=[]
+  undoStack.length=0
+  marked=studyMode=false
+  selected=null
+  app.innerHTML=`
+    <h1 tabindex="-1">${grand?'Grand Challenge · ':''}${round.spec.title}</h1>
+    ${level && !sensory?jointTabs():''}
+    ${reflexes?'<p>Choose a tap site, then its reflex. Select that reflex again and connect it to its nerve. A nerve can serve more than one reflex. Leave unused options blank. Repeat a pair to remove it.</p>':''}
+    ${sensory?`<nav aria-label="Sensory assignments">${Object.entries(Sensory.regions).map(([key,name])=>
+        key===region?'<strong aria-current="page">'+name+'</strong>':'<a class="button" href="sensory.html?region='+key+'">'+name+'</a>').join('')}</nav>
+      <p>Match each skin territory to its cutaneous nerve or branch. Then select that branch again and connect it to its parent nerve or cord. Shared branches need only one outgoing arrow. Leave unrelated choices unused. Repeat a pair to remove it.</p>`:level&&!reflexes?`<p>${Motor.levels[level].join(' → ')}</p>
+      <p>Start in any column except the last. Select a name, then its match in the next column. Repeat a pair to remove it.
+      ${level==='Expert'?'Early nerves can connect directly to a trunk or root.':''}
+      ${round.columns.length>2?'Match each pair independently. Not every muscle in a group performs every linked movement.':''}</p>`:''}
+    ${focusArea?`<h2>${label(focusArea)}</h2>`:''}
+    ${round.spec.from==='area'?`<p>Match each group to every ${round.id==='areaNerve'?'nerve supplying a listed muscle in that group, not nerves just passing through':'listed muscle in that group'}.</p>`:''}
+    ${level?'':`<div class="bar"><small>${roundIndex+1} / ${rounds.length}</small><span>Builders complete · ${score}</span></div>
+    <progress value="${roundIndex}" max="${rounds.length}"></progress>
+    <p>Choose a left name, then a right name. Repeat a pair to remove its arrow. Leave unrelated names unused.</p>`}
+    ${(round.columns || [round]).some(c=>(c.ids || c.sources).some(id=>actions[id]))?
+      '<p>Movement images: right-click a movement, tap 📷 or press Shift+F10.</p>':''}
+    ${sensory?'<p>Skin landmarks: right-click a territory, tap 📷 or press Shift+F10.</p>':''}
+    <div class="controls"><nav><button id="undo" disabled>↶ Undo</button>
+    <button id="check">Check build</button><button id="reveal">Show answer</button>
+    <button id="next" disabled>Next →</button></nav>
+    ${level?'<input id="find-name" type="search" aria-label="Find a name" placeholder="Find a name · Enter to jump"><div id="position"></div>':''}
+    <div id="help" role="status">Choose a name to start.</div></div>
+    <div class="viewport"><main id="board"><svg aria-hidden="true"></svg></main></div>`
+  for(const tab of app.querySelectorAll('[data-joint]'))tab.onclick=()=>switchJoint(tab.dataset.joint||null)
+  get('check').onclick=check
+  get('undo').onclick=undo
+  get('reveal').onclick=reveal
+  get('next').onclick=next
+  if(level){
+    const search=get('find-name')
+    search.oninput=()=>{
+      const term=search.value.trim().toLowerCase()
+      const nodes=[...get('board').querySelectorAll('.node')]
+      for(const node of nodes)node.classList.toggle('found',!!term && node.textContent.toLowerCase().includes(term))
+      const count=get('board').querySelectorAll('.found').length
+      setMessage(term?count+' matches · Enter to jump to the first':'Choose a name.')
+    }
+    search.onkeydown=e=>{
+      if(e.key!=='Enter')return
+      const match=get('board').querySelector('.found')
+      if(match){
+        match.focus()
+        match.scrollIntoView({block:'center'})
+      }
+    }
+  }
+  if(roundIndex===rounds.length-1)get('next').textContent='Finish →'
+  observer=new ResizeObserver(draw)
+  observer.observe(get('board'))
+  const columns=round.columns || [{ids:round.sources},{ids:round.targets}]
+  if(level){
+    get('board').classList.add('sequence')
+    if(columns.length===2)get('board').classList.add('pair')
+    else get('board').style.minWidth='min-content'
+  }
+  for(const [index,{title,ids}] of columns.entries()){
+    const side=index===0?'from':'to'
+    const column=document.createElement('div')
+    if(level){
+      column.className='column'
+      column.innerHTML=`<strong>${title}</strong>`
+    }else column.id=side
+    get('board').append(column)
+    for(const id of ids){
+      const button=document.createElement('button')
+      button.className='node'
+      button.dataset.id=id
+      button.textContent=label(id)
+      if(sensory ? index===0 : Object.hasOwn(actions,id))attachPreview(button,id)
+      button.onclick=()=>selectNode(id,side)
+      button.onpointerenter=button.onfocus=()=>highlight(id)
+      button.onpointerleave=button.onblur=()=>highlight(selected)
+      column.append(button)
+      observer.observe(button)
+    }
+  }
+  app.querySelector('h1').focus()
+  paint()
+}
+
+function highlight(id){
+  const peers=new Set()
+  for(const path of get('board').querySelectorAll('path')){
+    const pair=path.dataset.pair.split(':')
+    const match=pair.includes(id)
+    if(match) peers.add(pair.find(x=>x!==id))
+    path.classList.toggle('lit',match)
+    path.classList.toggle('dim',!!id && !match)
+  }
+  for(const node of get('board').querySelectorAll('.node')){
+    node.classList.toggle('related',peers.has(node.dataset.id))
+  }
+}
+
+function draw(){
+  const svg=app.querySelector('#board svg')
+  if(!svg)return
+  // Without a viewBox one SVG unit equals one CSS pixel, even after reflow.
+  const origin=svg.getBoundingClientRect()
+  const points={}
+  for(const node of get('board').querySelectorAll('.node')){
+    const r=node.getBoundingClientRect()
+    points[node.dataset.id]=[r.left-origin.left+r.width/2,r.top-origin.top+r.height/2,r.width/2]
+  }
+  const visible=visibleEdges()
+  const detours=new Map()
+  // Route early branches in the clear lane below the column headings.
+  if(level==='Expert'){
+    const {columns}=rounds[roundIndex]
+    const bypass=visible.filter(([a,b])=>columns[3].ids.includes(a) && !columns[4].ids.includes(b))
+    bypass.forEach(([a,b],i)=>{
+      const key=a+':'+b
+      const lane=52+36*(i+1)/(bypass.length+1)
+      const gap=12+33*(i+1)/(bypass.length+1)
+      detours.set(key,{lane,gap})
+    })
+  }
+  const curves=brachialArrows(visible,points,64,24,detours)
+  const expected=rounds[roundIndex].expected
+  svg.innerHTML=arrowTip('context-stroke')+visible.map(([a,b])=>{
+    const key=a+':'+b
+    const status=studyMode?'yes':!marked?'raw':expected.get(a).includes(b)?'yes':'no'
+    return `<path data-pair="${key}" class="${status}" d="${curves[key]}" marker-end="url(#arrow-tip)"/>`
+  }).join('')
+  highlight(selected)
+}
+function paint(){
+  if(level){
+    get('position').textContent=visibleEdges().length+' / '+expectedEdges(rounds[roundIndex]).length+' arrows'+
+      (selected?' · Selected: '+label(selected):'')
+  }
+  for(const node of get('board').querySelectorAll('.node')){
+    const active=selected===node.dataset.id
+    node.classList.toggle('sel',active)
+    node.setAttribute('aria-pressed',active)
+  }
+  const round=rounds[roundIndex]
+  get('next').disabled=studyMode || !marked || edges.length!==expectedEdges(round).length ||
+    correctEdges(round).length!==edges.length
+  get('check').disabled=studyMode
+  get('undo').disabled=studyMode || !undoStack.length
+  draw()
+}
+if(Object.hasOwn(specs,requested)||grand||level)start()
 else menu()

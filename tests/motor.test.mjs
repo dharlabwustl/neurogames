@@ -1,9 +1,136 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import motor from '../docs/motor-model.js'
+
+test('joint boards cover every movement and include only relevant links at each depth',()=>{
+  const moves=Object.values(motor.joints).flatMap(group=>group.slice(1))
+  assert.deepEqual(new Set(moves),new Set(Object.keys(motor.actions)))
+  for(const level of Object.keys(motor.levels)){
+    const full=motor.board(level)
+    for(const joint of Object.keys(motor.joints)){
+      const {columns,expected}=motor.board(level,joint)
+      assert.deepEqual(columns[0].ids,motor.joints[joint].slice(1))
+      const used=new Set([...expected.keys(),...[...expected.values()].flat()])
+      assert.deepEqual(new Set(columns.flatMap(c=>c.ids)),used)
+      for(const [source,targets] of expected){
+        assert.ok(targets.length && targets.every(t=>full.expected.get(source).includes(t)))
+      }
+    }
+  }
+})
+import curves from '../docs/brachial-arrows.js'
+
+test('motor arrows meet button edges and fan out only for visible matches',()=>{
+  const points={move:[70,100,55],a:[300,40,70],b:[300,160,70]}
+  const single=curves([['move','a']],points,64,24)
+  assert.match(single['move:a'],/^M125 100 C.* 230 40$/)
+  const both=curves([['move','a'],['move','b']],points,64,24)
+  assert.match(both['move:a'],/^M125 93 C/)
+  assert.match(both['move:b'],/^M125 107 C.* 230 160$/)
+})
 import plexus from '../docs/plexus-model.js'
 import cues from '../docs/motor-cues.js'
+import movementImage from '../docs/motor-images.js'
+
+test('each movement has a caption and a local image or paired diagram',()=>{
+  for(const id of Object.keys(motor.actions)){
+    const {html,cue}=movementImage(id,cues)
+    assert.ok(cue.length>0)
+    if(html.startsWith('<img')){
+      assert.ok(html.includes('src="movements/'+id+'.webp"'))
+      assert.ok(readFileSync('docs/movements/'+id+'.webp').length)
+    }else assert.match(html,/<svg.*Start.*Finish/s)
+  }
+})
 import {readFileSync} from 'node:fs'
+import {runInNewContext} from 'node:vm'
+
+test('a single board contains every level link and no duplicate names',()=>{
+  for(const [level,titles] of Object.entries(motor.levels)){
+    const {columns,expected}=motor.board(level)
+    assert.deepEqual(columns.map(c=>c.title),titles)
+    const ids=columns.flatMap(c=>c.ids)
+    assert.equal(new Set(ids).size,ids.length)
+    for(const [source,targets] of expected){
+      const i=columns.findIndex(c=>c.ids.includes(source))
+      assert.ok(i>=0)
+      for(const target of targets)assert.ok(columns.slice(i+1).some(c=>c.ids.includes(target)))
+    }
+  }
+  assert.deepEqual(motor.board('Expert').expected.get('long_thoracic'),['c5','c6','c7'])
+})
+
+test('every level starts with all movements and keeps their group answers separate',()=>{
+  const ids=Object.keys(motor.actions)
+  for(const level of Object.keys(motor.levels)){
+    const [first,second]=motor.unbox(ids,level)
+    assert.deepEqual([...first.expected.keys()],ids)
+    for(const id of ids){
+      const areas=motor.muscles.filter(m=>m.actions.includes(id)).map(m=>m.area)
+      assert.deepEqual(new Set(first.expected.get(id)),new Set(areas))
+    }
+    if(second)assert.deepEqual(Object.fromEntries(second.expected),motor.relations.areaMuscle)
+  }
+})
+
+test('unboxing keeps muscles movement-specific and follows actual origins',()=>{
+  for(const action of Object.keys(motor.actions)){
+    for(const [level,count] of Object.entries({Beginner:1,Elementary:2,Intermediate:3,Advanced:4})){
+      assert.equal(motor.unbox(action,level).length,count)
+    }
+    const steps=motor.unbox(action,'Expert')
+    assert.deepEqual([...steps[1].expected.values()].flat().sort(),[...motor.chains[action].muscles].sort())
+    const paths=motor.paths.filter(path=>motor.chains[action].nerves.includes(path.at(-1)))
+    const reversed=paths.flatMap(path=>path.slice(1).map((id,i)=>id+':'+path[i]))
+    const actual=steps.slice(3).flatMap(step=>[...step.expected].flatMap(([id,ids])=>ids.map(p=>id+':'+p)))
+    assert.deepEqual(new Set(actual),new Set(reversed))
+  }
+  assert.deepEqual(motor.unbox('rotate','Expert')[3].expected.get('long_thoracic'),['c5','c6','c7'])
+  assert.equal(motor.unbox('dip','Expert').length,7)
+})
+
+test('regional boards cover every entry once and use direct motor supply',()=>{
+  const {areaMuscle,areaNerve}=motor.relations
+  assert.deepEqual(Object.values(areaMuscle).flat().sort(),motor.muscles.map(m=>m.id).sort())
+  for(const area of Object.keys(motor.areas)){
+    const members=motor.muscles.filter(m=>areaMuscle[area].includes(m.id))
+    assert.ok(members.length)
+    assert.deepEqual(areaNerve[area],[...new Set(members.flatMap(m=>m.nerves))])
+  }
+  assert.deepEqual(areaNerve.armFront,['musculocutaneous'])
+  assert.deepEqual(areaNerve.frontDeep,['median','ulnar'])
+  assert.equal(areaMuscle.cuff.length,4)
+  assert.ok(!areaMuscle.cuff.includes('muscle-deltoid'))
+})
+
+test('undo reverses removals and additions, but not during study',()=>{
+  const ui=readFileSync('docs/motor.js','utf8')
+  const context={Motor:motor,Plexus:plexus,URLSearchParams,location:{search:''},
+    document:{querySelector:()=>null,getElementById:()=>({})}}
+  runInNewContext(ui.slice(0,ui.indexOf('if(Object.hasOwn(specs,'))+`
+    paint=()=>{}
+    rounds=[{expected:new Map([['dip',['median']]])}]
+    roundIndex=0
+    edges=[]
+    function toggle(){
+      selectNode('dip','from')
+      selectNode('median','to')
+    }
+    toggle()
+    toggle()
+    studyMode=true
+    undo()
+    const counts=[edges.length]
+    studyMode=false
+    undo()
+    counts.push(edges.length)
+    undo()
+    undo()
+    counts.push(edges.length)
+    globalThis.result=counts.join(',')
+  `,context)
+  assert.equal(context.result,'0,1,0')
+})
 
 test('motor IDs, reverse associations and split supply',()=>{
   const ids=[...motor.muscles.map(m=>m.id),...Object.keys(motor.actions),...plexus.nodes.map(n=>n.id)]
@@ -30,5 +157,28 @@ test('movement prompts use saved cues',()=>{
   for(const [id,cue] of Object.entries(cues)){
     assert.ok(motor.actions[id])
     assert.ok(jobs.find(j=>j.out===id+'.webp').prompt.endsWith(cue))
+  }
+})
+
+test('motor chains connect each movement to muscles and their supplying nerves',()=>{
+  for(const [action,chain] of Object.entries(motor.chains)) {
+    assert.deepEqual(chain.muscles,motor.matches('actions',action))
+    assert.ok(chain.muscles.length)
+    assert.deepEqual(chain.nerves,[...new Set(chain.muscles.flatMap(id=>motor.muscles.find(m=>m.id===id).nerves))])
+    assert.ok(chain.nerves.every(id=>motor.nerves.includes(id)))
+  }
+  assert.deepEqual(motor.chains.dip.nerves,['median','ulnar'])
+})
+
+test('motor builder relations preserve directed matches across each assignment',()=>{
+  const {actionMuscle,muscleNerve,actionNerve,actionRoot,muscleRoot}=motor.relations
+  for(const [action,muscleIds] of Object.entries(actionMuscle)) {
+    assert.ok(muscleIds.length)
+    assert.deepEqual(actionNerve[action],[...new Set(muscleIds.flatMap(id=>muscleNerve[id]))])
+    assert.deepEqual(actionRoot[action],[...new Set(actionNerve[action].flatMap(id=>motor.nerves.includes(id)?plexus.byId[id].levels:[]))])
+  }
+  for(const muscle of motor.muscles) {
+    assert.deepEqual(muscleNerve[muscle.id],muscle.nerves)
+    assert.deepEqual(muscleRoot[muscle.id],[...new Set(muscle.nerves.flatMap(id=>plexus.byId[id].levels))])
   }
 })

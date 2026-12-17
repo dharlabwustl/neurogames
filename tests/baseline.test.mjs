@@ -3,13 +3,14 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {runInNewContext} from 'node:vm'
 const read=p=>readFileSync(p,'utf8')
+const arrows=read('docs/brachial-arrows.js')
 const {nodes,edges,distractors}=JSON.parse(read('data/brachial-plexus.json'))
 test('Grand Challenge answer preview cannot unlock root recall',()=>{
  const els={}
  const document={body:{},querySelector:k=>els[k]??={},getElementById:k=>els[k]??={after(){}},
    querySelectorAll:()=>[],createElement:()=>els.advance={}}
  const scripts=read('docs/game.html').split('<script>').slice(1).map(s=>s.split('</script>')[0])
- const result=runInNewContext([read('docs/plexus-model.js'),...scripts,`
+ const result=runInNewContext([arrows,read('docs/plexus-model.js'),...scripts,`
    const advance=document.getElementById('advance')
    choose(0);act(1);reveal();check()
    const locked=advance.hidden
@@ -31,7 +32,7 @@ for (const [page,count,size] of [['game',33,36],['core',22,23]]) {
  assert.equal(new Set(pairs).size,size)
  const els={}
  const document={body:{},querySelector:k=>els[k]??={},getElementById:k=>els[k]??={}}
- const code=(page==='game'?read('docs/plexus-model.js')+'\n':'')+read('docs/'+page+'.html').split('<script>')[1].split('</script>')[0]
+ const code=arrows+'\n'+(page==='game'?read('docs/plexus-model.js')+'\n':'')+read('docs/'+page+'.html').split('<script>')[1].split('</script>')[0]
  if(page==='game'){
    const result=runInNewContext(code+`
      $('search').value='  TRUNK   upper anterior '

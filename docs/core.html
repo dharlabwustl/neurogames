@@ -1,6 +1,8 @@
 <!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Plexus • Unboxing Neuroanatomy</title>
 <link rel="manifest" href="app.webmanifest">
-<link rel="stylesheet" href="mobile.css">
+<link rel="stylesheet" href="mobile.css?v=6">
+<script src="brachial-arrows.js"></script>
+<script defer src="name-search.js"></script>
 <script defer src="mobile.js"></script>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:1180px;padding:3vw;background:#081522;color:#ebf5ff;font:16px system-ui}header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}small,footer,a{color:#92afc8;font-size:13px}small{letter-spacing:2px;color:#62dfc3;font-weight:bold}h1{font:normal clamp(30px,4vw,48px) Georgia;margin:7px 0 16px}button{background:#152a40;color:inherit;border:1px solid #34516b;border-radius:10px;padding:12px 16px;cursor:pointer;font:bold 15px system-ui}button:hover,button.on{background:#83ecd2;color:#092431}nav{justify-content:start}section{margin:15px 0;border:1px solid #294057;background:radial-gradient(ellipse at center,#142e43,#0d1e30);border-radius:18px;overflow:hidden}#frame{overflow:auto}svg{width:100%;min-width:760px;display:block}text{fill:#e4edf6;font:bold 15px system-ui;text-anchor:middle}.head{font: bold 13px system-ui;letter-spacing:1px;fill:#8caecb}path{fill:none;stroke:#40627c;stroke-width:3}.lit{stroke:#64e6c1;stroke-width:5;stroke-dasharray:10 5;animation:run 1s linear infinite}@keyframes run{to{stroke-dashoffset:-30}}@media(prefers-reduced-motion:reduce){.lit{animation:none}}article{padding:20px;background:#112639;border-top:1px solid #325069}h2{font-size:20px;margin:0 0 12px}#choices{display:flex;flex-wrap:wrap;gap:8px}#msg{margin:12px 0 0;color:#add5ed;line-height:1.5}#bar{height:4px;background:#64e6c1;transition:width .4s}button:disabled{opacity:.5}footer{line-height:1.6}
@@ -8,7 +10,7 @@ body{padding:14px;max-width:1350px}h1{font-size:32px;margin:4px 0}button{padding
 .note{font-size:14px;color:#b4ccd9;margin-top:6px}#grid .node:not(.empty){font-size:12px;line-height:1.06;overflow-wrap:anywhere;padding:0 2px}aside{max-height:510px;overflow:auto}#bank button{font-size:13px;padding:6px;text-align:left}aside small{letter-spacing:1px}main{grid-template-columns:minmax(0,1fr) 260px}#scroll{min-width:0}@media(max-width:1100px){aside{max-height:250px}}.node.missing{border-color:#ff9468}#reveal{border-color:#ffcf77;color:#ffcf77}#reveal:hover{color:#122536}.study .empty,.study aside{display:none}.study main{grid-template-columns:1fr}.study nav button:not(#reveal){display:none}.study #grid path{pointer-events:none}.study .node{cursor:pointer}.study #grid path.dim{opacity:.13}.study #grid path.strong{stroke:#ffcf77;stroke-width:3.6}.study #grid .node.sel{background:#ffcf77;color:#102336}</style><header><a target="_blank" rel="noopener" href="cards.html">Flashcards (100) ↗</a><div><small>UNBOXING NEUROANATOMY / FREE BUILD</small><h1>Build the brachial plexus</h1></div><span id="status"></span></header>
 <nav><button id="box" onclick="tool('box')">□ Box</button><button id="link" onclick="tool('link')">↗ Connect</button><button id="move" onclick="tool('move')">Move / swap</button><button id="erase" onclick="tool('erase')">Erase</button><button onclick="undo()">↶ Undo</button><button onclick="if(confirm('Clear your work and reshuffle?'))reset()">New puzzle</button><button class="on" onclick="check()">Check build</button><button id="reveal" onclick="reveal()">Show answer</button></nav>
 <div id="help" role="status"></div>
-<div class="note">Build the standard five-root plexus. Choose five anterior rami from the cervical and thoracic spinal nerves. Leave 16 names unused. Some labels combine real terms incorrectly. Anatomical variants are excluded.</div><main><div id="scroll"><div id="grid"></div></div><aside><small>38 NAMES · USE 22</small><div id="bank"></div></aside></main>
+<div class="note">Build the standard five-root plexus. Choose five anterior rami from the cervical and thoracic spinal nerves. Leave 16 names unused. Some labels combine real terms incorrectly. Anatomical variants are excluded.</div><main><div id="scroll"><div id="grid"></div></div><aside><small>38 NAMES · USE 22</small><div id="bank" data-search="Search unused names"></div></aside></main>
 <footer><a href="./">Include collateral branches →</a><span>Draw from origin to branch. Click a line to remove it.</span><a href="tiles.html">Play with pre-drawn lines →</a></footer>
 <script>
 const $=x=>document.getElementById(x),names='Cervical 5 (C5)|Cervical 6 (C6)|Cervical 7 (C7)|Cervical 8 (C8)|Thoracic 1 (T1)|Upper trunk|Middle trunk|Lower trunk|Anterior division of upper trunk|Posterior division of upper trunk|Anterior division of middle trunk|Posterior division of middle trunk|Anterior division of lower trunk|Posterior division of lower trunk|Lateral cord|Posterior cord|Medial cord|Musculocutaneous nerve|Median nerve|Axillary nerve|Radial nerve|Ulnar nerve|Cervical 1 (C1)|Cervical 2 (C2)|Cervical 3 (C3)|Cervical 4 (C4)|Thoracic 2 (T2)|Thoracic 3 (T3)|Thoracic 4 (T4)|Thoracic 5 (T5)|Superior cord|Inferior cord|Medial division of upper trunk|Lateral division of upper trunk|Medial division of middle trunk|Lateral division of middle trunk|Medial division of lower trunk|Lateral division of lower trunk'.split('|'),
@@ -69,17 +71,15 @@ return errors.length?' Replace '+errors.map(x=>names[x]).join(', ')+'. '+hints.j
 }
 function check(){marked=true;first=label=null;let c=score();paint(c===answer.size?'✓ Complete! All 22 structures and 23 directed connections are correct. The standard roots are C5 through T1.':c+' correct · '+(edges.length-c)+' incorrect (red dashes) · '+(answer.size-c)+' connections still needed. Orange borders mark incomplete boxes or extra names.'+explain())}
 function xy(i){if(saved&&layout[i])return layout[i];return [80+160*(i%6),42.5+85*Math.floor(i/6)]}
-function line([a,b],k){
+function line([a,b],k,curves){
 let [x,y]=xy(a),[u,v]=xy(b),dx=u-x,dy=v-y
-let f=1/Math.max(Math.abs(dx)/64,Math.abs(dy)/22)
-let X=x+dx*f,Y=y+dy*f,U=u-dx*f,V=v-dy*f
 let bend=(!dy&&Math.abs(dx)>160)||(!dx&&Math.abs(dy)>85)
-let d='M'+X+' '+Y+' L'+U+' '+V
+let d=curves[a+':'+b]
 if(bend&&!saved){if(!dy){let h=y+(y>255?-35:35);d='M'+x+' '+y+' L'+(x+Math.sign(dx)*36)+' '+h+' H'+(u-Math.sign(dx)*36)+' L'+(u-Math.sign(dx)*24)+' '+(y+Math.sign(h-y)*23)}
 else{let h=x+(x>480?-75:75);d='M'+x+' '+y+' L'+h+' '+(y+Math.sign(dy)*36)+' V'+(v-Math.sign(dy)*36)+' L'+(x+Math.sign(h-x)*64)+' '+(v-Math.sign(dy)*14)}}
 if(saved){
  let cls=inspect===null?'yes':[a,b].includes(inspect)?'strong':'dim'
- if(parents.length===33&&a===16&&b===18)d='M747 600 H781 V217 L826 205'
+
  return '<path data-pair="'+a+':'+b+'" class="'+cls+'" d="'+d+'" marker-end="url(#yes)"/>'
 }
 let c=marked?right([a,b])?'yes':'no':'raw'
@@ -90,8 +90,9 @@ $('status').textContent=(22-cells.filter(x=>x!==null).length)+' boxes left · '+
 if(saved)$('status').textContent='Study view · '+parents.length+' structures · '+answer.size+' connections'
 Object.keys(hints).forEach(m=>$(m).className=m===mode&&label===null?'on':'')
 $('bank').innerHTML=left.map(i=>'<button draggable="true" ondragstart="event.dataTransfer.setData(\'text/plain\',\''+i+'\')" class="'+(label===i?'sel':'')+'" onclick="choose('+i+')">'+names[i]+'</button>').join('')
+const curves=brachialArrows(edges,cells.map((_,i)=>xy(i)))
 let defs=['raw','yes','no'].map((id,i)=>'<marker id="'+id+'" markerWidth="5" markerHeight="5" refX="4.8" refY="2.5" orient="auto"><polygon points="0,0 5,2.5 0,5" fill="'+['#e7bb71','#59ecca','#ff7878'][i]+'"/></marker>').join('')
-$('grid').innerHTML='<svg viewBox="0 0 960 510" preserveAspectRatio="none"><defs>'+defs+'</defs>'+edges.map(line).join('')+'</svg>'+cells.map((v,i)=>{
+$('grid').innerHTML='<svg viewBox="0 0 960 510" preserveAspectRatio="none"><defs>'+defs+'</defs>'+edges.map((edge,k)=>line(edge,k,curves)).join('')+'</svg>'+cells.map((v,i)=>{
 let [x,y]=xy(i),bad=marked&&v!==null&&(v<0||v>=22||edges.filter(e=>e.includes(i)&&right(e)).length!==[...answer].filter(t=>t.split(':').includes(String(v))).length)
 return '<button class="node '+(v===null?'empty ':'')+(i===first?'sel ':'')+(bad?'missing':'')+'" style="left:'+x/9.6+'%;top:'+y/5.1+'%" onclick="act('+i+')" ondragover="event.preventDefault()" ondrop="dropName(event,'+i+')">'+(v===null?'+':names[v]||'□')+'</button>'}).join('')}
 function dropName(e,i){if(saved)return;e.preventDefault();let s=e.dataTransfer.getData('text/plain');if(s!==''&&names[+s]&&!cells.includes(+s)){choose(+s);act(i)}}

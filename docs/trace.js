@@ -106,21 +106,19 @@ function render(error) {
     button.classList.toggle('current',!!stage && steps.at(-1) === id)
     button.textContent = (id === target ? '★ ' : steps.includes(id) ? '✓ ' : '') + labels[id]
   }
-  const lines = new Set()
+  const pairs = new Set()
   steps.forEach((id,i) => {
     if (i%lengthOf(target) === 0) return
-    const [x,y] = positions[steps[i-1]]
-    const [u,v] = positions[id]
-    const dx = u-x, dy = v-y
-    const f = 1/Math.max(Math.abs(dx)/62,Math.abs(dy)/23)
-    let d = 'M'+(x+dx*f)+' '+(y+dy*f)+' L'+(u-dx*f)+' '+(v-dy*f)
-    if (id==='suprascapular') d='M308 199 H296 V43 H308'
-    if (id==='median' && steps[i-1]==='medial_cord') d='M744 600 H781 V217 L828 205'
-    lines.add('<path data-pair="'+steps[i-1]+':'+id+'" d="'+d+'"/>')
+    pairs.add(steps[i-1]+':'+id)
   })
-  document.querySelector('svg').innerHTML = '<g fill="none" stroke="#83ecd2" stroke-width="4">' + [...lines].join('') + '</g>'
+  const curves=brachialArrows([...pairs].map(pair=>pair.split(':')),positions,64,24)
+  const paths=[...pairs].map(key=>
+    `<path data-pair="${key}" d="${curves[key]}" marker-end="url(#arrow-tip)"/>`)
+  document.querySelector('svg').innerHTML = arrowTip('#83ecd2')+
+    '<g fill="none" stroke="#83ecd2" stroke-width="3">' + paths.join('') + '</g>'
 }
 
+highlightArrows(byId('board'),'button',node=>node.id)
 byId('undo').onclick = () => {
   attempts[target].pop()
   render()

@@ -5,6 +5,7 @@
 <title>Plexus anatomy · NeuroUnbox</title>
 <link rel="manifest" href="app.webmanifest">
 <link rel="stylesheet" href="mobile.css">
+<script src="brachial-arrows.js"></script>
 <script defer src="mobile.js"></script>
 <style>
 .lower #board{min-width:1100px}
@@ -16,8 +17,8 @@
 .lower-names button{width:100%;text-align:left;margin-top:5px;font-weight:500}
 .lower-names [aria-pressed=true]{font-weight:bold}
 .lower #board path[data-pair]{transition:opacity .12s}
-.lower #board .dim{opacity:.16}
-.lower #board .incident{stroke-width:3.5;stroke:#83ecd2}
+#board .dim{opacity:.16}
+#board .incident{stroke-width:3.5;stroke:#83ecd2}
 @media(min-width:1025px){
   body.lower:has(.lower-layout){max-width:1550px}
   .lower-layout{display:grid;grid-template-columns:minmax(0,1fr) clamp(235px,21vw,300px);gap:12px}
@@ -75,7 +76,7 @@ footer{margin-top:14px;font-size:14px;color:#b9cee1}
 <a href="https://www.kenhub.com/en/library/anatomy/brachial-plexus">Anatomy reference</a></footer>
 <script src="plexus-model.js"></script>
 <script src="ls-model.js"></script>
-<script src="ls-rounds.js?v=3"></script>
+<script src="ls-rounds.js?v=5"></script>
 <script src="ls-play.js?v=3"></script>
-<script src="anatomy.js?v=3"></script>
+<script src="anatomy.js?v=4"></script>
 </html>

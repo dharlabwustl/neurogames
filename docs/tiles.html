@@ -1,13 +1,15 @@
 <!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Plexus • Unboxing Neuroanatomy</title>
 <link rel="manifest" href="app.webmanifest">
-<link rel="stylesheet" href="mobile.css">
+<link rel="stylesheet" href="mobile.css?v=6">
+<script src="brachial-arrows.js"></script>
+<script defer src="name-search.js"></script>
 <script defer src="mobile.js"></script>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:1180px;padding:3vw;background:#081522;color:#ebf5ff;font:16px system-ui}header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}small,footer,a{color:#92afc8;font-size:13px}small{letter-spacing:2px;color:#62dfc3;font-weight:bold}h1{font:normal clamp(30px,4vw,48px) Georgia;margin:7px 0 16px}button{background:#152a40;color:inherit;border:1px solid #34516b;border-radius:10px;padding:12px 16px;cursor:pointer;font:bold 15px system-ui}button:hover,button.on{background:#83ecd2;color:#092431}nav{justify-content:start}section{margin:15px 0;border:1px solid #294057;background:radial-gradient(ellipse at center,#142e43,#0d1e30);border-radius:18px;overflow:hidden}#frame{overflow:auto}svg{width:100%;min-width:760px;display:block}text{fill:#e4edf6;font:bold 15px system-ui;text-anchor:middle}.head{font: bold 13px system-ui;letter-spacing:1px;fill:#8caecb}path{fill:none;stroke:#40627c;stroke-width:3}.lit{stroke:#64e6c1;stroke-width:5;stroke-dasharray:10 5;animation:run 1s linear infinite}@keyframes run{to{stroke-dashoffset:-30}}@media(prefers-reduced-motion:reduce){.lit{animation:none}}article{padding:20px;background:#112639;border-top:1px solid #325069}h2{font-size:20px;margin:0 0 12px}#choices{display:flex;flex-wrap:wrap;gap:8px}#msg{margin:12px 0 0;color:#add5ed;line-height:1.5}#bar{height:4px;background:#64e6c1;transition:width .4s}button:disabled{opacity:.5}footer{line-height:1.6}
 body{padding:16px 2vw}h1{font-size:34px;margin:4px 0}section{margin:10px 0}#board{position:relative;min-width:790px}#map{min-width:0}.slot{position:absolute;transform:translate(-50%,-50%);height:11%;padding:0;font-size:clamp(12px,1.28vw,15px);border:1px dashed #698aa6;background:#102439;color:#86a0b7}.filled,.tile{background:#233e59;color:#f5f9ff;border:1px solid #456684;cursor:grab;touch-action:none}.good{background:#145348;border-color:#5fd7bb}.bad{background:#743949;border-color:#ff98a0}.picked,.over{background:#ffda8f!important;color:#102337!important}#tray{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.tile,button{padding:9px 13px;font-size:14px}#check{background:#76e8cb;color:#092431}#ghost{position:fixed;pointer-events:none;z-index:20;transform:translate(-50%,-50%);box-shadow:0 6px 20px #0009}article{padding:12px 18px}#msg{margin:0;font-size:15px}path{stroke:#60809b}a{color:#a1dacc}#count{font-weight:bold;color:#80e7cf}
 </style><a href="./">← Free build</a><header><a target="_blank" rel="noopener" href="cards.html">Flashcards (100) ↗</a><div><small>UNBOXING NEUROANATOMY  /  19.1</small><h1>Build the brachial plexus</h1></div><nav><button onclick="reset()">↻ New shuffle</button><button id="check" onclick="grade()">Check puzzle</button></nav></header>
 <section><div id="bar"></div><div id="frame"><div id="board"><svg id="map" viewBox="0 0 1060 356"></svg><div id="slots"></div></div></div>
-<article><a href="./">← Free build</a><header><b>Shuffled tiles</b><span id="count"></span></header><div id="tray"></div><div id="msg" role="status"></div></article></section>
+<article><a href="./">← Free build</a><header><b>Shuffled tiles</b><span id="count"></span></header><aside><div id="tray" data-search="Search unused names"></div></aside><div id="msg" role="status"></div></article></section>
 <footer><span>A = anterior · P = posterior · Place roots from C5 down to T1. Put A above P for each trunk.</span><a href="practice.html">Guided practice &amp; side branches →</a></footer>
 <script>
 const $=x=>document.getElementById(x),names='C5|C6|C7|C8|T1|Upper|Middle|Lower|Upper A|Upper P|Middle A|Middle P|Lower A|Lower P|Lateral|Posterior|Medial|Musculocutaneous|Median|Axillary|Radial|Ulnar'.split('|'),
@@ -32,11 +34,19 @@ let n=board.filter(x=>x!==null).length,c=board.filter((_,i)=>valid(i)).length
 $('count').textContent=n+' / 22 placed';$('bar').style.width=100*n/22+'%'
 $('msg').textContent=checked?c===22?'✓ Plexus complete! Follow the animated branches, then try another shuffle.':c+' correct · '+(n-c)+' to move · '+(22-n)+' empty. Swap tiles by selecting them in sequence.':pick!==null?names[pick]+' selected. Choose a slot or tap the same placed tile again to remove it.':n===22?'All tiles placed. Check your puzzle.':'Drag a tile into a box or tap a name and then a box. Select two placed tiles to swap them.'
 let s=titles.map((t,i)=>'<text class="head" x="'+pos[layers[i][0]][0]+'" y="23">'+t.toUpperCase()+'</text>').join('')
-parents.forEach((a,i)=>a.forEach(p=>{let [x,y,w]=pos[p],[u,v,r]=pos[i];x+=w;u-=r;let m=(x+u)/2;s+='<path data-pair="'+p+':'+i+'" class="'+(checked&&valid(i)&&valid(p)?'lit':'')+'" d="M'+x+' '+y+' C'+m+' '+y+' '+m+' '+v+' '+u+' '+v+'"/>'}))
+const pairs=parents.flatMap((ps,i)=>ps.map(p=>[p,i]))
+const curves=brachialArrows(pairs,pos,0,19)
+s+=arrowTip('#afd5e8')
+for(const [p,i] of pairs){
+  const litEdge=checked&&valid(i)&&valid(p)
+  const key=p+':'+i
+  s+=`<path data-pair="${key}" class="${litEdge?'lit':''}" d="${curves[key]}" marker-end="url(#arrow-tip)"/>`
+}
 $('map').innerHTML=s
 $('slots').innerHTML=pos.map(([x,y,w,k],i)=>{let v=board[i];return '<button data-slot="'+i+'" data-id="'+(v??'')+'" aria-label="'+titles[k]+' '+(layers[k].indexOf(i)+1)+' '+(names[v]||'empty')+'" class="slot '+(v===null?'':('filled '+(checked?valid(i)?'good':'bad':pick===v?'picked':'')))+'" style="left:'+x/10.6+'%;top:'+y/3.56+'%;width:'+w/5.3+'%" onclick="tap('+i+')">'+(names[v]||'+')+'</button>'}).join('')
 $('tray').innerHTML=order.filter(i=>!board.includes(i)).map(i=>'<button data-id="'+i+'" class="tile '+(pick===i?'picked':'')+'" onclick="pick=pick==='+i+'?null:'+i+';paint()">'+names[i]+'</button>').join('')
 }
+highlightArrows($('board'),'[data-slot]',node=>node.dataset.slot)
 document.addEventListener('pointerdown',e=>{let t=e.target.closest('[data-id]');if(e.pointerType==='touch'&&matchMedia('(max-width: 1024px)').matches)return;if(!t||!t.dataset.id||e.button!==0)return;drag={id:+t.dataset.id,x:e.clientX,y:e.clientY}})
 document.addEventListener('pointermove',e=>{if(!drag)return;let x=e.clientX,y=e.clientY;if(!drag.g){if(Math.hypot(x-drag.x,y-drag.y)<6)return;let g=drag.g=document.createElement('button');g.id='ghost';g.className='tile picked';g.textContent=names[drag.id];document.body.append(g)}
 drag.g.style.left=x+'px';drag.g.style.top=y+'px';drag.over?.classList.remove('over');drag.over=document.elementFromPoint(x,y)?.closest('[data-slot]');drag.over?.classList.add('over')})

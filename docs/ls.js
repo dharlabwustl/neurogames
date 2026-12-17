@@ -88,6 +88,13 @@ function game() {
     <div id="bank"></div></aside></div>
     <p id="legend"></p><div id="lines"></div>`
   const grid = $('grid')
+  function highlight(index) {
+    for (const arrow of grid.querySelectorAll('g[data-pair]')) {
+      const direct=arrow.dataset.pair.split(':').includes(String(index))
+      arrow.style.opacity=index!==null && !direct ? '.16' : ''
+      arrow.firstElementChild.style.strokeWidth=direct ? '3.5' : ''
+    }
+  }
   const history = []
   let cells = Array(rows*5).fill(null), edges = [], order = shuffle(model.bank)
   let tool = 'Place', selected = null, study = false, checked = false
@@ -229,19 +236,13 @@ function game() {
       const pair = edge.split(':')
       if (study && selected && !pair.includes(selected)) continue
       const [a,b] = pair.map(id => slots.indexOf(id))
-      const [x,y] = point(a), [u,v] = point(b)
-      const dx = u-x, dy = v-y
-      const factor = 1/Math.max(Math.abs(dx)/74,Math.abs(dy)/31)
       const bad = !study && checked && result.wrong.includes(edge)
       const color = bad ? '#ff8686' : checked || study ? '#62dfc3' : '#ffdc95'
       const curve = curves[edge]
       const key = study ? [a,b].map(i=>slots.slice(0,i).filter(Boolean).length).join(':') : a+':'+b
-      if (curve) svg += `<g data-pair="${key}">
+      svg += `<g data-pair="${key}">
         <path d="${curve.d}" stroke="${color}" fill="none" stroke-width="2" stroke-dasharray="${bad?'5 3':'none'}"/>
-        <path transform="translate(${curve.u} ${curve.v})" d="M0 0 L-8 -4 V4 Z" fill="${color}"/></g>`
-      else svg += `<g data-pair="${key}" transform="translate(${u-dx*factor} ${v-dy*factor}) rotate(${Math.atan2(dy,dx)*180/Math.PI})">
-        <path d="M0 0 H${-Math.hypot(dx,dy)*(1-2*factor)}" stroke="${color}" stroke-width="2" stroke-dasharray="${bad?'5 3':'none'}"/>
-        <path d="M0 0 L-9 -5 V5 Z" fill="${color}"/></g>`
+        <path transform="translate(${curve.u} ${curve.v}) rotate(${curve.angle})" d="M0 0 L-8 -4 V4 Z" fill="${color}"/></g>`
       if (study) {
         const line = document.createElement('div')
         line.textContent = describe(edge)
@@ -259,6 +260,11 @@ function game() {
         draw()
       })
       b.style.left = x/8+'%'
+      if (id) {
+        const index=study ? slots.slice(0,i).filter(Boolean).length : i
+        b.onmouseenter=b.onfocus=()=>highlight(index)
+        b.onmouseleave=b.onblur=()=>highlight(null)
+      }
       if (study && anatomy && anatomy.byId[id].from.length) {
         const tag = document.createElement('span')
         tag.className = 'levels'

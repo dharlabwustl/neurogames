@@ -1,3 +1,9 @@
+.name-search input{width:100%;max-width:460px;padding:10px 12px;margin:6px 0;background:#081522;color:#edf6ff;border:1px solid #527797;border-radius:10px;font:16px system-ui;color-scheme:dark}
+.name-search small:not(:empty){display:block;margin:4px 0 8px;color:#ffdc95}
+aside .name-search{position:sticky;top:0;z-index:1;background:#102639}
+[data-search] button[hidden]{display:none!important}
+#topic{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 16px;max-height:26vh;overflow:auto;padding:3px}
+#topic button[aria-pressed=true]{background:#83ecd2;color:#081522}
 .phone-tools,.phone-links,.phone-tip{display:none}
 @media(max-width:1024px){
   .compact .phone-tip{display:block;font-size:13px;line-height:1.35;color:#b9cee1;margin:6px 0}

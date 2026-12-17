@@ -3,6 +3,17 @@ import assert from 'node:assert/strict'
 import plexus from '../docs/ls-model.js'
 import lowerModel from '../docs/ls-rounds.js'
 
+test('free-build arrows orient toward leftward and same-column destinations',()=>{
+  const points={a:{x:240,y:43},b:{x:80,y:129},c:{x:240,y:215}}
+  const curves=lowerModel.lowerCurves(['a:b','a:c','b:a'],points,73)
+  assert.equal(curves['a:b'].angle,180)
+  assert.equal(curves['a:b'].u,153)
+  assert.equal(curves['b:a'].angle,0)
+  assert.match(curves['a:c'].d,/ Q.* V.* Q/)
+  assert.equal(curves['a:c'].angle,180)
+  assert.equal(curves['a:c'].v,215)
+})
+
 for (const [region,count,routeCount] of [['lumbar',20,23],['sacral',27,41],['combined',46,64]]) {
   test(region+' board covers each structure and every modeled route',()=>{
     const m = lowerModel(region,plexus)

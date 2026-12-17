@@ -3,6 +3,23 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import model from '../docs/plexus-model.js'
 import trace from '../docs/trace-model.js'
+import brachialArrows from '../docs/brachial-arrows.js'
+
+test('brachial curves fan out on both ends and do not disclose hidden routes',()=>{
+  const points=Object.fromEntries(model.nodes.map(n=>[n.id,[n.x,n.y]]))
+  const edges=model.links.map(pair=>pair.split(':'))
+  const paths=brachialArrows(edges,points)
+  assert.equal(Object.keys(paths).length,36)
+  const inputs=['upper_post','middle_post','lower_post'].map(id=>paths[id+':posterior_cord'].split(' ').at(-1))
+  assert.equal(new Set(inputs).size,3)
+  const starts=['axillary','radial','thoracodorsal'].map(id=>paths['posterior_cord:'+id].split(' C')[0])
+  assert.equal(new Set(starts).size,3)
+  assert.match(paths['upper:suprascapular'],/ Q.* V.* Q/)
+  assert.match(paths['medial_cord:median'],/ Q.* V.* Q/)
+  const single=brachialArrows([['upper_post','posterior_cord']],points)
+  assert.deepEqual(Object.keys(single),['upper_post:posterior_cord'])
+  assert.match(single['upper_post:posterior_cord'],/ 365$/)
+})
 
 const graph = JSON.parse(readFileSync('data/brachial-plexus.json','utf8'))
 const {nodes,links,byId,destinations,roots,compare} = model

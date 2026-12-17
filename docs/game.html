@@ -13,6 +13,7 @@ body{padding:14px;max-width:1350px}h1{font-size:32px;margin:4px 0}button{padding
 .note{font-size:14px;color:#b4ccd9;margin-top:6px}#grid .node:not(.empty){font-size:12px;line-height:1.06;overflow-wrap:anywhere;padding:0 2px}aside{max-height:765px;overflow:auto}#bank button{font-size:13px;padding:6px;text-align:left}aside small{letter-spacing:1px}main{grid-template-columns:minmax(0,1fr) 260px}#scroll{min-width:0}@media(max-width:1100px){aside{max-height:250px}}.node.missing{border-color:#ff9468}#reveal{border-color:#ffcf77;color:#ffcf77}#reveal:hover{color:#122536}.study .empty,.study aside{display:none}.study main{grid-template-columns:1fr}.study nav button:not(#reveal){display:none}.study #grid path{pointer-events:none}.study .node{cursor:pointer}.study #grid path.dim{opacity:.13}.study #grid path.strong{stroke:#ffcf77;stroke-width:3.6}.study #grid .node.sel{background:#ffcf77;color:#102336}</style><header><a target="_blank" rel="noopener" href="cards.html">Flashcards (100) ↗</a><div><small>UNBOXING NEUROANATOMY / COLLATERAL BRANCHES</small><h1>Build the brachial plexus</h1></div><span id="status"></span></header>
 <link rel="manifest" href="app.webmanifest">
 <link rel="stylesheet" href="mobile.css">
+<script src="brachial-arrows.js"></script>
 <script defer src="mobile.js"></script>
 <style>.root-tracker{margin-top:16px;border-top:1px solid #304963;padding-top:12px}.root-tracker h2{font-size:15px;margin:0 0 6px;color:#8ce4cf}.root-tracker p{font-size:13px;color:#b9cee1;line-height:1.35;margin:6px 0}.root-tracker button{display:block;width:100%;margin:4px 0;text-align:left;font-size:12px;padding:6px}.root-tracker button.on{background:#ffdc95;color:#082333}.trail{stroke:#ffcf77!important;stroke-width:5!important}.trail-fade{opacity:.12}.trail-node{box-shadow:0 0 0 2px #ffcf77}</style><nav><button id="box" onclick="tool('box')">□ Box</button><button id="link" onclick="tool('link')">↗ Connect</button><button id="move" onclick="tool('move')">Move / swap</button><button id="erase" onclick="tool('erase')">Erase</button><button onclick="undo()">↶ Undo</button><button onclick="if(confirm('Clear your work and reshuffle?'))reset()">New puzzle</button><button class="on" onclick="check()">Check build</button><button id="reveal" onclick="reveal()">Show answer</button></nav>
 <div id="help" role="status"></div>
@@ -130,19 +131,17 @@ if(missing.length)return ' Missing connection to '+names[i]+' from '+missing.map
 }return ''}
 function check(){marked=true;first=label=null;let c=score();paint(c===answer.size?'✓ Complete! All 33 structures and 36 directed connections are correct. The standard roots are C5 through T1.':c+' correct · '+(edges.length-c)+' incorrect (red dashes) · '+(answer.size-c)+' connections still needed. Orange borders mark incomplete boxes or extra names.'+explain()+branchHint())}
 function xy(i){if(saved&&layout[i])return layout[i];return [80+160*(i%6),42.5+85*Math.floor(i/6)]}
-function line([a,b],k){
+function line([a,b],k,curves){
 let [x,y]=xy(a),[u,v]=xy(b),dx=u-x,dy=v-y
-let f=1/Math.max(Math.abs(dx)/64,Math.abs(dy)/22)
-let X=x+dx*f,Y=y+dy*f,U=u-dx*f,V=v-dy*f
 let bend=(!dy&&Math.abs(dx)>160)||(!dx&&Math.abs(dy)>85)
-let d='M'+X+' '+Y+' L'+U+' '+V
+let d=curves[a+':'+b]
 if(bend&&!saved){if(!dy){let h=y+(y>382?-35:35);d='M'+x+' '+y+' L'+(x+Math.sign(dx)*36)+' '+h+' H'+(u-Math.sign(dx)*36)+' L'+(u-Math.sign(dx)*24)+' '+(y+Math.sign(h-y)*23)}
 else{let h=x+(x>480?-75:75);d='M'+x+' '+y+' L'+h+' '+(y+Math.sign(dy)*36)+' V'+(v-Math.sign(dy)*36)+' L'+(x+Math.sign(h-x)*64)+' '+(v-Math.sign(dy)*14)}}
 if(saved){
  let cls=inspect===null?'yes':[a,b].includes(inspect)?'strong':'dim'
  if(rootFocus!==null)cls=trailEdges().has(a+':'+b)?'trail':'trail-fade'
- if(a===5&&b===24)d='M306 199 H296 V43 H305'
- if(parents.length===33&&a===16&&b===18)d='M747 600 H781 V217 L826 205'
+
+
  return '<path data-pair="'+a+':'+b+'" class="'+cls+'" d="'+d+'" marker-end="url(#yes)"/>'
 }
 let c=marked?right([a,b])?'yes':'no':'raw'
@@ -161,8 +160,9 @@ if(saved)$('status').textContent='Study view · '+parents.length+' structures ·
 Object.keys(hints).forEach(m=>$(m).className=m===mode&&label===null?'on':'')
 renderBank()
 renderRootTracker()
+const curves=brachialArrows(edges,cells.map((_,i)=>xy(i)))
 let defs=['raw','yes','no'].map((id,i)=>'<marker id="'+id+'" markerWidth="5" markerHeight="5" refX="4.8" refY="2.5" orient="auto"><polygon points="0,0 5,2.5 0,5" fill="'+['#e7bb71','#59ecca','#ff7878'][i]+'"/></marker>').join('')
-$('grid').innerHTML='<svg viewBox="0 0 960 765" preserveAspectRatio="none"><defs>'+defs+'</defs>'+edges.map(line).join('')+'</svg>'+cells.map((v,i)=>{
+$('grid').innerHTML='<svg viewBox="0 0 960 765" preserveAspectRatio="none"><defs>'+defs+'</defs>'+edges.map((edge,k)=>line(edge,k,curves)).join('')+'</svg>'+cells.map((v,i)=>{
 let [x,y]=xy(i),bad=marked&&v!==null&&(v<0||v>=33||edges.filter(e=>e.includes(i)&&right(e)).length!==[...answer].filter(t=>t.split(':').includes(String(v))).length)
 return '<button class="node '+(v===null?'empty ':'')+(i===first?'sel ':'')+(bad?'missing ':'')+(rootFocus!==null&&v===rootFocus?'trail-node':'')+'" style="left:'+x/9.6+'%;top:'+y/7.65+'%" onclick="act('+i+')" ondragover="event.preventDefault()" ondrop="dropName(event,'+i+')">'+(v===null?'+':nodeLabel(v))+'</button>'}).join('')}
 function dropName(e,i){if(saved)return;e.preventDefault();let s=e.dataTransfer.getData('text/plain');if(s!==''&&names[+s]&&!cells.includes(+s)){choose(+s);act(i)}}

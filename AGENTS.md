@@ -1,5 +1,9 @@
 # NeuroUnbox contributor instructions
 
+- Use searchable collections of name or topic buttons instead of dropdown menus.
+
+- For future plexus diagrams, use curved directional arrows with separate endpoints for multiple connections. Highlight direct connections on hover and keyboard focus, and calculate spacing from visible edges only so hidden answers stay hidden.
+
 Read README.md and inspect the relevant working pages before editing. Keep the static site usable without paid services. Prefer small changes in plain HTML, CSS and JavaScript. Preserve old modes, relative links, keyboard controls and browser progress. Use readable source and keep dependencies minimal.
 
 - Free build starts with no edges. Mix all names together, including distractors. Avoid headers, fixed ordering and abbreviations that give hints. Keep conventional spinal level symbols alongside clear names.

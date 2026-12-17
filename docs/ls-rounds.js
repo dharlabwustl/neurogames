@@ -70,23 +70,34 @@ function lowerModel(mode, model = plexus) {
 function lowerCurves(edges, points, halfWidth) {
   const pairs = edges.map(edge=>edge.split(':').map(id=>points[id]))
   function port(node,other,end) {
+    const side=Math.sign(other.x-node.x)
     const peers = pairs.filter(pair=>pair[end]===node).map(pair=>pair[1-end])
+      .filter(peer=>Math.sign(peer.x-node.x)===side)
       .sort((a,b)=>a.y-b.y || a.x-b.x)
     const step = Math.min(16,52/Math.max(1,peers.length-1))
     return node.y+(peers.indexOf(other)-(peers.length-1)/2)*step
   }
   return Object.fromEntries(edges.map((edge,i)=>{
     const [a,b] = pairs[i]
-    if (a.x>=b.x) return [edge,null]
-    const x=a.x+halfWidth, u=b.x-halfWidth
     const y=port(a,b,0), v=port(b,a,1)
+    if (a.x===b.x) {
+      // Use the gutter beside the column, leaving intervening labels clear.
+      const side=a.x>halfWidth*8 ? -1 : 1
+      const u=a.x+side*halfWidth
+      const lane=u+side*10
+      const bend=Math.sign(v-y)*Math.min(16,Math.abs(v-y)/3)
+      const d=`M${u} ${y} Q${lane} ${y} ${lane} ${y+bend} V${v-bend} Q${lane} ${v} ${u} ${v}`
+      return [edge,{d,u,v,angle:side===1?180:0}]
+    }
+    const direction=Math.sign(b.x-a.x)
+    const x=a.x+direction*halfWidth, u=b.x-direction*halfWidth
     const middle=(x+u)/2
     // Direct lumbar branches must clear the central division column.
     const turn=x+(u-x)*0.35
     const d=u-x>halfWidth*6 ?
       `M${x} ${y} C${x+50} ${y} ${turn-50} ${v} ${turn} ${v} H${u}` :
       `M${x} ${y} C${middle} ${y} ${middle} ${v} ${u} ${v}`
-    return [edge,{d,u,v}]
+    return [edge,{d,u,v,angle:direction===1?0:180}]
   }))
 }
 if (typeof module!=='undefined') module.exports = Object.assign(lowerModel,{lowerCurves})

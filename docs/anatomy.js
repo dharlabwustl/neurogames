@@ -179,7 +179,7 @@ function emphasize(id) {
     path.classList.toggle('incident',match)
   }
 }
-if (lower) for (const b of Object.values(buttons)) {
+for (const b of Object.values(buttons)) {
   b.onmouseenter = b.onfocus = () => emphasize(b.id)
   b.onmouseleave = b.onblur = () => emphasize('')
 }
@@ -189,16 +189,15 @@ function draw(arrows) {
     document.querySelector('svg').replaceChildren()
     return
   }
-  const curves = lower ? lowerCurves(arrows,byId,80) : {}
+  const curves = lower ? lowerCurves(arrows,byId,80) :
+    brachialArrows(arrows.map(pair=>pair.split(':')),Object.fromEntries(nodes.map(n=>[n.id,[n.x,n.y]])),67,26)
   const paths = arrows.map(pair=>{
     const [a,b] = pair.split(':').map(id=>byId[id])
     const dx=b.x-a.x, dy=b.y-a.y
     const f=1/Math.max(Math.abs(dx)/(lower?78:66),Math.abs(dy)/(lower?35:24))
     const color = checked && !links.includes(pair) ? '#ff987d' : wiring ? '#83ecd2' : '#557a99'
     let d = 'M'+(a.x+dx*f)+' '+(a.y+dy*f)+' L'+(b.x-dx*f)+' '+(b.y-dy*f)
-    if (curves[pair]) d=curves[pair].d
-    if (pair==='medial_cord:median') d='M748 600 H781 V217 L823 205'
-    if (pair==='upper:suprascapular') d='M304 199 H290 V43 H303'
+    if (curves[pair]) d=lower ? curves[pair].d : curves[pair]
     return '<path data-pair="'+pair+'" d="'+d+'" stroke="'+color+'" stroke-width="2.5" marker-end="url(#tip)"/>'
   })
   document.querySelector('svg').innerHTML =

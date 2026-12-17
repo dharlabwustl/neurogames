@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plexus anatomy · NeuroUnbox</title>
+<style>
+.lower #board{min-width:1100px}
+.lower #board button{height:70px;width:16%;line-height:1.15}
+#controls select{max-width:100%;background:#163450;color:inherit;font:16px system-ui;padding:8px;border-radius:8px}
+*{box-sizing:border-box}
+body{margin:auto;padding:16px;max-width:1330px;color:#edf6ff;background:#081522;font:16px/1.45 system-ui}
+header,nav,#controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+header{justify-content:space-between}
+a,strong{color:#83ecd2}
+h1{font:normal clamp(28px,4vw,42px) Georgia;margin:12px 0 4px}
+p{margin:6px 0}
+button{font:bold 14px system-ui;color:inherit;cursor:pointer;border:1px solid #527797;border-radius:10px;background:#163450;min-height:42px;padding:8px 12px}
+button:focus-visible,button:hover:enabled{outline:3px solid white;outline-offset:1px}
+button:disabled{opacity:.55;cursor:default}
+#check,.chosen,[aria-pressed=true]{background:#83ecd2;color:#081522}
+#panel{position:sticky;top:0;z-index:2;background:#0d2033;border:1px solid #34516b;padding:10px;border-radius:14px;margin:12px 0}
+#controls{margin-bottom:6px}
+#feedback{color:#ffdc95;margin:6px 0 0;max-height:16vh;overflow:auto}
+#scroll{overflow:auto;border:1px solid #34516b;border-radius:14px}
+#board{min-width:1030px;height:790px;position:relative;background:radial-gradient(#254059 1px,transparent 1px) 0 0/16px 16px}
+svg{position:absolute;width:100%;height:100%;pointer-events:none}
+#board button{position:absolute;transform:translate(-50%,-50%);width:13.6%;height:49px;padding:1px;font-size:13px;line-height:1.07}
+#board .active{box-shadow:inset 0 0 0 2px #ffdc95}
+#board .wrong{border:2px dashed #ff987d}
+#board .fixed{opacity:1}
+#board small{display:block;font-size:12px;margin-top:2px}
+footer{margin-top:14px;font-size:14px;color:#b9cee1}
+@media(max-width:650px){body{padding:8px}button{padding:6px 9px}#panel{padding:7px}nav,#controls{gap:5px}}
+</style>
+<header><a href="brachial-plexus.html">← Brachial plexus</a><strong id="score"></strong></header>
+<h1></h1>
+<p id="instructions"></p>
+<div id="panel">
+  <div id="controls"></div>
+  <nav>
+    <button id="check">Check</button>
+    <button id="undo">Undo</button>
+    <button id="answer">Show answer</button>
+    <button id="reset">Restart</button>
+    <button id="next" hidden>Next</button>
+  </nav>
+  <div id="feedback" role="status"></div>
+</div>
+<div id="scroll"><div id="board"><svg viewBox="0 0 960 765" preserveAspectRatio="none" aria-hidden="true"></svg></div></div>
+<details id="connections" hidden>
+  <summary>Read diagram connections</summary>
+  <ul id="pairs"></ul>
+</details>
+<footer>Typical teaching pattern only. Branches can receive a subset of a cord’s roots. Variable contributions are excluded. Independent anatomy review pending.
+<a href="https://www.kenhub.com/en/library/anatomy/brachial-plexus">Anatomy reference</a></footer>
+<script src="plexus-model.js"></script>
+<script src="ls-model.js"></script>
+<script src="ls-rounds.js"></script>
+<script src="ls-play.js"></script>
+<script src="anatomy.js"></script>
+</html>

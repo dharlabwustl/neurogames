@@ -1,0 +1,22 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "NeuroUnbox local preview",
+			"type": "shell",
+			"command": "ruby",
+			"args": [
+				"-run",
+				"-e",
+				"httpd",
+				"docs",
+				"-b",
+				"127.0.0.1",
+				"-p",
+				"8002"
+			],
+			"isBackground": true,
+			"problemMatcher": []
+		}
+	]
+}

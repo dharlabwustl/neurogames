@@ -11,11 +11,36 @@ for (const [page,count,size] of [['game',33,36],['core',22,23]]) {
  assert.equal(new Set(pairs).size,size)
  const els={}
  const document={body:{},querySelector:k=>els[k]??={},getElementById:k=>els[k]??={}}
- const code=read('docs/'+page+'.html').split('<script>')[1].split('</script>')[0]
+ const code=(page==='game'?read('docs/plexus-model.js')+'\n':'')+read('docs/'+page+'.html').split('<script>')[1].split('</script>')[0]
+ if(page==='game'){
+   const result=runInNewContext(code+`
+     $('search').value='  TRUNK   upper anterior '
+     renderBank()
+     const filtered=$('bank').innerHTML
+     choose(8);act(3)
+     const after=$('bank').innerHTML
+     undo()
+     JSON.stringify([filtered,after,$('bank').innerHTML])
+   `,{document})
+   const [filtered,after,restored]=JSON.parse(result)
+   assert.match(filtered,/Anterior division of upper trunk/)
+   assert.equal(filtered.split('<button').length,2)
+   assert.equal(after,'')
+   assert.equal(restored,filtered)
+ }
  const result=runInNewContext(code+`
  choose(0);act(4);choose(6);act(7);tool('link');act(4);act(7)
  const before=JSON.stringify([cells,edges,order,stack]);reveal()
+ if(typeof rootPaths==='function'){
+  if(terminalRoots.length!==16) throw Error('Missing collateral targets')
+  if(($('grid').innerHTML.match(/class="levels"/g)||[]).length!==28) throw Error('Missing level labels')
+  const roots=terminalRoots.slice(0,5).map(id=>rootPaths(id).map(path=>path[0]))
+  if(JSON.stringify(roots)!=='[[0,1,2],[1,2,3,4],[0,1],[0,1,2,3,4],[3,4]]') throw Error('Unexpected spinal contributions')
+  if(!$('grid').innerHTML.includes('Axillary nerve<span class="levels">C5 · C6</span>')) throw Error('Missing axillary label')
+  study(19)
+ }
  const total=score();reveal()
+ if($('grid').innerHTML.includes('class="levels"')) throw Error('Root hint in puzzle')
  JSON.stringify({total,restored:before===JSON.stringify([cells,edges,order,stack]),names,parents})
  `,{document})
  const r=JSON.parse(result)

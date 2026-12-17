@@ -1,0 +1,37 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import plexus from '../docs/ls-model.js'
+import lowerModel from '../docs/ls-rounds.js'
+
+for (const [region,count,routeCount] of [['lumbar',20,23],['sacral',27,41],['combined',46,64]]) {
+  test(region+' board covers each structure and every modeled route',()=>{
+    const m = lowerModel(region,plexus)
+    assert.equal(m.nodes.length,count)
+    assert.equal(new Set(m.nodes.map(n=>n.x+':'+n.y)).size,count)
+    assert.deepEqual(m.roots,region==='lumbar' ? ['T12','L1','L2','L3','L4'] :
+      region==='sacral' ? ['L4','L5','S1','S2','S3','S4'] :
+      ['T12','L1','L2','L3','L4','L5','S1','S2','S3','S4'])
+    const paths = m.targets.flatMap(m.routes)
+    assert.equal(new Set(paths.map(p=>p.join(':'))).size,routeCount)
+    for (const n of m.nodes) {
+      assert.ok(n.x>0 && n.y>0 && n.y<m.height)
+      assert.deepEqual(m.roots.filter(r=>paths.some(p=>p[0]===r && p.includes(n.id))),n.levels)
+    }
+    for (const root of m.roots) {
+      const reached = paths.filter(p=>p[0]===root).flatMap(p=>p.slice(1))
+      assert.deepEqual(new Set(m.destinations(root)),new Set(reached))
+    }
+    const traced = paths.flatMap(p=>p.slice(1).map((id,i)=>p[i]+':'+id))
+    assert.deepEqual(new Set(traced),new Set(m.links))
+  })
+}
+test('trunk contributions and parallel sacral paths remain distinct',()=>{
+  const m = lowerModel('combined',plexus)
+  for (const id of ['inferior','internus']) {
+    assert.ok(!m.destinations('L4').includes(id))
+    assert.ok(m.destinations('L5').includes(id))
+  }
+  assert.deepEqual(m.routes('posterior').filter(p=>p[0]==='S2').map(p=>p[1]).sort(),['antS2','postS2'])
+  assert.deepEqual(m.routes('sciatic').filter(p=>p[0]==='L4').map(p=>p.at(-2)).sort(),['fibular','tibial'])
+  assert.deepEqual(m.routes('femoral').at(-1),['L4','postL4','femoral'])
+})

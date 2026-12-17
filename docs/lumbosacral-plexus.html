@@ -4,6 +4,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lumbosacral plexus · NeuroUnbox</title>
 <style>
+  #search{width:100%;padding:9px;background:#081522;color:inherit;border:1px solid #527797;border-radius:8px;font:16px system-ui;margin-bottom:8px;position:sticky;top:0;color-scheme:dark}
+  #rounds{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+  #rounds a{margin:6px 0;padding:10px;font-size:15px}
   * {box-sizing:border-box}
   body {background:#081522;color:#ebf5ff;font:16px/1.5 system-ui;margin:2rem auto;padding:0 16px;max-width:800px}
   body.play {max-width:1220px}
@@ -30,6 +33,9 @@
   #bank button,#lines button {font-size:14px;padding:7px}
   #message {color:#ffdc95}
   #flip {width:100%;min-height:190px;font-size:1.35rem;margin-bottom:12px}
+  #scroll, aside {max-height:65vh;overflow:auto}
+  nav + h2 {margin-top:2rem}
+  #lines div {width:100%}
   @media(max-width:900px) {
     #board {display:flex;flex-direction:column}
     aside {order:-1;max-height:155px;overflow:auto}
@@ -40,6 +46,17 @@
 <a id="back" href="index.html">← All topics</a>
 <h1>Lumbosacral plexus</h1>
 <main>
+  <h2>Anatomy games</h2>
+  <p>Choose a region and a challenge. Each uses the detailed model. Rounds last while the page is open.</p>
+  <nav id="rounds" aria-label="Anatomy games"></nav>
+  <h2>Detailed practice</h2>
+  <nav aria-label="Detailed practice">
+    <a href="?mode=lumbar&detail"><strong>Lumbar plexus</strong>Trace muscular branches and anterior and posterior divisions.</a>
+    <a href="?mode=sacral&detail"><strong>Sacral plexus</strong>Build smaller branches and both components of the sciatic nerve.</a>
+    <a href="?mode=combined&detail"><strong>Combined lumbosacral plexus</strong>Connect both networks through the lumbosacral trunk.</a>
+    <a href="?mode=cards&detail"><strong>Detailed flashcards</strong>Recall the direct inputs to 21 structures.</a>
+  </nav>
+  <h2>Basic practice</h2>
   <nav>
     <a href="?mode=lumbar"><strong>Build the lumbar plexus</strong>Connect four spinal levels to six major nerves.</a>
     <a href="?mode=sacral"><strong>Build the sacral plexus</strong>Reconstruct the trunk and five major branches.</a>
@@ -49,14 +66,20 @@
 </main>
 <details>
   <summary>Model scope and references</summary>
-  <p>Selected major branches only. Levels represent anterior rami. This simplified model omits T12 input to the iliohypogastric nerve, smaller branches, divisions and anatomical variants. Arrows show bundle connections, not the course of every fiber.</p>
+  <p>Levels represent anterior rami, not posterior rami. Basic builds omit T12 and divisions. Detailed builds include T12 via the subcostal nerve and group segmental branches by muscle. This is one teaching pattern, not a universal anatomy.</p>
+  <p>Detailed lumbar model: T12 and L1 for iliohypogastric, L1–L2 for psoas minor when present, L2–L4 for psoas major and T12–L4 for quadratus lumborum. Contributions vary. L4 divisions here refer to the lumbar portion of L4.</p>
+  <p>Detailed sacral model: group the L4 and L5 divisions passing through the trunk by side (anterior or posterior). Only L5 passes from the trunk to the nerve to obturator internus. The tibial and common fibular (peroneal) components join in the sciatic bundle. These arrows do not imply mixing of all fibers. Pelvic autonomic and coccygeal branches are excluded.</p>
   <p>Where present, use the lumbosacral trunk between lumbar levels and sacral branches. Only L5 contributes through the trunk to the inferior gluteal nerve. L4 contributes in part to the trunk.</p>
   <p>Teaching model pending independent anatomy review. Sources:
     <a href="https://teachmeanatomy.info/lower-limb/nerves/lumbar-plexus/">Lumbar plexus</a>,
     <a href="https://teachmeanatomy.info/lower-limb/nerves/sacral-plexus/">Sacral plexus</a>,
-    <a href="https://www.ncbi.nlm.nih.gov/books/NBK539878/">Lumbosacral trunk</a>.
+    <a href="https://www.ncbi.nlm.nih.gov/books/NBK539878/">Lumbosacral trunk</a>,
+    <a href="https://medicine.uams.edu/neuroscience/education/medical-school-courses/human-structure-module/anatomy-tables/muscle-tables/muscles-of-the-abdominal-region/">UAMS muscular branches</a>,
+    <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2813498/">Lumbar divisions and variations</a>,
+    <a href="https://www.kenhub.com/en/library/anatomy/sacral-plexus">Sacral divisions</a>.
   </p>
 </details>
 <script src="ls-model.js"></script>
+<script src="ls-rounds.js"></script>
 <script src="ls.js"></script>
 </html>

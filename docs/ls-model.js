@@ -27,8 +27,51 @@ const plexus = (() => {
       if (level !== 'trunk') labels[level] = (level.startsWith('L') ? 'Lumbar ' : 'Sacral ') + level[1] + ' (' + level + ')'
     }
   }
-  function build(mode) {
-    const rows = {lumbar, sacral, combined: all}[mode]
+  // Keep the L4 lumbar divisions distinct from the contribution to the trunk.
+  labels.T12 = 'Thoracic 12 (T12)'
+  const detailedLumbar = [
+    ['hypogastric', labels.hypogastric, 'T12 L1'],
+    ...lumbar.slice(1,3),
+    ['minor', 'Branches to psoas minor', 'L1 L2'],
+    ['major', 'Branches to psoas major', 'L2 L3 L4'],
+    ['lumborum', 'Branches to quadratus lumborum', 'T12 L1 L2 L3 L4'],
+    ['cutaneous', labels.cutaneous, 'postL2 postL3'],
+    ['femoral', labels.femoral, 'postL2 postL3 postL4'],
+    ['obturator', labels.obturator, 'antL2 antL3 antL4']
+  ]
+  const detailedSacral = [
+    sacral[0],
+    ['superior', labels.superior, 'postTrunk postS1'],
+    ['inferior', labels.inferior, 'postTrunk postS1 postS2'],
+    ['piriformis', 'Nerve to piriformis', 'postS1 postS2'],
+    ['perforating', 'Perforating cutaneous nerve', 'postS2 postS3'],
+    ['posterior', labels.posterior, 'postS1 postS2 antS2 antS3'],
+    ['quadratus', 'Nerve to quadratus femoris', 'antTrunk antS1'],
+    ['internus', 'Nerve to obturator internus', 'antTrunk antS1 antS2'],
+    ['pudendal', labels.pudendal, 'antS2 antS3 antS4'],
+    ['tibial', 'Tibial component of sciatic nerve', 'antTrunk antS1 antS2 antS3'],
+    ['fibular', 'Common fibular component of sciatic nerve', 'postTrunk postS1 postS2'],
+    ['sciatic', labels.sciatic, 'tibial fibular']
+  ]
+  const divisions = []
+  for (const source of ['L2','L3','L4','Trunk','S1','S2','S3','S4']) {
+    const id = source === 'Trunk' ? 'trunk' : source
+    for (const side of ['Anterior','Posterior']) {
+      if (source === 'S4' && side === 'Posterior') continue
+      const key = (side === 'Anterior' ? 'ant' : 'post') + source
+      divisions.push([key, side + ' division · ' + labels[id], id])
+    }
+  }
+  const branches = [...detailedLumbar, ...detailedSacral]
+  for (const [id,name] of [...branches,...divisions]) labels[id] = name
+
+  function detailed(mode) {
+    const rows = {lumbar:detailedLumbar, sacral:detailedSacral, combined:branches}[mode]
+    const inputs = new Set(rows.flatMap(row => row[2].split(' ')))
+    return [...rows, ...divisions.filter(([id]) => inputs.has(id))]
+  }
+  function build(mode, expanded = false) {
+    const rows = expanded ? detailed(mode) : {lumbar, sacral, combined: all}[mode]
     const edges = rows.flatMap(([id,, inputs]) => inputs.split(' ').map(from => from + ':' + id))
     const ids = [...new Set(edges.flatMap(edge => edge.split(':')))]
     return {ids, edges, bank: [...ids, ...extras]}
@@ -45,9 +88,13 @@ const plexus = (() => {
   ])
   for (const level of build('combined').ids.filter(id => /^[LS]\d$/.test(id))) {
     const targets = all.filter(([,, inputs]) => inputs.split(' ').includes(level))
-    cards.push([level, 'Where do arrows from ' + level + ' go directly on the combined board?',
+    cards.push([level, 'Where do arrows from ' + level + ' go directly on the basic combined board?',
       targets.map(row => row[1]).join(' · ')])
   }
-  return {labels, build, grade, cards}
+  const detailedCards = branches.map(([id,name,inputs]) => [
+    'detail-' + id, 'Detailed board: what connects directly into ' + name + '?',
+    inputs.split(' ').map(key => labels[key]).join(' · ')
+  ])
+  return {labels, build, grade, cards, detailedCards}
 })()
 if (typeof module !== 'undefined') module.exports = plexus

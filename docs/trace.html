@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trace the Nerve · NeuroUnbox</title>
+<style>
+#targets{max-height:170px;overflow:auto;padding:5px}
+*{box-sizing:border-box}
+body{background:#081522;color:#ebf5ff;font:16px/1.45 system-ui;margin:auto;max-width:1360px;padding:16px}
+a,h2,#progress{color:#83ecd2}
+h1{font:normal clamp(28px,4vw,42px) Georgia;margin:10px 0}
+h2{font-size:16px;margin:0}
+p{margin:6px 0}
+nav,header{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+nav{justify-content:start;margin:12px 0}
+button{font:bold 14px system-ui;color:inherit;background:#173753;border:1px solid #75a7c7;border-radius:10px;padding:8px;cursor:pointer;min-height:44px}
+button:disabled{opacity:.55;cursor:default}
+button:focus-visible,button:hover:enabled{outline:3px solid white;outline-offset:2px}
+button[aria-pressed=true],.target{background:#ffdc95;color:#082333}
+.used{background:#145348;border:2px solid #83ecd2}
+.current{outline:2px dashed #ffdc95;outline-offset:2px}
+#feedback{color:#ffdc95}
+#scroll{overflow:auto;border:1px solid #34516b;border-radius:14px;margin:12px 0}
+#board{position:relative;min-width:1060px;height:765px;background:radial-gradient(#254059 1px,transparent 1px) 0 0/16px 16px}
+#board button{position:absolute;transform:translate(-50%,-50%);width:13%;height:46px;padding:2px;font-size:13px;line-height:1.08}
+svg{position:absolute;width:100%;height:100%;pointer-events:none}
+#trail,footer{color:#bad2e6;font-size:14px}
+@media(max-width:650px){body{padding:10px}nav button{flex:auto}#scroll{max-height:58vh}}
+</style>
+<header><a href="brachial-plexus.html">← Brachial plexus</a><strong id="progress"></strong></header>
+<h1>Trace the Nerve</h1>
+<p>Choose a terminal or collateral nerve. Start at a spinal root and follow the pathway to the star. Some branches leave directly from a root or trunk. Repeat for each contributing root.</p>
+<nav id="targets" aria-label="Choose a terminal or collateral nerve"></nav>
+<header><h2 id="goal">Choose a target above or on the board</h2>
+<div><button id="undo" disabled>Undo step</button> <button id="retry" disabled>Retry nerve</button></div></header>
+<div role="status"><p id="feedback">No lines yet. Your selections will draw the route.</p><p id="trail"></p></div>
+<div id="scroll"><div id="board"><svg aria-hidden="true" viewBox="0 0 960 765" preserveAspectRatio="none"></svg></div></div>
+<footer>Typical spinal contributions only. Variable C5 input to median and C7 input to ulnar are excluded. A cord can carry more levels than one branch receives. Independent anatomy review pending.</footer>
+<script src="plexus-model.js"></script>
+<script src="trace-model.js"></script>
+<script src="trace.js"></script>
+</html>

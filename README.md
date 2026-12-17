@@ -13,11 +13,27 @@ From this directory, run `python3 -m http.server 8000 --bind 127.0.0.1 --directo
 - Scope: six major [lumbar](https://teachmeanatomy.info/lower-limb/nerves/lumbar-plexus/) and five [sacral](https://teachmeanatomy.info/lower-limb/nerves/sacral-plexus/) nerves, omitting T12 contributions and variants. The [lumbosacral trunk](https://www.ncbi.nlm.nih.gov/books/NBK539878/) represents a bundle, not uniform fiber distribution. Root cards specify contributions separately. Independent anatomy review pending.
 - docs/brachial-plexus.html contains the Brachial plexus practice menu.
 - docs/game.html contains the expanded puzzle with 11 collateral branches.
+  Its answer view shows typical spinal contributions for the five terminal nerves per [TeachMeAnatomy](https://teachmeanatomy.info/upper-limb/nerves/brachial-plexus/). Routes exclude variable median C5 and ulnar C7 contributions. Cord membership alone does not establish fiber supply. Independent review pending.
+- [Trace the Nerve](docs/trace.html) covers five terminal nerves and eleven collateral branches, including paths leaving roots or the upper trunk. The builder’s answer view shows spinal levels for all 33 structures using the same [root sets](docs/plexus-model.js). Trace one root at a time. Progress lasts for the open round.
 - docs/core.html contains the 22-node version.
 - docs/tiles.html provides pre-drawn connections. docs/practice.html provides guided rounds.
 - docs/cards.html contains 100 cards. Progress is local to the browser and origin. A new host will not inherit progress from the old one.
 - data/brachial-plexus.json is the extracted graph for future games. The current HTML still embeds its own data. The baseline test compares them.
 - FIRST_TASK.md contains the first Codex assignment. AGENTS.md carries ongoing project instructions.
+
+Detailed practice adds 20-, 27- and 46-structure boards and a separate 21-card deck. The basic boards and original progress key remain available. Detailed builds use the [UAMS muscular pattern](https://medicine.uams.edu/neuroscience/education/medical-school-courses/human-structure-module/anatomy-tables/muscle-tables/muscles-of-the-abdominal-region/), [lumbar divisions](https://pmc.ncbi.nlm.nih.gov/articles/PMC2813498/) and [sacral divisions](https://www.kenhub.com/en/library/anatomy/sacral-plexus). See the menu's scope notes for variants and grouped trunk contributions. No clinical inference or independent review.
+
+## Phase 1 · Brachial plexus
+
+[Choose from eight anatomy games](docs/brachial-plexus.html). Arrange uses the original 22 structures. Connect, Pack, Follow and Find the Mistake use the [33-node teaching model](docs/plexus-model.js). The Grand Challenge starts with the expanded builder and unlocks a separate root recall board. Game attempts are in memory, not saved on reload. Flashcard storage is unchanged.
+
+Root sets follow the terminal conventions above and [Kenhub's plexus anatomy](https://www.kenhub.com/en/library/anatomy/brachial-plexus) for the collateral pattern, with C6–C8 for thoracodorsal (C6 is variable; some descriptions list C7–C8 only). See also [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK500016/). Both divisions use their parent trunk's typical levels. Follow grades explicit spinal contributions, not all branches reachable through a cord. Prefixed/postfixed patterns, additional branches and clinical inference are excluded. Independent anatomy review pending.
+
+## Lumbosacral anatomy games
+
+The [lumbosacral menu](docs/lumbosacral-plexus.html) offers eight games each for lumbar, sacral and combined anatomy. The detailed models above supply 20, 27 and 46 structures respectively. Build and Grand Challenge use the existing builder; the other boards share controls with brachial practice. Grand Challenge unlocks root recall after a correct build. Attempts are in memory. The original basic and detailed links and both flashcard storage keys remain available.
+
+[Route data](docs/ls-rounds.js) follows the detailed scope and references above. Trace includes direct muscular branches and separate routes through each sciatic component. S2 reaches the posterior femoral cutaneous nerve via both divisions in this pattern. L4 contributes to lumbar divisions and the trunk, but not to the inferior gluteal nerve or nerve to obturator internus. Pack and Follow test explicit level sets without connection hints. Variants are not graded; independent anatomy review pending.
 
 ## Release
 

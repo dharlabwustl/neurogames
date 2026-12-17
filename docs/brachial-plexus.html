@@ -15,7 +15,8 @@
       color: #ebf5ff;
       font: 16px/1.5 system-ui, sans-serif;
     }
-    main { width: min(760px, 100%); margin: auto; }
+    main { width: min(950px, 100%); margin: auto; }
+    @media(min-width:700px){ section {grid-template-columns:1fr 1fr} }
     header { margin-bottom: 2rem; }
     small { color: #62dfc3; font-weight: 700; letter-spacing: 2px; }
     h1 { margin: .4rem 0; font: normal clamp(2.4rem, 8vw, 4.5rem) Georgia, serif; }
@@ -52,18 +53,27 @@
       <p>Choose a way to practice, explore, or review the brachial plexus.</p>
     </header>
 
-    <section aria-label="Pages">
+    <section aria-label="Eight anatomy games">
+      <a href="tiles.html"><strong>01 · Arrange the Plexus</strong><span>Place the 22 core structures on a connected map.</span></a>
+      <a href="anatomy.html?connect"><strong>02 · Connect the Plexus</strong><span>Draw the 36 arrows between labeled structures.</span></a>
       <a href="game.html">
-        <strong>Build the brachial plexus</strong>
+        <strong>03 · Build from Scratch</strong>
         <span>Play the expanded game with collateral branches.</span>
       </a>
+      <a href="anatomy.html?pack"><strong>04 · Pack the Roots</strong><span>Assign the spinal levels of every structure.</span></a>
+      <a href="trace.html">
+        <strong>05 · Trace the Nerve</strong>
+        <span>Trace each contributing root to 5 terminal nerves and 11 collateral branches.</span>
+      </a>
+      <a href="anatomy.html?follow"><strong>06 · Follow the Root</strong><span>Find every destination of one spinal level.</span></a>
+      <a href="anatomy.html?fix"><strong>07 · Find the Mistake</strong><span>Repair 10 faulty connections or root sets.</span></a>
+      <a href="game.html?grand"><strong>08 · Grand Challenge</strong><span>Rebuild the plexus and recall every root set without hints.</span></a>
+    </section>
+    <footer>Game rounds last while the page is open. Flashcard progress is saved locally.</footer>
       <a href="cards.html">
         <strong>Flashcards</strong>
         <span>Review the 100-card neuroanatomy deck.</span>
       </a>
-    </section>
-
-    <footer>Progress is saved locally in your browser.</footer>
   </main>
 </body>
 </html>

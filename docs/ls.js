@@ -5,7 +5,9 @@ const titles = new Map([
   ['lumbar','Build the lumbar plexus'], ['sacral','Build the sacral plexus'],
   ['combined','Build the lumbosacral plexus'], ['cards','Lumbosacral flashcards']
 ])
-const {labels, cards} = plexus
+const expanded = new URLSearchParams(location.search).has('detail')
+const {labels} = plexus
+const cards = expanded ? plexus.detailedCards : plexus.cards
 function button(parent, name, action) {
   const b = document.createElement('button')
   b.textContent = name
@@ -24,7 +26,7 @@ function deck() {
   main.innerHTML = `<article><strong id="count"></strong>
     <button id="flip"></button><div id="tools"></div>
     <p id="save" role="status"></p></article>`
-  const key = 'neuroUnbox.ls.v1'
+  const key = expanded ? 'neuroUnbox.ls.detail.v1' : 'neuroUnbox.ls.v1'
   let pos = 0, known = new Set(), flipped = false
   try {
     const data = JSON.parse(localStorage.getItem(key))
@@ -67,13 +69,22 @@ function deck() {
 }
 
 function game() {
+  const challenge = expanded && new URLSearchParams(location.search).has('grand')
+  if (challenge) {
+    document.querySelector('details').hidden = true
+    document.querySelector('h1').textContent = 'Grand Challenge · 1 of 2 · ' + mode
+  }
   document.body.className = 'play'
-  const model = plexus.build(mode)
-  const rows = mode === 'combined' ? 7 : 5
-  main.innerHTML = `<p>Choose a name, then a +. Connect each contributor to its target. Use ${model.ids.length} names; leave six unused. Selected branches only, without T12.</p>
+  const model = plexus.build(mode, expanded)
+  const rows = Math.max(mode === 'combined' ? 7 : 5, Math.ceil(model.ids.length / 3))
+  const scope = challenge ? 'Check your build to unlock root recall.' :
+    expanded ? 'Include divisions and muscular branches. See model scope for variants.' : 'Selected branches only, without T12.'
+  main.innerHTML = `<p>Choose a name, then a +. Connect each contributor to its target. Use ${model.ids.length} names; leave six unused. ${scope}</p>
     <div id="tools"></div><p id="message" role="status"></p>
     <div id="board"><div id="scroll"><div id="grid"></div></div>
-    <aside><strong id="count"></strong><div id="bank"></div></aside></div>
+    <aside><strong id="count"></strong>
+    <input id="search" type="search" aria-label="Search unused names" placeholder="Search unused names">
+    <div id="bank"></div></aside></div>
     <p id="legend"></p><div id="lines"></div>`
   const grid = $('grid')
   const history = []
@@ -122,6 +133,7 @@ function game() {
     change(cells, [...edges, edge])
   }
   function solution() {
+    if (expanded) return detailedLayout(mode)
     const layout = Array(55).fill(null)
     const levels = model.ids.filter(id => /^[LS]\d$/.test(id)).sort()
     levels.forEach((id,i) => layout[i*5] = id)
@@ -150,8 +162,9 @@ function game() {
     const slots = study ? solution() : cells
     const links = study ? model.edges : edges
     const result = plexus.grade(model, cells.filter(Boolean), edges)
-    $('message').textContent = study ? 'Answer · Select a structure to isolate its direct connections.' :
-      message || (checked ? feedback(result) : hints[tool])
+    const focus = selected && study ? links.filter(e => e.split(':').includes(selected)).map(describe).join(' · ') : ''
+    $('message').textContent = study ? focus || 'Answer · Select a structure to isolate its direct connections.' :
+      message || (checked ? challenge ? (edges.length-result.wrong.length)+' / '+model.edges.length+' correct arrows · '+result.extra.length+' extra names · '+result.wrong.length+' incorrect arrows.' : feedback(result) : hints[tool])
     $('tools').replaceChildren()
     if (!study) {
       for (const name of Object.keys(hints)) {
@@ -172,7 +185,10 @@ function game() {
       })
       button($('tools'),'Check build', () => { checked = true; selected = null; draw() })
     }
-    button($('tools'),study ? 'Resume puzzle' : 'Show answer', () => {
+    if (challenge && checked && !result.wrong.length && !result.missing.length && !result.extra.length) {
+      button($('tools'),'Continue to root recall →',()=> location.href='anatomy.html?grand&region='+mode)
+    }
+    if (!challenge) button($('tools'),study ? 'Resume puzzle' : 'Show answer', () => {
       const viewport = $('scroll')
       if (!study) scrollPosition = [viewport.scrollLeft, viewport.scrollTop]
       study = !study
@@ -184,13 +200,16 @@ function game() {
     $('board').style.gridTemplateColumns = study ? '100%' : ''
     $('bank').replaceChildren()
     $('count').textContent = cells.filter(Boolean).length+' / '+model.ids.length+' placed · '+edges.length+' arrows'
-    for (const id of order.filter(id => !cells.includes(id))) {
+    const terms = $('search').value.toLowerCase().trim().split(/\s+/)
+    for (const id of order.filter(id => !cells.includes(id) && terms.every(t=>labels[id].toLowerCase().includes(t)))) {
       button($('bank'),labels[id], () => {
         tool = 'Place'
         selected = id
         draw('Place '+labels[id]+' on a +.')
       }).setAttribute('aria-pressed', selected === id)
     }
+    $('search').oninput = () => draw()
+    if (!$('bank').children.length) $('bank').textContent = 'No unused names match.'
     $('lines').replaceChildren()
     $('legend').textContent = !links.length ? '' : study ? 'Direct connections' : 'Select an arrow below to remove it.'
     grid.style.height = slots.length/5*86+'px'
@@ -237,7 +256,27 @@ function game() {
 if (titles.has(mode)) {
   $('back').href = 'lumbosacral-plexus.html'
   $('back').textContent = '← Lumbosacral plexus'
-  document.title = document.querySelector('h1').textContent = titles.get(mode)
+  document.title = document.querySelector('h1').textContent = titles.get(mode) + (expanded ? ' · Detailed' : '')
   if (mode === 'cards') deck()
   else game()
+} else {
+  const games = {
+    arrange:'Arrange the Plexus', connect:'Connect the Plexus', build:'Build from Scratch',
+    pack:'Pack the Roots', trace:'Trace the Nerve', follow:'Follow the Root',
+    fix:'Find the Mistake', grand:'Grand Challenge'
+  }
+  for (const region of ['lumbar','sacral','combined']) {
+    const group = document.createElement('div')
+    const heading = document.createElement('strong')
+    heading.textContent = region[0].toUpperCase()+region.slice(1)+' · '+plexus.build(region,true).ids.length+' structures'
+    group.append(heading)
+    Object.entries(games).forEach(([key,label],i)=>{
+      const link = document.createElement('a')
+      link.href = key==='build' || key==='grand' ? '?mode='+region+'&detail'+(key==='grand'?'&grand':'') :
+        'anatomy.html?'+key+'&region='+region
+      link.textContent = (i+1)+' · '+label
+      group.append(link)
+    })
+    $('rounds').append(group)
+  }
 }

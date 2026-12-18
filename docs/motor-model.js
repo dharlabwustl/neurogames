@@ -72,10 +72,13 @@ const Motor = (() => {
   ]
   Object.assign(actions, {thumbMcp:'Thumb MCP extension', thumbRadial:'Thumb radial abduction',
     thumbBend:'Thumb MCP flexion'})
-  const muscles = rows.map(([name,n,a,area])=>({
-    area,
-    id:'muscle-'+name.toLowerCase().replace(/[^a-z0-9]+/g,'-'), name, nerves:n.split(' '), actions:a.split(' ')
-  }))
+  const muscles = rows.map(([name,n,a,area])=>{
+    const slug=name.toLowerCase().replace(/[^a-z0-9]+/g,'-')
+    return {
+      area, name, id:'muscle-'+slug, nerves:n.split(' '), actions:a.split(' '),
+      image:'muscles/'+slug.replace(/-$/,'')+'.webp'
+    }
+  })
   const nerves = [...new Set(muscles.flatMap(m=>m.nerves))]
   const labels = Object.fromEntries([...plexus.nodes,...muscles].map(x=>[x.id,x.name]))
   Object.assign(labels,actions)

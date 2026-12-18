@@ -46,6 +46,12 @@ The [lumbosacral menu](docs/lumbosacral-plexus.html) offers eight games each for
 
 ## Motor regions
 
+Muscle names use the same preview controls as movements. The [atlas prompts](motor-drafts/muscles.jsonl)
+produce individual GPT Image 2 plates for 51 entries, including separate muscle
+parts and groups. Red identifies the intended muscle, not its nerve supply.
+These illustrations are orientation aids pending anatomical review, not
+validated drawings of attachment sites or anatomical variants.
+
 Right-click a movement, tap its camera or use Shift+F10 to preview it without editing arrows. Eleven original WebPs are supplemented by 24 schematic start/finish diagrams in [motor-images.js](docs/motor-images.js), including opposition. These illustrate the selected actions from the UAMS table above, not measured ranges of motion. Independent review pending.
 
 All four motor levels show the full sequence at once, with optional joint filters. Beginner matches movements directly to muscles. Elementary adds nerves. Intermediate connects whole nerves to roots. Advanced follows explicit Phase 1 routes through cords, divisions and trunks to roots, skipping absent layers for early branches. Nerve roots do not establish muscle-specific fiber paths. Older Expert links open Advanced. Separate area drills remain available.

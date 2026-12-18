@@ -32,6 +32,17 @@ import plexus from '../docs/plexus-model.js'
 import cues from '../docs/motor-cues.js'
 import movementImage from '../docs/motor-images.js'
 
+test('every muscle has its own offline atlas plate',()=>{
+  const worker=readFileSync('docs/offline.js','utf8')
+  assert.equal(new Set(motor.muscles.map(m=>m.image)).size,motor.muscles.length)
+  for(const {image,id} of motor.muscles){
+    const file=id.replace(/^muscle-/,'').replace(/-$/,'')+'.webp'
+    assert.equal(image,'muscles/'+file)
+    assert.ok(worker.includes("'"+file+"'"))
+    assert.equal(readFileSync('docs/'+image).toString('ascii',8,12),'WEBP')
+  }
+})
+
 test('each movement has a caption and a local image or paired diagram',()=>{
   for(const id of Object.keys(motor.actions)){
     const {html,cue}=movementImage(id,cues)

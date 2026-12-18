@@ -172,6 +172,18 @@ function finish(){
   }
   const percent=Math.round(score/rounds.length*100);if(!challenge&&!grand)setBest(rounds[0].id,percent);if(grand)setBest('grand',percent);app.innerHTML=`<h1>Round complete</h1><article><h2>${score} / ${rounds.length} builders completed</h2><p>Best score: ${grand?best('grand'):best(rounds[0].id)}</p><div class="bar"><button class="primary" id="again">New round</button><a class="button" href="motor.html">All motor builders</a></div></article>`;app.querySelector('#again').onclick=start}
 
+const muscleImages=new Map(muscles.map(m=>[m.id,m.image]))
+function illustration(id){
+  if(sensory)return sensoryIllustrations.preview(Sensory.sites.find(s=>s.id===id))
+  if(muscleImages.has(id)){
+    return {
+      html:`<img src="${muscleImages.get(id)}" alt="${label(id)} highlighted in red">`,
+      cue:'Red marks the target muscle or group. AI illustration for orientation only; anatomical review pending.'
+    }
+  }
+  return movementImage(id,cues)
+}
+
 function attachPreview(button,id){
   const icon=document.createElement('span')
   icon.className='photo'
@@ -184,7 +196,7 @@ function attachPreview(button,id){
     event.preventDefault()
     event.stopPropagation()
     if(get('preview').open)return
-    const {html,cue}=sensory?sensoryIllustrations.preview(Sensory.sites.find(s=>s.id===id)):movementImage(id,cues)
+    const {html,cue}=illustration(id)
     get('preview-title').textContent=label(id)
     get('picture').innerHTML=html
     get('caption').textContent=cue
@@ -242,8 +254,8 @@ function renderRound(){
     ${level?'':`<div class="bar"><small>${roundIndex+1} / ${rounds.length}</small><span>Builders complete · ${score}</span></div>
     <progress value="${roundIndex}" max="${rounds.length}"></progress>
     <p>Choose a left name, then a right name. Repeat a pair to remove its arrow. Leave unrelated names unused.</p>`}
-    ${(round.columns || [round]).some(c=>(c.ids || c.sources).some(id=>actions[id]))?
-      '<p>Movement images: right-click a movement, tap 📷 or press Shift+F10.</p>':''}
+    ${!sensory && !reflexes && (level || [round.spec.from,round.spec.to].some(kind=>['muscle','action'].includes(kind)))?
+      '<p>Right-click a movement or muscle, tap 📷 or press Shift+F10 for an illustration.</p>':''}
     ${sensory?'<p>Skin landmarks: right-click a territory, tap 📷 or press Shift+F10.</p>':''}
     <div class="controls"><nav><button id="undo" disabled>↶ Undo</button>
     <button id="check">Check build</button><button id="reveal">Show answer</button>
@@ -296,7 +308,7 @@ function renderRound(){
       button.className='node'
       button.dataset.id=id
       button.textContent=label(id)
-      if(sensory ? index===0 : Object.hasOwn(actions,id))attachPreview(button,id)
+      if(sensory ? index===0 : Object.hasOwn(actions,id)||muscleImages.has(id))attachPreview(button,id)
       button.onclick=()=>selectNode(id,side)
       button.onpointerenter=button.onfocus=()=>highlight(id)
       button.onpointerleave=button.onblur=()=>highlight(selected)

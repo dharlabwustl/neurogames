@@ -126,13 +126,12 @@ const Motor = (() => {
     id,[...new Set(ids.flatMap(m=>muscleNerve[m]))]
   ]))
   const relations = {areaMuscle,areaNerve,actionMuscle,muscleNerve,actionNerve,actionRoot,muscleRoot}
-  const base = ['Movement','Compartment','Muscle','Nerve']
+  const base = ['Movement','Muscle','Nerve']
   const levels = {
     Beginner:base.slice(0,2),
-    Elementary:base.slice(0,3),
-    Intermediate:base,
-    Advanced:[...base,'Root'],
-    Expert:[...base,'Cord','Division','Trunk','Root']
+    Elementary:base,
+    Intermediate:[...base,'Root'],
+    Advanced:[...base,'Cord','Division','Trunk','Root']
   }
   const groups = {
     Cord:['lateral_cord','posterior_cord','medial_cord'],
@@ -145,19 +144,14 @@ const Motor = (() => {
     const movements=Array.isArray(action)?action:[action]
     const collect=field=>[...new Set(movements.flatMap(id=>chains[id][field]))]
     const chain={muscles:collect('muscles'),nerves:collect('nerves')}
-    const areasFor=id=>Object.keys(areas).filter(area=>areaMuscle[area].some(m=>chains[id].muscles.includes(m)))
-    const activeAreas=[...new Set(movements.flatMap(areasFor))]
     function add(title,sources,targets,pool){
       steps.push({title,pool,expected:new Map(sources.map(id=>[id,targets(id)]))})
     }
-    add('Movement → Compartment',movements,areasFor,Object.keys(areas))
+    add('Movement → Muscle',movements,id=>actionMuscle[id],muscles.map(m=>m.id))
     if(level==='Beginner')return steps
-    add('Compartment → Muscle',activeAreas,
-      id=>areaMuscle[id].filter(m=>chain.muscles.includes(m)),muscles.map(m=>m.id))
-    if(level==='Elementary')return steps
     add('Muscle → Nerve',chain.muscles,id=>muscleNerve[id],nerves)
-    if(level==='Advanced')add('Nerve → Root',chain.nerves,id=>nerveRoots[id],plexus.roots)
-    if(level!=='Expert')return steps
+    if(level==='Intermediate')add('Nerve → Root',chain.nerves,id=>nerveRoots[id],plexus.roots)
+    if(level!=='Advanced')return steps
 
     // Reverse only explicit nerve routes. Early branches bypass some layers.
     const routes=paths.filter(path=>chain.nerves.includes(path.at(-1)))
@@ -191,7 +185,7 @@ const Motor = (() => {
     hand:['Hypothenar region','little','littleFlex','palm']
   }
   function board(level,joint){
-    const ids={Movement:Object.keys(actions),Compartment:Object.keys(areas),
+    const ids={Movement:Object.keys(actions),
       Muscle:muscles.map(m=>m.id),Nerve:nerves,...groups}
     if(joint)ids.Movement=joints[joint].slice(1)
     const expected=new Map(unbox(ids.Movement,level).flatMap(step=>[...step.expected]))

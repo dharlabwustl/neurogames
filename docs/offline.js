@@ -1,6 +1,6 @@
 // Only cache the workbook's public static files. Query parameters select games client-side.
 const prefix = 'neurounbox:' + self.registration.scope + ':'
-const cacheName = prefix + 'v13'
+const cacheName = prefix + 'v14'
 const files = [
   'brachial-arrows.js',
   'reflexes.html','reflex-model.js',

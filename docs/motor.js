@@ -17,7 +17,7 @@ const sensory=typeof Sensory!=='undefined'
 const reflexes=typeof Reflexes!=='undefined'
 const groups=reflexes?Reflexes.sites:Motor.joints
 const region=sensory && Object.hasOwn(Sensory.regions,query.get('region'))?query.get('region'):'all'
-const level=sensory||reflexes?'Beginner':Object.hasOwn(Motor.levels,query.get('level'))?query.get('level'):null
+const level=sensory||reflexes?'Beginner':query.get('level')==='Expert'?'Advanced':Object.hasOwn(Motor.levels,query.get('level'))?query.get('level'):null
 let joint=!sensory && level && Object.hasOwn(groups,query.get('joint'))?query.get('joint'):null
 const drafts=new Map()
 const requested=query.get('assignment'),challenge=query.get('challenge')==='1',grand=query.get('grand')==='1'
@@ -52,13 +52,13 @@ function menu(){
   drills.append(...app.childNodes)
   app.innerHTML=`<small>PHASE 2 · UPPER LIMB</small><h1>Motor connections</h1>
     <p>All ${pools.action.length} movements share one board. Choose a depth and connect the columns in any order.</p>
-    <a class="tile" href="motor.html?level=Expert&joint=shoulder"><strong>Practice by joint →</strong><span>Trace one joint or region at a time, from movements to roots.</span></a>
+    <a class="tile" href="motor.html?level=Advanced&joint=shoulder"><strong>Practice by joint →</strong><span>Trace one joint or region at a time, from movements to roots.</span></a>
     <section class="depth">
       <div><b>Difficulty</b><b>Unboxing depth</b></div>
       ${Object.entries(Motor.levels).map(([name,path])=>
         `<a href="motor.html?level=${name}"><strong>${name}</strong><span>${path.join(' → ')}</span></a>`).join('')}
     </section>
-    <p>Compartments include regional muscle groups and layers. Roots refer to whole nerves. Expert follows each nerve back to its origin, skipping layers where appropriate.</p>`
+    <p>Roots refer to whole nerves. Advanced follows each nerve back to its origin, skipping layers where appropriate.</p>`
   drills.querySelector('h1').remove()
   app.append(drills)
 }
@@ -98,7 +98,7 @@ function selectNode(id,side){
   if(level && !studyMode){
     const origin=round.columns.findIndex(c=>c.ids.includes(selected))
     const target=round.columns.findIndex(c=>c.ids.includes(id))
-    const forward=target===origin+1 || (level==='Expert' && origin===3 && target>=6)
+    const forward=target===origin+1 || (level==='Advanced' && round.columns[origin]?.title==='Nerve' && ['Trunk','Root'].includes(round.columns[target]?.title))
     side=selected && forward?'to':target<round.columns.length-1?'from':'to'
     if(selected && side==='to' && !forward){
       setMessage(reflexes?'Connect the tap site to a reflex first.':sensory?'Select a cutaneous nerve before its parent.':'Connect to the next column. Only early nerve branches can skip layers.')
@@ -235,8 +235,8 @@ function renderRound(){
         key===region?'<strong aria-current="page">'+name+'</strong>':'<a class="button" href="sensory.html?region='+key+'">'+name+'</a>').join('')}</nav>
       <p>Match each skin territory to its cutaneous nerve or branch. Then select that branch again and connect it to its parent nerve or cord. Shared branches need only one outgoing arrow. Leave unrelated choices unused. Repeat a pair to remove it.</p>`:level&&!reflexes?`<p>${Motor.levels[level].join(' → ')}</p>
       <p>Start in any column except the last. Select a name, then its match in the next column. Repeat a pair to remove it.
-      ${level==='Expert'?'Early nerves can connect directly to a trunk or root.':''}
-      ${round.columns.length>2?'Match each pair independently. Not every muscle in a group performs every linked movement.':''}</p>`:''}
+      ${level==='Advanced'?'Early nerves can connect directly to a trunk or root.':''}
+      ${round.columns.length>2?'Match each pair independently. A nerve’s roots do not necessarily supply every muscle it serves.':''}</p>`:''}
     ${focusArea?`<h2>${label(focusArea)}</h2>`:''}
     ${round.spec.from==='area'?`<p>Match each group to every ${round.id==='areaNerve'?'nerve supplying a listed muscle in that group, not nerves just passing through':'listed muscle in that group'}.</p>`:''}
     ${level?'':`<div class="bar"><small>${roundIndex+1} / ${rounds.length}</small><span>Builders complete · ${score}</span></div>
@@ -335,9 +335,9 @@ function draw(){
   const visible=visibleEdges()
   const detours=new Map()
   // Route early branches in the clear lane below the column headings.
-  if(level==='Expert'){
+  if(level==='Advanced'){
     const {columns}=rounds[roundIndex]
-    const bypass=visible.filter(([a,b])=>columns[3].ids.includes(a) && !columns[4].ids.includes(b))
+    const bypass=visible.filter(([a,b])=>columns[2].ids.includes(a) && !columns[3].ids.includes(b))
     bypass.forEach(([a,b],i)=>{
       const key=a+':'+b
       const lane=52+36*(i+1)/(bypass.length+1)

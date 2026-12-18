@@ -57,36 +57,34 @@ test('a single board contains every level link and no duplicate names',()=>{
       for(const target of targets)assert.ok(columns.slice(i+1).some(c=>c.ids.includes(target)))
     }
   }
-  assert.deepEqual(motor.board('Expert').expected.get('long_thoracic'),['c5','c6','c7'])
+  assert.deepEqual(motor.board('Advanced').expected.get('long_thoracic'),['c5','c6','c7'])
 })
 
-test('every level starts with all movements and keeps their group answers separate',()=>{
+test('every level starts with all movements and matches muscles directly',()=>{
   const ids=Object.keys(motor.actions)
   for(const level of Object.keys(motor.levels)){
     const [first,second]=motor.unbox(ids,level)
     assert.deepEqual([...first.expected.keys()],ids)
-    for(const id of ids){
-      const areas=motor.muscles.filter(m=>m.actions.includes(id)).map(m=>m.area)
-      assert.deepEqual(new Set(first.expected.get(id)),new Set(areas))
-    }
-    if(second)assert.deepEqual(Object.fromEntries(second.expected),motor.relations.areaMuscle)
+    assert.deepEqual(Object.fromEntries(first.expected),motor.relations.actionMuscle)
+    assert.ok(!motor.levels[level].includes('Compartment'))
+    if(second)assert.deepEqual(Object.fromEntries(second.expected),motor.relations.muscleNerve)
   }
 })
 
 test('unboxing keeps muscles movement-specific and follows actual origins',()=>{
   for(const action of Object.keys(motor.actions)){
-    for(const [level,count] of Object.entries({Beginner:1,Elementary:2,Intermediate:3,Advanced:4})){
+    for(const [level,count] of Object.entries({Beginner:1,Elementary:2,Intermediate:3})){
       assert.equal(motor.unbox(action,level).length,count)
     }
-    const steps=motor.unbox(action,'Expert')
-    assert.deepEqual([...steps[1].expected.values()].flat().sort(),[...motor.chains[action].muscles].sort())
+    const steps=motor.unbox(action,'Advanced')
+    assert.deepEqual([...steps[0].expected.values()].flat().sort(),[...motor.chains[action].muscles].sort())
     const paths=motor.paths.filter(path=>motor.chains[action].nerves.includes(path.at(-1)))
     const reversed=paths.flatMap(path=>path.slice(1).map((id,i)=>id+':'+path[i]))
-    const actual=steps.slice(3).flatMap(step=>[...step.expected].flatMap(([id,ids])=>ids.map(p=>id+':'+p)))
+    const actual=steps.slice(2).flatMap(step=>[...step.expected].flatMap(([id,ids])=>ids.map(p=>id+':'+p)))
     assert.deepEqual(new Set(actual),new Set(reversed))
   }
-  assert.deepEqual(motor.unbox('rotate','Expert')[3].expected.get('long_thoracic'),['c5','c6','c7'])
-  assert.equal(motor.unbox('dip','Expert').length,7)
+  assert.deepEqual(motor.unbox('rotate','Advanced')[2].expected.get('long_thoracic'),['c5','c6','c7'])
+  assert.equal(motor.unbox('dip','Advanced').length,6)
 })
 
 test('regional boards cover every entry once and use direct motor supply',()=>{

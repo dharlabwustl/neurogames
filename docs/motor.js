@@ -190,7 +190,7 @@ function attachPreview(button,id){
   icon.textContent='📷'
   icon.setAttribute('aria-hidden','true')
   button.append(icon)
-  button.title='Right-click, tap the camera or press Shift+F10 for an illustration'
+  button.setAttribute('aria-describedby','image-hint')
   button.setAttribute('aria-keyshortcuts','Shift+F10')
   function preview(event){
     event.preventDefault()
@@ -254,9 +254,8 @@ function renderRound(){
     ${level?'':`<div class="bar"><small>${roundIndex+1} / ${rounds.length}</small><span>Builders complete · ${score}</span></div>
     <progress value="${roundIndex}" max="${rounds.length}"></progress>
     <p>Choose a left name, then a right name. Repeat a pair to remove its arrow. Leave unrelated names unused.</p>`}
-    ${!sensory && !reflexes && (level || [round.spec.from,round.spec.to].some(kind=>['muscle','action'].includes(kind)))?
-      '<p>Right-click a movement or muscle, tap 📷 or press Shift+F10 for an illustration.</p>':''}
-    ${sensory?'<p>Skin landmarks: right-click a territory, tap 📷 or press Shift+F10.</p>':''}
+    ${!reflexes && (level || [round.spec.from,round.spec.to].some(kind=>['muscle','action'].includes(kind)))?
+      '<small id="image-hint">Image: right-click, tap 📷 or Shift+F10</small>':''}
     <div class="controls"><nav><button id="undo" disabled>↶ Undo</button>
     <button id="check">Check build</button><button id="reveal">Show answer</button>
     <button id="next" disabled>Next →</button></nav>

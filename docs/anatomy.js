@@ -14,6 +14,8 @@ if (lower) {
   document.querySelector('footer').innerHTML = 'Detailed teaching model · Contributions vary. Independent review pending. <a href="lumbosacral-plexus.html">Scope and references</a>'
 }
 const games = {
+  learn:['Learn a pathway','The starting structure is selected. Choose the next step from the bright labels. Other valid branches may lead elsewhere.'],
+  practice:['Practice connections','Choose a teal-outlined origin, then a direct destination in this subdivision. The number beside each origin counts remaining matches.'],
   arrange:['Arrange the Plexus','Choose a name, then a numbered slot. Select a filled slot with no name chosen to return its label.'],
   trace:['Trace the Nerve','Choose a target. Select a contributing root and each step to the target. Trace each distinct route, including parallel paths.'],
   connect:['Connect the Plexus','Select an origin, then its destination. Repeat a pair to remove its arrow. Connect all '+links.length+' pairs.'],
@@ -28,7 +30,19 @@ document.querySelector('h1').textContent = document.title = lower ? title+' · '
 $('instructions').textContent = instructions
 const follow = mode === 'follow'
 const fix = mode === 'fix'
-const connect = mode === 'connect'
+const lessonMode=mode==='learn'||mode==='practice'
+const connect = mode === 'connect'||lessonMode
+if(connect){
+  $('paths').hidden=false
+  for(const [key,text] of Object.entries({learn:'Learn',practice:'Practice',challenge:'Challenge',connect:'Full map'})){
+    const a=document.createElement('a')
+    a.href=key==='challenge'?(lower?'lumbosacral-plexus.html?mode='+region+'&detail':'game.html'):
+      'anatomy.html?'+key+(lower?'&region='+region:'')
+    a.textContent=text
+    if(key===mode)a.setAttribute('aria-current','page')
+    $('paths').append(a)
+  }
+}
 const grand = mode === 'grand'
 const buttons = {}
 const tokens = {}
@@ -286,5 +300,9 @@ $('next').onclick = () => {
   else { round++; start() }
 }
 $('reset').onclick = () => { if (confirm('Restart this game and clear your answers?')) resetGame() }
-if (lower && (mode==='arrange' || mode==='trace')) playLower(mode,model,buttons,draw)
+if(lessonMode){
+  wiring=true
+  playLessons(mode==='learn',model,buttons,draw)
+}
+else if (lower && (mode==='arrange' || mode==='trace')) playLower(mode,model,buttons,draw)
 else resetGame()

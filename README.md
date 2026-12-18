@@ -34,6 +34,14 @@ Detailed practice adds 20-, 27- and 46-structure boards and a separate 21-card d
 
 ## Phase 1 · Brachial plexus
 
+Connect the Plexus opens [Learn](docs/anatomy.html?learn) for one root-to-target
+route at a time. [Practice](docs/anatomy.html?practice) groups direct arrows
+by subdivision. Both also support region=lumbar, sacral or combined. Use the
+searchable chooser to switch exercises without losing arrows on the open page.
+Full map retains the original labeled board; Challenge opens the existing
+free builder. Routes use the explicit contribution models below, not clinical
+predictions. Parallel paths are identified by their penultimate structure.
+
 [Choose from eight anatomy games](docs/brachial-plexus.html). Arrange uses the original 22 structures. Connect, Pack, Follow and Find the Mistake use the [33-node teaching model](docs/plexus-model.js). The Grand Challenge starts with the expanded builder and unlocks a separate root recall board. Game attempts are in memory, not saved on reload. Flashcard storage is unchanged.
 
 Root sets follow the terminal conventions above and [Kenhub's plexus anatomy](https://www.kenhub.com/en/library/anatomy/brachial-plexus) for the collateral pattern, with C6–C8 for thoracodorsal (C6 is variable; some descriptions list C7–C8 only). See also [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK500016/). Both divisions use their parent trunk's typical levels. Follow grades explicit spinal contributions, not all branches reachable through a cord. Prefixed/postfixed patterns, additional branches and clinical inference are excluded. Independent anatomy review pending.
@@ -44,7 +52,42 @@ The [lumbosacral menu](docs/lumbosacral-plexus.html) offers eight games each for
 
 [Route data](docs/ls-rounds.js) follows the detailed scope and references above. Trace includes direct muscular branches and separate routes through each sciatic component. S2 reaches the posterior femoral cutaneous nerve via both divisions in this pattern. L4 contributes to lumbar divisions and the trunk, but not to the inferior gluteal nerve or nerve to obturator internus. Pack and Follow test explicit level sets without connection hints. Variants are not graded; independent anatomy review pending.
 
+## [Phase 5: Myotomes & Root Localisation](docs/myotomes.html)
+
+Beginner uses 13 selected predominant associations from clinical studies of
+[C5–C7](https://pubmed.ncbi.nlm.nih.gov/33748550/) and
+[C8–T1](https://pubmed.ncbi.nlm.nih.gov/25227217/). These are study conventions,
+not exclusive supply. Advanced reverses the same sample using contributing roots.
+Elementary and Intermediate cover all 51 muscle entries. Direct Motor root drills
+use these same contributions; movement answers combine the listed muscles, not
+all roots of their peripheral nerves.
+
+Teaching sets draw on the [MRC examination tables](https://www.ukri.org/wp-content/uploads/2021/12/MRC-011221-AidsToTheExaminationOfThePeripheralNervousSystem.pdf#page=66)
+and clinical studies above. Charts vary: we include C4 for rhomboids, use C6–C7
+for extensor carpi radialis brevis and C8–T1 for the deep finger and thumb flexors.
+Expert uses six fictional [root versus nerve localisation](https://pmc.ncbi.nlm.nih.gov/articles/PMC4942461/)
+examples. These are best fits among choices, not diagnostic rules. Independent
+clinical review of the mappings and cases is pending.
+
 ## Motor regions
+
+Motor, sensory and reflex connections default to Learn (one starting item
+and one relationship layer at a time). Practice uses small regional sets
+with distractors. Both give immediate feedback and count remaining links.
+Challenge keeps the complete board and manual grading. Use the URL parameter
+mode=learn, mode=practice or mode=challenge. The original drills are unchanged.
+
+[Upper-limb strength exam](docs/motor.html?exam=1) selects shoulder abduction,
+elbow and wrist flexion and extension, finger MCP extension, DIP flexion,
+finger abduction and adduction, and thumb palmar abduction. This teaching
+subset combines common screening and focused hand tests, not a standardized
+protocol. Exam selection varies with presentation. Learn and Practice focus
+on representative targets (e.g. deltoid for shoulder abduction, biceps for
+elbow flexion and triceps for extension), not isolated muscle tests. Other
+contributors are not graded as distractors for these movements. Challenge
+includes synergists; whole-nerve routes are not clinical myotome scores.
+Clinical review pending. References: [Mount Sinai](https://medinfo.mssm.edu/Neuro)
+and [Washington University](https://neurology.wustl.edu/Portals/Neurology/Education/PDFs/neurologic-exam-lecture.pdf#page=31).
 
 Muscle names use the same preview controls as movements. The [atlas prompts](motor-drafts/muscles.jsonl)
 produce individual GPT Image 2 plates for 51 entries, including separate muscle
@@ -54,7 +97,7 @@ validated drawings of attachment sites or anatomical variants.
 
 Right-click a movement, tap its camera or use Shift+F10 to preview it without editing arrows. Eleven original WebPs are supplemented by 24 schematic start/finish diagrams in [motor-images.js](docs/motor-images.js), including opposition. These illustrate the selected actions from the UAMS table above, not measured ranges of motion. Independent review pending.
 
-All four motor levels show the full sequence at once, with optional joint filters. Beginner matches movements directly to muscles. Elementary adds nerves. Intermediate connects whole nerves to roots. Advanced follows explicit Phase 1 routes through cords, divisions and trunks to roots, skipping absent layers for early branches. Nerve roots do not establish muscle-specific fiber paths. Older Expert links open Advanced. Separate area drills remain available.
+All four motor levels have optional joint filters. Beginner matches movements directly to muscles. Elementary adds nerves. Intermediate connects whole nerves to roots. Advanced follows explicit Phase 1 routes through cords, divisions and trunks to roots, skipping absent layers for early branches. Nerve roots do not establish muscle-specific fiber paths. Older Expert links open Advanced. Separate area drills remain available.
 
 [Area → muscles](docs/motor.html?assignment=areaMuscle) and [Area → supplying nerves](docs/motor.html?assignment=areaNerve) sample three of 16 teaching groups. Search the motor menu to practice muscle → nerve within one group. The original five-stage challenge is unchanged.
 

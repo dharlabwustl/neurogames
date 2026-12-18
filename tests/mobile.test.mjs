@@ -25,5 +25,13 @@ test('offline cache includes all pages and resolves game URLs under a repository
     events.fetch({request:{method:'GET',url:scope+path},respondWith:save})
     assert.equal(await result,scope+(path.split('?')[0]||'index.html'))
   }
+  // A localhost server can stop while the device still reports being online.
+  self.navigator.onLine=true
+  assert.match(readFileSync('docs/muscle-cards.html','utf8'),/src="mobile.js"/)
+  for(const file of readdirSync('docs/muscles')){
+    const url=scope+'muscles/'+file
+    events.fetch({request:{method:'GET',url},respondWith:save})
+    assert.equal(await result,url)
+  }
   events.fetch({request:{method:'GET',url:scope+'private'},respondWith:()=>assert.fail()})
 })

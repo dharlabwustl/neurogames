@@ -97,12 +97,30 @@ const Motor = (() => {
     action,[...new Set(actionMuscle[action].flatMap(id=>muscleNerve[id]))]
   ]))
   const nerveRoots = relation(plexus.nodes.filter(n=>n.from.length), n=>n.levels)
-  const actionRoot = Object.fromEntries(Object.keys(actions).map(action=>[
-    action,[...new Set(actionNerve[action].flatMap(id=>nerveRoots[id] || []))]
-  ]))
-  const muscleRoot = Object.fromEntries(muscles.map(m=>[
-    m.id,[...new Set(m.nerves.flatMap(id=>nerveRoots[id] || []))]
-  ]))
+  // Teaching sets by muscle, independent of the parent nerve's bundle levels.
+  // Keys are the stable muscle slugs, including split bellies (see README).
+  const contributions={
+    'c4 c5':'rhomboid-major rhomboid-minor',
+    'c5 c6':'subclavius supraspinatus infraspinatus subscapularis teres-minor deltoid biceps-brachii brachialis-primary-supply brachioradialis extensor-carpi-radialis-longus',
+    'c5 c6 c7':'serratus-anterior teres-major coracobrachialis',
+    'c5 c6 c7 c8 t1':'pectoralis-major',
+    'c6 c7':'supinator pronator-teres flexor-carpi-radialis extensor-carpi-radialis-brevis',
+    'c6 c7 c8':'latissimus-dorsi triceps-brachii',
+    'c7 c8':'anconeus extensor-carpi-ulnaris extensor-digitorum extensor-indicis extensor-digiti-minimi extensor-pollicis-longus extensor-pollicis-brevis abductor-pollicis-longus palmaris-longus',
+    'c7 c8 t1':'flexor-digitorum-superficialis flexor-carpi-ulnaris',
+    'c8 t1':[
+      'pectoralis-minor pronator-quadratus flexor-pollicis-longus',
+      'flexor-digitorum-profundus-digits-2-3 flexor-digitorum-profundus-digits-4-5',
+      'abductor-pollicis-brevis flexor-pollicis-brevis-superficial-head flexor-pollicis-brevis-deep-head',
+      'opponens-pollicis adductor-pollicis lumbricals-1-2 lumbricals-3-4 dorsal-interossei palmar-interossei',
+      'abductor-digiti-minimi opponens-digiti-minimi flexor-digiti-minimi-brevis palmaris-brevis'
+    ].join(' ')
+  }
+  const bySlug=Object.fromEntries(Object.entries(contributions).flatMap(([levels,slugs])=>
+    slugs.split(' ').map(slug=>[slug,levels.split(' ')])))
+  const muscleRoot=relation(muscles,m=>bySlug[m.id.slice(7).replace(/-$/,'')])
+  const actionRoot=Object.fromEntries(Object.entries(actionMuscle).map(([id,ids])=>
+    [id,[...new Set(ids.flatMap(m=>muscleRoot[m]))]]))
   const areas = {
     backGroup:'Posterior axioappendicular group',
     pectoral:'Pectoral region',
@@ -187,15 +205,22 @@ const Motor = (() => {
     thumbIp:['Thumb IP','thumbTip','thumbOpen'],
     hand:['Hypothenar region','little','littleFlex','palm']
   }
-  function board(level,joint){
+  // Selected bedside strength movements, not an isolated myotome map.
+  const examGroups={
+    proximal:['Shoulder & elbow','shoulder','elbow','straighten'],
+    wrist:['Wrist','wrist','flex'],
+    hand:['Fingers & thumb','knuckle','dip','spread','close','lift']
+  }
+  function board(level,joint,exam=false){
     const ids={Movement:Object.keys(actions),
       Muscle:muscles.map(m=>m.id),Nerve:nerves,...groups}
-    if(joint)ids.Movement=joints[joint].slice(1)
+    if(exam)ids.Movement=(joint?[examGroups[joint]]:Object.values(examGroups)).flatMap(group=>group.slice(1))
+    else if(joint)ids.Movement=joints[joint].slice(1)
     const expected=new Map(unbox(ids.Movement,level).flatMap(step=>[...step.expected]))
     const active=new Set([...expected.keys(),...[...expected.values()].flat()])
-    const columns=levels[level].map(title=>({title,ids:ids[title].filter(id=>!joint||active.has(id))}))
+    const columns=levels[level].map(title=>({title,ids:ids[title].filter(id=>(!joint&&!exam)||active.has(id))}))
     return {columns,expected}
   }
-  return {areas,actions,muscles,nerves,labels,paths,matches,chains,relations,levels,joints,unbox,board}
+  return {areas,actions,muscles,nerves,labels,paths,matches,chains,relations,levels,joints,examGroups,unbox,board}
 })()
 if (typeof module !== 'undefined') module.exports = Motor

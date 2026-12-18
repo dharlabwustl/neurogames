@@ -300,7 +300,7 @@ if (titles.has(mode)) {
     const anatomy = lowerModel(region)
     const descriptions = {
       arrange:'Place all '+anatomy.nodes.length+' names on a connected map.',
-      connect:'Draw '+anatomy.links.length+' arrows between labeled structures.',
+      connect:'Learn one route, practice subdivisions or connect the full map.',
       build:'Reconstruct the entire network from a shuffled name bank.',
       pack:'Assign spinal levels to '+anatomy.parts.length+' structures.',
       trace:'Trace each contributing root to '+anatomy.targets.length+' targets.',
@@ -315,7 +315,7 @@ if (titles.has(mode)) {
     Object.entries(games).forEach(([key,label],i)=>{
       const link = document.createElement('a')
       link.href = key==='build' || key==='grand' ? '?mode='+region+'&detail'+(key==='grand'?'&grand':'') :
-        'anatomy.html?'+key+'&region='+region
+        'anatomy.html?'+(key==='connect'?'learn':key)+'&region='+region
       const title = document.createElement('strong')
       title.textContent = '0'+(i+1)+' · '+label
       link.append(title,descriptions[key])

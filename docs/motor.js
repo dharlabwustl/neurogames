@@ -15,16 +15,28 @@ const specs = {
 const app=document.querySelector('#app'),query=new URLSearchParams(location.search)
 const sensory=typeof Sensory!=='undefined'
 const reflexes=typeof Reflexes!=='undefined'
-const groups=reflexes?Reflexes.sites:Motor.joints
-const region=sensory && Object.hasOwn(Sensory.regions,query.get('region'))?query.get('region'):'all'
-const level=sensory||reflexes?'Beginner':query.get('level')==='Expert'?'Advanced':Object.hasOwn(Motor.levels,query.get('level'))?query.get('level'):null
-let joint=!sensory && level && Object.hasOwn(groups,query.get('joint'))?query.get('joint'):null
+const myotomes=typeof Myotomes!=='undefined'
+const exam=!myotomes && !sensory && !reflexes && query.get('exam')==='1'
+const groups=reflexes?Reflexes.sites:exam?Motor.examGroups:Motor.joints
+let region=sensory && Object.hasOwn(Sensory.regions,query.get('region'))?query.get('region'):'all'
+const depth=query.get('level')
+const level=myotomes?(Object.hasOwn(Myotomes.levels,depth)?depth:'Beginner'):sensory||reflexes?'Beginner':depth==='Expert'?'Advanced':Object.hasOwn(Motor.levels,depth)?depth:exam?'Elementary':null
+let joint=!myotomes && !sensory && level && Object.hasOwn(groups,query.get('joint'))?query.get('joint'):null
 const drafts=new Map()
+const modes={learn:'Learn',practice:'Practice',challenge:'Challenge'}
+let mode=Object.hasOwn(modes,query.get('mode'))?query.get('mode'):'learn'
+const guided=()=>level && mode!=='challenge'
 const requested=query.get('assignment'),challenge=query.get('challenge')==='1',grand=query.get('grand')==='1'
 const focusArea=!grand && requested==='muscleNerve' && pools.area.includes(query.get('area')) ? query.get('area') : null
-const label=id=>(reflexes && (Reflexes.labels[id] || Plexus.byId[id]?.name))||(sensory && (Sensory.labels[id] || Plexus.byId[id]?.name))||labels[id]||rootLabels[id]||id
+function myotomeLabel(id){
+  if(Myotomes.cases[id])return Myotomes.cases[id][0]
+  if(level==='Expert' && rootLabels[id])return rootLabels[id]+' root'
+  if(level==='Advanced' && relations.muscleNerve[id])
+    return labels[id]+' · '+relations.muscleNerve[id].map(n=>labels[n]).join(' / ')
+}
+const label=id=>(myotomes && myotomeLabel(id))||(reflexes && (Reflexes.labels[id] || Plexus.byId[id]?.name))||(sensory && (Sensory.labels[id] || Plexus.byId[id]?.name))||labels[id]||rootLabels[id]||id
 const shuffle=items=>{const copy=[...items];for(let i=copy.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[copy[i],copy[j]]=[copy[j],copy[i]]}return copy}
-const scoreKey=name=>'neuro.motor.builder.'+name+(focusArea?'.'+focusArea:'')
+const scoreKey=name=>'neuro.motor.builder.'+(exam?'exam.'+(joint||'all')+'.':'')+name+(focusArea?'.'+focusArea:'')
 function best(name){try{return localStorage.getItem(scoreKey(name))||'—'}catch{return'—'}}
 function setBest(name,percent){try{localStorage.setItem(scoreKey(name),Math.max(parseInt(best(name))||0,percent)+'%')}catch{}}
 function menu(){
@@ -51,14 +63,16 @@ function menu(){
   drills.innerHTML='<summary>Individual drills, area practice and Grand Challenge</summary>'
   drills.append(...app.childNodes)
   app.innerHTML=`<small>PHASE 2 · UPPER LIMB</small><h1>Motor connections</h1>
-    <p>All ${pools.action.length} movements share one board. Choose a depth and connect the columns in any order.</p>
-    <a class="tile" href="motor.html?level=Advanced&joint=shoulder"><strong>Practice by joint →</strong><span>Trace one joint or region at a time, from movements to roots.</span></a>
+    <a class="tile" href="myotomes.html"><strong>Myotomes &amp; Root Localisation →</strong><span>Learn muscle-specific roots and compare clinical patterns.</span></a>
+    <a class="tile" href="motor.html?exam=1"><small>NEUROLOGICAL EXAM</small><strong>Upper-limb strength testing →</strong><span>Match 10 selected movements to their muscles and nerves. Practice together or by region.</span></a>
+    <p>Choose a depth below. Learn one movement at a time, practice in small sets or take the full challenge.</p>
+    <a class="tile" href="motor.html?mode=practice&level=Advanced&joint=shoulder"><strong>Practice by joint →</strong><span>Trace one joint or region at a time, from movements to roots.</span></a>
     <section class="depth">
       <div><b>Difficulty</b><b>Unboxing depth</b></div>
       ${Object.entries(Motor.levels).map(([name,path])=>
         `<a href="motor.html?level=${name}"><strong>${name}</strong><span>${path.join(' → ')}</span></a>`).join('')}
     </section>
-    <p>Roots refer to whole nerves. Advanced follows each nerve back to its origin, skipping layers where appropriate.</p>`
+    <p>Nerve → Root links refer to whole nerves. Direct muscle and movement drills use muscle-specific roots. Advanced follows each nerve back to its origin, skipping layers where appropriate.</p>`
   drills.querySelector('h1').remove()
   app.append(drills)
 }
@@ -74,13 +88,53 @@ function assignmentDeck(id,isChallenge){
 }
 function grandDeck(){return Object.keys(specs).filter(id=>specs[id].from!=='area').map(id=>assignmentDeck(id,true))}
 let rounds,roundIndex,edges,marked,studyMode,score
+function myotomeNav(){
+  const tips={
+    Beginner:'Choose one predominant root per muscle using the study conventions below. Other roots may contribute.',
+    Elementary:'Select every typical contributing root for the muscle, not for the whole peripheral nerve.',
+    Intermediate:'Match movements to muscles, then each muscle to its own contributing roots.',
+    Advanced:'Choose every listed muscle that receives a contribution from this root. Compare their different peripheral nerves.',
+    Expert:'Choose the best fit among the options. These fictional cases illustrate localisation, not a diagnosis.'
+  }
+  return '<nav id="depths" aria-label="Myotome difficulty">'+Object.keys(Myotomes.levels).map(d=>
+    d===level?'<strong aria-current="page">'+d+'</strong>':'<a class="button" href="myotomes.html?level='+d+'&mode='+mode+'">'+d+'</a>'
+  ).join('')+'</nav><p>'+tips[level]+'</p>'
+}
 function levelDeck(){
-  const {columns,expected}=reflexes?Reflexes.board(joint):sensory?Sensory.board(region):Motor.board(level,joint)
+  if(myotomes){
+    const board=Myotomes.board(level)
+    const spec={title:Myotomes.levels[level]}
+    if(!guided()){
+      for(const c of board.columns)c.ids=shuffle(c.ids)
+      return [{...board,id:level,spec}]
+    }
+    const ids=board.columns[0].ids
+    const regions=level==='Advanced'?ids.map(id=>[id]):[ids]
+    return Guided.build(board,board,regions,mode,shuffle).map(stage=>({...stage,id:level,spec}))
+  }
+  const {columns,expected}=reflexes?Reflexes.board(joint):sensory?Sensory.board(region):Motor.board(level,joint,exam)
+  const title=exam?'Upper-limb strength exam':reflexes?'Beginner · Tendon reflexes':sensory?'Beginner · Sensory connections':level+' · '+(joint?groups[joint][0]:'Motor connections')
+  if(guided()){
+    const pool=reflexes?Reflexes.board():sensory?Sensory.board():Motor.board(level)
+    let regions=[columns[0].ids]
+    if(sensory && region==='all'){
+      regions=Object.keys(Sensory.regions).filter(k=>k!=='all').map(k=>Sensory.board(k).columns[0].ids)
+    }else if(!sensory && !reflexes && !joint){
+      // Combine adjacent small joints for regional practice, but leave the
+      // individual tabs available for more focused work.
+      const clusters=exam?[['proximal'],['wrist'],['hand']]:[
+        ['girdle'],['shoulder'],['elbow','forearm'],['wrist'],
+        ['mcp','pip','dip','hand'],['thumbBase','thumbMcp','thumbIp']
+      ]
+      regions=clusters.map(keys=>[...new Set(keys.flatMap(k=>groups[k].slice(1)))])
+    }
+    return Guided.build({columns,expected},pool,regions,mode,shuffle,exam)
+      .map(stage=>({...stage,id:level,spec:{title}}))
+  }
   for(const column of columns){
-    const extras=!joint && column.title==='Root'?shuffle(rootDistractors).slice(0,4):[]
+    const extras=!exam && !joint && column.title==='Root'?shuffle(rootDistractors).slice(0,4):[]
     column.ids=shuffle([...column.ids,...extras])
   }
-  const title=reflexes?'Beginner · Tendon reflexes':sensory?'Beginner · Sensory connections':level+' · '+(joint?Motor.joints[joint][0]:'Motor connections')
   return [{id:level,spec:{title},columns,expected}]
 }
 function start(){
@@ -93,12 +147,39 @@ const undoStack=[]
 const get=id=>document.getElementById(id)
 const visibleEdges=()=>studyMode ? expectedEdges(rounds[roundIndex]) : edges
 
+function guideMatch(round,id,side){
+  const left=round.columns[0].ids
+  if(side==='from'){
+    selected=id
+    const count=Guided.remaining(round,edges,id)
+    setMessage(count?label(id)+' · '+count+' left. Choose a match on the right.':'Already complete. Choose another name or use Undo.')
+  }else if(!selected){
+    setMessage('Select a name on the left first.')
+  }else if(!round.expected.get(selected).includes(id)){
+    const other=left.find(a=>round.expected.get(a).includes(id))
+    setMessage('Not a match for '+label(selected)+'. '+label(id)+(other?' belongs with '+label(other)+'.':' is unused in this step.')+' Try again.')
+  }else if(edges.some(([a,b])=>a===selected && b===id)){
+    setMessage('Already matched. Choose another option.')
+  }else{
+    undoStack.push(edges.slice())
+    edges.push([selected,id])
+    const rationale=myotomes && Myotomes.cases[selected]?.[2]
+    const pair=label(selected)+' → '+label(id)
+    if(!Guided.remaining(round,edges,selected)){
+      selected=mode==='learn'?left.find(a=>Guided.remaining(round,edges,a)):null
+    }
+    const complete=edges.length===expectedEdges(round).length
+    setMessage(rationale?'✓ '+label(id)+'. '+rationale:'✓ '+pair+(complete?' · Step complete.':selected?' · Continue with '+label(selected)+'.':' · Choose another name.'))
+  }
+  paint()
+}
 function selectNode(id,side){
   const round=rounds[roundIndex]
+  if(guided()&&!studyMode)return guideMatch(round,id,side)
   if(level && !studyMode){
     const origin=round.columns.findIndex(c=>c.ids.includes(selected))
     const target=round.columns.findIndex(c=>c.ids.includes(id))
-    const forward=target===origin+1 || (level==='Advanced' && round.columns[origin]?.title==='Nerve' && ['Trunk','Root'].includes(round.columns[target]?.title))
+    const forward=target===origin+1 || (!myotomes && level==='Advanced' && round.columns[origin]?.title==='Nerve' && ['Trunk','Root'].includes(round.columns[target]?.title))
     side=selected && forward?'to':target<round.columns.length-1?'from':'to'
     if(selected && side==='to' && !forward){
       setMessage(reflexes?'Connect the tap site to a reflex first.':sensory?'Select a cutaneous nerve before its parent.':'Connect to the next column. Only early nerve branches can skip layers.')
@@ -127,7 +208,7 @@ function selectNode(id,side){
 function undo(){
   if(studyMode || !undoStack.length)return
   edges=undoStack.pop()
-  selected=null
+  selected=guided()&&mode==='learn'?rounds[roundIndex].columns[0].ids.find(a=>Guided.remaining(rounds[roundIndex],edges,a)):null
   marked=false
   setMessage('Last change undone. Arrows on board: '+edges.length)
   paint()
@@ -136,6 +217,16 @@ function setMessage(message){get('help').textContent=message}
 function expectedEdges(round){return [...round.expected].flatMap(([source,targets])=>targets.map(target=>[source,target]))}
 function correctEdges(round){const answer=new Set(expectedEdges(round).map(([a,b])=>a+'>'+b));return edges.filter(([a,b])=>answer.has(a+'>'+b))}
 function explain(round){
+  if(exam || myotomes){
+    const wrong=edges.find(([a,b])=>!round.expected.get(a).includes(b))
+    if(wrong){
+      const [a,b]=wrong
+      if(myotomes && level==='Expert')return Myotomes.cases[a][2]
+      return label(a)+' does not match '+label(b)+' here. Expected: '+round.expected.get(a).map(label).join(', ')+'.'
+    }
+    const missing=expectedEdges(round).find(([a,b])=>!edges.some(([x,y])=>x===a&&y===b))
+    return missing?'Check the connections from '+label(missing[0])+'.':''
+  }
   if(sensory || reflexes){
     const wrong=edges.find(([a,b])=>!round.expected.get(a).includes(b))
     if(wrong){
@@ -150,7 +241,7 @@ function explain(round){
 function check(){marked=true;const round=rounds[roundIndex],answer=expectedEdges(round),correct=correctEdges(round);setMessage((correct.length===answer.length&&edges.length===answer.length?'Complete! Every directed relationship is correct.':`${correct.length} correct · ${edges.length-correct.length} incorrect · ${answer.length-correct.length} connections still needed.`)+' '+explain(round));paint()}
 function reveal(){
   studyMode=!studyMode
-  selected=null
+  selected=!studyMode&&guided()&&mode==='learn'?rounds[roundIndex].columns[0].ids.find(a=>Guided.remaining(rounds[roundIndex],edges,a)):null
   get('reveal').textContent=studyMode?'Resume build':'Show answer'
   setMessage(studyMode?'Study view: select a name to isolate its arrows.':'Your arrows are restored.')
   paint()
@@ -158,6 +249,21 @@ function reveal(){
 function next(){const round=rounds[roundIndex],answer=expectedEdges(round),complete=correctEdges(round).length===answer.length&&edges.length===answer.length;if(studyMode || !marked || !complete)return;if(!studyMode)score++;if(roundIndex+1>=rounds.length){finish();return}roundIndex++;edges=[];marked=false;studyMode=false;selected=null;renderRound()}
 function finish(){
   observer.disconnect()
+  if(guided()){
+    const count=rounds.at(-1).sets
+    app.innerHTML=`<h1>${modes[mode]} complete</h1><p>${count} ${count===1?'set':'sets'} completed.</p>
+      <button id="again">Repeat</button> <button id="advance">Try ${mode==='learn'?'Practice':'Challenge'} →</button>`
+    get('again').onclick=start
+    get('advance').onclick=()=>switchJoint(joint,mode==='learn'?'practice':'challenge')
+    get('advance').focus()
+    return
+  }
+  if(myotomes){
+    app.innerHTML='<h1>'+level+' complete</h1>'+myotomeNav()+'<button id="again">Repeat</button>'
+    get('again').onclick=start
+    get('again').focus()
+    return
+  }
   if(reflexes){
     app.innerHTML='<h1>Reflex connections complete</h1><button id="again">Practice again</button> <a href="reflexes.html">All reflexes</a>'
     get('again').onclick=start
@@ -214,38 +320,67 @@ function jointTabs(){
   return '<nav class="joints" aria-label="Practice by joint or region">'+tabs.map(([key,[name]])=>
     `<button data-joint="${key}" aria-pressed="${key===(joint||'')}">${name}</button>`).join('')+'</nav>'
 }
-function switchJoint(key){
-  if(key===joint)return
-  drafts.set(joint,{rounds,edges,history:undoStack.slice()})
-  joint=key
+function examNav(){
+  return `<nav class="joints" aria-label="Exam difficulty">${Object.keys(Motor.levels).map(name=>
+    name===level?`<strong aria-current="page">${name}</strong>`:
+    `<a class="button" href="motor.html?exam=1&mode=${mode}&level=${name}${joint?'&joint='+joint:''}">${name}</a>`).join('')}</nav>
+    <p>${guided()?'Match selected exam muscles, not every assistant.':'Challenge includes assisting muscles.'} Root links describe whole nerves, not the primary myotome tested.</p>`
+}
+function updateAddress(){
   const url=new URL(location.href)
+  url.searchParams.set('mode',mode)
+  if(sensory)url.searchParams.set('region',region)
   if(joint)url.searchParams.set('joint',joint)
   else url.searchParams.delete('joint')
   history.replaceState(null,'',url)
-  const saved=drafts.get(joint)
+}
+function draftKey(){return mode+':'+(sensory?region:joint)}
+function switchJoint(key,newMode=mode,newRegion=region){
+  if(key===joint && newMode===mode && region===newRegion)return
+  drafts.set(draftKey(),{rounds,roundIndex,score,edges,history:undoStack.slice(),selected:studyMode?null:selected})
+  joint=key
+  mode=newMode
+  region=newRegion
+  updateAddress()
+  const saved=drafts.get(draftKey())
   rounds=saved?.rounds || levelDeck()
+  roundIndex=saved?.roundIndex||0
+  score=saved?.score||0
   renderRound()
   if(saved){
     edges=saved.edges
+    selected=saved.selected
     undoStack.push(...saved.history)
+    setMessage('Your connections are restored.')
     paint()
   }
-  app.querySelector('[data-joint][aria-pressed=true]').focus()
+  app.querySelector('[data-mode][aria-pressed=true]').focus({preventScroll:true})
+}
+function modeBar(){
+  const hint=mode==='learn'?'Follow the selected name. Choose its matches on the right.':
+    mode==='practice'?'Pick a left name, then its matches. Leave unrelated options unused.':'Build the whole board, then check your work.'
+  return `<nav class="modes" aria-label="Learning mode">${Object.entries(modes).map(([id,name])=>
+    `<button data-mode="${id}" aria-pressed="${mode===id}">${name}</button>`).join('')}</nav>
+    <p class="mode-hint">${hint}</p>`
 }
 function renderRound(){
+  if(myotomes)document.body.classList.toggle('cases',level==='Expert')
   observer?.disconnect()
   const round=rounds[roundIndex]
   edges=[]
   undoStack.length=0
   marked=studyMode=false
-  selected=null
+  selected=guided()&&mode==='learn'?round.columns[0].ids[0]:null
   app.innerHTML=`
     <h1 tabindex="-1">${grand?'Grand Challenge · ':''}${round.spec.title}</h1>
-    ${level && !sensory?jointTabs():''}
-    ${reflexes?'<p>Choose a tap site, then its reflex. Select that reflex again and connect it to its nerve. A nerve can serve more than one reflex. Leave unused options blank. Repeat a pair to remove it.</p>':''}
+    ${myotomes?myotomeNav():''}
+    ${level?modeBar():''}
+    ${exam?examNav():''}
+    ${level && !myotomes && !sensory?jointTabs():''}
+    ${reflexes&&!guided()?'<p>Choose a tap site, then its reflex. Select that reflex again and connect it to its nerve. A nerve can serve more than one reflex. Leave unused options blank. Repeat a pair to remove it.</p>':''}
     ${sensory?`<nav aria-label="Sensory assignments">${Object.entries(Sensory.regions).map(([key,name])=>
-        key===region?'<strong aria-current="page">'+name+'</strong>':'<a class="button" href="sensory.html?region='+key+'">'+name+'</a>').join('')}</nav>
-      <p>Match each skin territory to its cutaneous nerve or branch. Then select that branch again and connect it to its parent nerve or cord. Shared branches need only one outgoing arrow. Leave unrelated choices unused. Repeat a pair to remove it.</p>`:level&&!reflexes?`<p>${Motor.levels[level].join(' → ')}</p>
+        '<button data-region="'+key+'" aria-pressed="'+(key===region)+'">'+name+'</button>').join('')}</nav>
+      ${guided()?'':'<p>Match each skin territory to its cutaneous nerve or branch. Then select that branch again and connect it to its parent nerve or cord. Shared branches need only one outgoing arrow. Leave unrelated choices unused. Repeat a pair to remove it.</p>'}`:level&&!myotomes&&!reflexes&&!guided()?`<p>${Motor.levels[level].join(' → ')}</p>
       <p>Start in any column except the last. Select a name, then its match in the next column. Repeat a pair to remove it.
       ${level==='Advanced'?'Early nerves can connect directly to a trunk or root.':''}
       ${round.columns.length>2?'Match each pair independently. A nerve’s roots do not necessarily supply every muscle it serves.':''}</p>`:''}
@@ -254,8 +389,11 @@ function renderRound(){
     ${level?'':`<div class="bar"><small>${roundIndex+1} / ${rounds.length}</small><span>Builders complete · ${score}</span></div>
     <progress value="${roundIndex}" max="${rounds.length}"></progress>
     <p>Choose a left name, then a right name. Repeat a pair to remove its arrow. Leave unrelated names unused.</p>`}
-    ${!reflexes && (level || [round.spec.from,round.spec.to].some(kind=>['muscle','action'].includes(kind)))?
+    ${!reflexes && level!=='Expert' && (level || [round.spec.from,round.spec.to].some(kind=>['muscle','action'].includes(kind)))?
       '<small id="image-hint">Image: right-click, tap 📷 or Shift+F10</small>':''}
+    ${guided()?`<div class="stage" tabindex="-1"><strong>Set ${round.set}/${round.sets} · Step ${round.step}/${round.steps}</strong>
+      ${round.columns.map(c=>c.title).join(' → ')}
+      ${round.step>1?'<small>'+round.starts.map(label).join(' · ')+'</small>':''}</div>`:''}
     <div class="controls"><nav><button id="undo" disabled>↶ Undo</button>
     <button id="check">Check build</button><button id="reveal">Show answer</button>
     <button id="next" disabled>Next →</button></nav>
@@ -263,6 +401,15 @@ function renderRound(){
     <div id="help" role="status">Choose a name to start.</div></div>
     <div class="viewport"><main id="board"><svg aria-hidden="true"></svg></main></div>`
   for(const tab of app.querySelectorAll('[data-joint]'))tab.onclick=()=>switchJoint(tab.dataset.joint||null)
+  for(const tab of app.querySelectorAll('[data-region]'))tab.onclick=()=>switchJoint(null,mode,tab.dataset.region)
+  for(const tab of app.querySelectorAll('[data-mode]'))tab.onclick=()=>switchJoint(joint,tab.dataset.mode)
+  if(guided()){
+    get('check').hidden=true
+    get('find-name').hidden=true
+    get('board').classList.add('guided')
+    setMessage(selected?'Choose a match for '+label(selected)+'.':'Choose a name on the left.')
+    if(round.step===round.steps)get('next').textContent='Next set →'
+  }
   get('check').onclick=check
   get('undo').onclick=undo
   get('reveal').onclick=reveal
@@ -307,7 +454,12 @@ function renderRound(){
       button.className='node'
       button.dataset.id=id
       button.textContent=label(id)
-      if(sensory ? index===0 : Object.hasOwn(actions,id)||muscleImages.has(id))attachPreview(button,id)
+      if(sensory ? Sensory.sites.some(site=>site.id===id) : Object.hasOwn(actions,id)||muscleImages.has(id))attachPreview(button,id)
+      if(guided() && index===0){
+        const count=document.createElement('span')
+        count.className='remaining'
+        button.append(count)
+      }
       button.onclick=()=>selectNode(id,side)
       button.onpointerenter=button.onfocus=()=>highlight(id)
       button.onpointerleave=button.onblur=()=>highlight(selected)
@@ -315,7 +467,13 @@ function renderRound(){
       observer.observe(button)
     }
   }
-  app.querySelector('h1').focus()
+  const activeTab=app.querySelector('[data-joint][aria-pressed=true],[data-region][aria-pressed=true]')
+  if(activeTab)activeTab.parentElement.scrollLeft=activeTab.offsetLeft-activeTab.parentElement.offsetLeft-10
+  if(guided() && roundIndex>0){
+    const stage=app.querySelector('.stage')
+    stage.focus({preventScroll:true})
+    stage.scrollIntoView({block:'start'})
+  }else app.querySelector('h1').focus()
   paint()
 }
 
@@ -346,7 +504,7 @@ function draw(){
   const visible=visibleEdges()
   const detours=new Map()
   // Route early branches in the clear lane below the column headings.
-  if(level==='Advanced'){
+  if(!myotomes && !guided() && level==='Advanced'){
     const {columns}=rounds[roundIndex]
     const bypass=visible.filter(([a,b])=>columns[2].ids.includes(a) && !columns[3].ids.includes(b))
     bypass.forEach(([a,b],i)=>{
@@ -360,22 +518,35 @@ function draw(){
   const expected=rounds[roundIndex].expected
   svg.innerHTML=arrowTip('context-stroke')+visible.map(([a,b])=>{
     const key=a+':'+b
-    const status=studyMode?'yes':!marked?'raw':expected.get(a).includes(b)?'yes':'no'
+    const status=studyMode||guided()?'yes':!marked?'raw':expected.get(a).includes(b)?'yes':'no'
     return `<path data-pair="${key}" class="${status}" d="${curves[key]}" marker-end="url(#arrow-tip)"/>`
   }).join('')
-  highlight(selected)
+  highlight(studyMode || !guided()?selected:null)
 }
 function paint(){
   if(level){
     get('position').textContent=visibleEdges().length+' / '+expectedEdges(rounds[roundIndex]).length+' arrows'+
-      (selected?' · Selected: '+label(selected):'')
+      (selected && level!=='Expert'?' · Selected: '+label(selected):'')
   }
   for(const node of get('board').querySelectorAll('.node')){
     const active=selected===node.dataset.id
+    if(guided()){
+      const count=node.querySelector('.remaining')
+      if(count){
+        const n=Guided.remaining(rounds[roundIndex],visibleEdges(),node.dataset.id)
+        count.textContent=n?n+' left':'✓ Complete'
+        node.classList.toggle('done',n===0)
+        node.classList.toggle('muted',mode==='learn' && !!selected && !active && !studyMode)
+      }
+    }
     node.classList.toggle('sel',active)
     node.setAttribute('aria-pressed',active)
   }
   const round=rounds[roundIndex]
+  if(guided()){
+    marked=true
+    get('board').classList.toggle('choosing',!!selected && !studyMode)
+  }
   get('next').disabled=studyMode || !marked || edges.length!==expectedEdges(round).length ||
     correctEdges(round).length!==edges.length
   get('check').disabled=studyMode

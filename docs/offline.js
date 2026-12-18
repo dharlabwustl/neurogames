@@ -1,15 +1,19 @@
 // Only cache the workbook's public static files. Query parameters select games client-side.
 const prefix = 'neurounbox:' + self.registration.scope + ':'
-const cacheName = prefix + 'v18'
+const cacheName = prefix + 'v24'
 const files = [
   'brachial-arrows.js',
+  'guided.js',
+  'plexus-lessons.js',
   'muscle-cards.html','muscle-cards.js',
+  'muscle-quiz.html','muscle-quiz.js',
   'reflexes.html','reflex-model.js',
   'connections.css','sensory.html','sensory-model.js',
   'sensory-images.js',
   ...'anterior posterior lateral palmar dorsal'.split(' ').map(view=>'sensory-images/'+view+'.webp'),
   'name-search.js',
   'motor.html','motor-model.js','motor-cues.js','motor-images.js','motor.js',
+  'myotomes.html','myotomes.js',
   ...[
     'rhomboid-major.webp',
     'rhomboid-minor.webp',
@@ -89,7 +93,7 @@ self.addEventListener('fetch',event=>{
   if (!urls.has(key)) return
   event.respondWith((async()=>{
     const cache = await caches.open(cacheName)
-    if (!self.navigator.onLine) {
+    if (!self.navigator.onLine || key.startsWith(self.registration.scope+'muscles/')) {
       const saved = await cache.match(key)
       if (saved) return saved
     }

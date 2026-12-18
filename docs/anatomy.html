@@ -52,9 +52,22 @@ svg{position:absolute;width:100%;height:100%;pointer-events:none}
 #board small{display:block;font-size:12px;margin-top:2px}
 footer{margin-top:14px;font-size:14px;color:#b9cee1}
 @media(max-width:650px){body{padding:8px}button{padding:6px 9px}#panel{padding:7px}nav,#controls{gap:5px}}
+#lessons{padding:8px 0}
+#lessons summary{cursor:pointer;color:#83ecd2}
+#lessons input{padding:10px;width:100%;margin:8px 0;font:inherit}
+#lessons nav{max-height:34vh;overflow:auto}
+#board button.faded{opacity:.23}
+html.compact #board button.faded{display:none}
+#board .origin{border:2px solid #83ecd2}
+#board button.active[aria-pressed=true]{background:#ffdc95;color:#081522}
+#paths a{padding:7px 10px;border:1px solid #527797;border-radius:9px;text-decoration:none}
+#paths [aria-current]{background:#83ecd2;color:#081522}
+#paths{margin:10px 0}
+@media(max-width:600px){#paths a{padding:6px;font-size:14px}}
 </style>
 <header><a href="brachial-plexus.html">← Brachial plexus</a><strong id="score"></strong></header>
 <h1></h1>
+<nav id="paths" aria-label="Connection modes" hidden></nav>
 <p id="instructions"></p>
 <div id="panel">
   <div id="controls"></div>
@@ -78,5 +91,7 @@ footer{margin-top:14px;font-size:14px;color:#b9cee1}
 <script src="ls-model.js"></script>
 <script src="ls-rounds.js?v=5"></script>
 <script src="ls-play.js?v=3"></script>
-<script src="anatomy.js?v=4"></script>
+<script src="trace-model.js"></script>
+<script src="plexus-lessons.js"></script>
+<script src="anatomy.js?v=5"></script>
 </html>

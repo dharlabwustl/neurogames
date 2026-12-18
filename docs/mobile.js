@@ -93,7 +93,7 @@
     links.replaceChildren()
     if (!phone.matches || !compact) return
     const buttons = [...board.querySelectorAll('button')]
-    const visible = buttons.filter(b=>!b.hidden && !(document.body.classList.contains('study') && b.classList.contains('empty')))
+    const visible = buttons.filter(b=>!b.hidden && !b.classList.contains('faded') && !(document.body.classList.contains('study') && b.classList.contains('empty')))
     const ids = new Map(buttons.map((b,i)=>[b.id || String(i),b]))
     const numbers = new Map(visible.map((b,i)=>[b,i+1]))
     const outgoing = new Map()

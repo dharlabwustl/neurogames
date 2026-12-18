@@ -58,10 +58,16 @@ function startMuscleCards(){
     get('review').disabled=!missed
     get('again').disabled=get('known').disabled=!turned
     card.classList.toggle('turned',turned)
+    card.classList.remove('unavailable')
     if(turned)card.textContent=muscle.name
     else{
       const img=new Image()
       img.alt='Which muscle is highlighted in red?'
+      img.onerror=()=>{
+        if(!card.contains(img))return
+        card.classList.add('unavailable')
+        card.textContent='Picture unavailable. Check the connection and tap to retry.'
+      }
       img.src=muscle.image
       card.replaceChildren(img)
     }
@@ -70,7 +76,10 @@ function startMuscleCards(){
       get('save').textContent='Saved on this device'
     }catch{get('save').textContent='Session only'}
   }
-  card.onclick=()=>{turned=!turned;render()}
+  card.onclick=()=>{
+    if(!card.classList.contains('unavailable'))turned=!turned
+    render()
+  }
   const actions={prev:()=>deck.move(-1),next:()=>deck.move(1),shuffle:deck.shuffle,
     again:()=>deck.mark('again'),known:()=>deck.mark('known'),review:deck.toggle}
   for(const [id,action] of Object.entries(actions)){

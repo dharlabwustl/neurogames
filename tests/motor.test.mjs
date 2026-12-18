@@ -2,6 +2,24 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import motor from '../docs/motor-model.js'
 
+test('strength exam restricts each depth to selected movements and their pathways',()=>{
+  const ids=['shoulder','elbow','straighten','wrist','flex','knuckle','dip','spread','close','lift']
+  for(const level of Object.keys(motor.levels)){
+    const full=motor.board(level)
+    const all=motor.board(level,null,true)
+    assert.deepEqual(all.columns[0].ids,ids)
+    assert.deepEqual(Object.keys(motor.examGroups).flatMap(k=>motor.board(level,k,true).columns[0].ids),ids)
+    for(const key of [null,...Object.keys(motor.examGroups)]){
+      const {columns,expected}=motor.board(level,key,true)
+      assert.deepEqual(new Set(columns.flatMap(c=>c.ids)),new Set([...expected.keys(),...[...expected.values()].flat()]))
+      for(const [source,targets] of expected){
+        assert.ok(targets.length && targets.every(id=>full.expected.get(source).includes(id)))
+      }
+    }
+  }
+  assert.equal(motor.board('Beginner').columns[0].ids.length,35)
+})
+
 test('joint boards cover every movement and include only relevant links at each depth',()=>{
   const moves=Object.values(motor.joints).flatMap(group=>group.slice(1))
   assert.deepEqual(new Set(moves),new Set(Object.keys(motor.actions)))
@@ -184,10 +202,10 @@ test('motor builder relations preserve directed matches across each assignment',
   for(const [action,muscleIds] of Object.entries(actionMuscle)) {
     assert.ok(muscleIds.length)
     assert.deepEqual(actionNerve[action],[...new Set(muscleIds.flatMap(id=>muscleNerve[id]))])
-    assert.deepEqual(actionRoot[action],[...new Set(actionNerve[action].flatMap(id=>motor.nerves.includes(id)?plexus.byId[id].levels:[]))])
+    assert.deepEqual(actionRoot[action],[...new Set(muscleIds.flatMap(id=>muscleRoot[id]))])
   }
   for(const muscle of motor.muscles) {
     assert.deepEqual(muscleNerve[muscle.id],muscle.nerves)
-    assert.deepEqual(muscleRoot[muscle.id],[...new Set(muscle.nerves.flatMap(id=>plexus.byId[id].levels))])
+    assert.ok(muscleRoot[muscle.id]?.length)
   }
 })

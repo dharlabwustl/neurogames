@@ -50,3 +50,33 @@ button:disabled{opacity:.5;cursor:not-allowed}
 #preview img,#preview svg{display:block;width:100%;max-height:58dvh;object-fit:contain}
 #preview h2{font-size:19px;flex:1}
 .photo{display:inline-block;padding:4px;color:inherit;vertical-align:middle;font-size:17px}
+.modes{gap:4px;margin:8px 0}
+.modes button{padding:8px 14px}
+.modes [aria-pressed=true],[data-region][aria-pressed=true]{background:#83ecd2;color:#082333;font-weight:bold}
+[data-region]{padding:7px 10px;font-size:14px}
+.mode-hint{margin:4px 0;color:#bad0e4}
+.stage{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin-top:8px}
+.stage strong,.remaining{color:#83ecd2}
+.remaining{display:block;font-size:12px;font-weight:bold}
+.sel .remaining{color:#082333}
+.guided .muted{opacity:.6}
+.guided .done{border-color:#83ecd2}
+.guided.choosing .column:last-child strong{background:#16493f;color:white}
+.guided.choosing .column:last-child button{border-color:#83ecd2}
+.stage small{flex-basis:100%}
+.guided .column .node:first-of-type{margin-top:auto}
+.guided .column strong{overflow-wrap:anywhere}
+.guided .column{gap:12px}
+#app:has(.modes) h1{font-size:clamp(27px,4vw,40px)}
+#app:has(.guided) .joints{gap:5px;margin:8px 0}
+#app:has(.guided) .joints button,#app:has(.guided) nav .button{font-size:14px;padding:7px 10px}
+@media(max-width:540px){
+  #app nav:is(.joints,[aria-label="Sensory assignments"]){
+    flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;padding:3px 0
+  }
+  #app nav:is(.joints,[aria-label="Sensory assignments"])>*{flex:none}
+  #app:has(.guided) #help{font-size:14px;line-height:1.3}
+  #app:has(.guided) #position{font-size:13px}
+  .modes button{flex:1;font-size:14px;padding:8px 3px}
+  .stage,.mode-hint{font-size:14px}
+}

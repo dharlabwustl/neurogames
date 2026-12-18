@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muscle flashcards · NeuroUnbox</title>
+<link rel="stylesheet" href="connections.css">
+<style>
+body{max-width:760px;padding-block:16px}
+h1{font-size:clamp(30px,5vw,42px);margin:8px 0}
+.bar{gap:6px}
+button{padding:8px 12px}
+#card{display:grid;place-items:center;width:100%;height:clamp(230px,52dvh,580px);padding:0;overflow:hidden;background:#fff}
+#card img{width:100%;height:100%;min-height:0;object-fit:contain}
+#card.turned{background:#173753;color:#fff;font:clamp(26px,5vw,42px)/1.25 Georgia;padding:24px}
+#actions{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+#known{color:#83ecd2}#again{color:#ffd081}
+button:disabled{opacity:.5;cursor:default}
+#hint{text-align:center;margin:6px auto;color:#bad0e4;font-size:14px}
+@media(max-width:520px){button{padding:9px 5px;font-size:14px}#actions button{min-height:44px}}
+</style>
+</head>
+<body>
+<header class="bar"><a href="motor.html">← Motor connections</a><small>UPPER LIMB</small></header>
+<main>
+<h1>Muscle flashcards</h1>
+<nav class="bar"><span id="position"></span><button id="shuffle">Shuffle</button><button id="review">Review missed</button></nav>
+<button id="card" aria-live="polite" aria-describedby="hint"></button>
+<p id="hint">Tap the card or press Space to flip</p>
+<nav id="actions" aria-label="Review controls">
+  <button id="prev">← Prev</button><button id="again">↓ Again</button>
+  <button id="known">↑ Got it</button><button id="next">Next →</button>
+</nav>
+<div class="bar"><span id="score" role="status"></span><small id="save"></small></div>
+<progress id="meter" aria-label="Muscles marked Got it" style="width:100%"></progress>
+<p class="note">Identify the muscle or group highlighted in red. AI illustrations are for orientation and await anatomical review.</p>
+</main>
+<script src="plexus-model.js"></script>
+<script src="motor-model.js"></script>
+<script src="muscle-cards.js"></script>
+</body>
+</html>

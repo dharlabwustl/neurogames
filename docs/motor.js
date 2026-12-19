@@ -122,7 +122,7 @@ function focusedDeck(){
     if(motorDrill && pool.columns.at(-1).title==='Root'){
       pool.columns.at(-1).ids=[...new Set([...pool.columns.at(-1).ids,...rootIds,'c4','t2'])]
     }
-    return Guided.build(board,pool,[board.columns[0].ids],mode,shuffle)
+    return Guided.build(board,pool,[board.columns[0].ids],mode,shuffle,{uniqueSources:motorDrill})
       .map(stage=>({...stage,id:level,spec}))
   }
   for(const column of board.columns)column.ids=shuffle(column.ids)
@@ -382,12 +382,13 @@ function examNav(){
 function updateAddress(){
   const url=new URL(location.href)
   url.searchParams.set('mode',mode)
+  if(motorDrill)url.searchParams.set('drill',drill)
   if(sensory)url.searchParams.set('region',region)
   if(joint)url.searchParams.set('joint',joint)
   else url.searchParams.delete('joint')
   history.replaceState(null,'',url)
 }
-function draftKey(){return mode+':'+(sensory?region:joint)}
+function draftKey(){return drill+':'+mode+':'+(sensory?region:joint)}
 function switchJoint(key,newMode=mode,newRegion=region){
   if(key===joint && newMode===mode && region===newRegion)return
   drafts.set(draftKey(),{rounds,roundIndex,score,edges,history:undoStack.slice(),selected:studyMode?null:selected})
@@ -416,15 +417,33 @@ function focusNote(){
   if(drill==='nerveRoot')return 'Match the roots of the whole nerve, not a single muscle.'
   const scope=essential?'Use representative exam muscles, not every assistant. ':'Use all listed contributors. '
   if(drill==='actionRoot')return scope+'Combine their contributing roots, not just the predominant myotome.'
-  if(drill==='integrated')return scope+'Nerve → root describes the whole nerve, not every muscle it supplies.'
+  if(drill==='integrated'){
+    if(!guided())return 'Connect adjacent columns independently. Roots describe the whole nerve.'
+    const source=rounds[roundIndex].columns[0].title
+    if(source==='Nerve')return 'Choose the roots of the whole nerve, not just those of one muscle.'
+    if(source==='Muscle')return 'Match each muscle to its supplying nerve.'
+  }
+  if(drill==='muscleRoot')return 'Select every contributing root of the muscle, not the whole nerve.'
+  if(drill==='muscleNerve')return 'Match each muscle to its supplying nerve.'
   return scope
+}
+function motorHeader(round){
+  const path=Motor.drills[drill]
+  const full=drill==='integrated'
+  const heading=full?'Movement → Roots · Sequential':
+    drill==='actionRoot'?'Movement → Roots · Direct':drill==='muscleRoot'?'Muscle → Roots · Direct':path.join(' → ')
+  document.title=heading+' · NeuroUnbox'
+  const step=round.columns.map(c=>c.title)
+  const route=path.map(title=>step.includes(title)?'<b>'+title+'</b>':title).join(' → ')
+  return `<div class="motor-title"><h1 tabindex="-1">${heading}</h1></div>
+    ${full?'<div class="route-line">'+route+'</div>':''}`
 }
 function modeBar(){
   const hint=mode==='learn'?'Follow the selected name. Choose its matches on the right.':
     mode==='practice'?'Pick a left name, then its matches. Leave unrelated options unused.':'Build the whole board, then check your work.'
   return `<nav class="modes" aria-label="Learning mode">${Object.entries(modes).map(([id,name])=>
     `<button data-mode="${id}" aria-pressed="${mode===id}">${name}</button>`).join('')}</nav>
-    <p class="mode-hint">${hint}</p>`
+    ${motorDrill?'':'<p class="mode-hint">'+hint+'</p>'}`
 }
 function renderRound(){
   if(myotomes)document.body.classList.toggle('cases',level==='Expert')
@@ -435,7 +454,7 @@ function renderRound(){
   marked=studyMode=false
   selected=guided()&&mode==='learn'?round.columns[0].ids[0]:null
   app.innerHTML=`
-    <h1 tabindex="-1">${grand?'Grand Challenge · ':''}${round.spec.title}</h1>
+    ${motorDrill?motorHeader(round):`<h1 tabindex="-1">${grand?'Grand Challenge · ':''}${round.spec.title}</h1>`}
     ${myotomes?myotomeNav():''}
     ${level?modeBar():''}
     ${focused?'<p class="mode-hint">'+focusNote()+'</p>':''}
@@ -458,7 +477,7 @@ function renderRound(){
     ${drill!=='nerveRoot' && !reflexes && level!=='Expert' && (level || [round.spec.from,round.spec.to].some(kind=>['muscle','action'].includes(kind)))?
       '<small id="image-hint">Image: right-click, tap 📷 or Shift+F10</small>':''}
     ${guided()?`<div class="stage" tabindex="-1"><strong>Set ${round.set}/${round.sets} · Step ${round.step}/${round.steps}</strong>
-      ${round.columns.map(c=>c.title).join(' → ')}
+      ${motorDrill?'':round.columns.map(c=>c.title).join(' → ')}
       ${round.step>1?'<small>'+round.starts.map(label).join(' · ')+'</small>':''}</div>`:''}
     <div class="controls"><nav><button id="undo" disabled>↶ Undo</button>
     <button id="check">Check build</button><button id="reveal">Show answer</button>
@@ -474,7 +493,8 @@ function renderRound(){
     get('find-name').hidden=true
     get('board').classList.add('guided')
     setMessage(selected?'Choose a match for '+label(selected)+'.':'Choose a name on the left.')
-    if(round.step===round.steps)get('next').textContent='Next set →'
+    if(roundIndex===rounds.length-1)get('next').textContent='Finish →'
+    else if(round.step===round.steps)get('next').textContent='Next set →'
   }
   get('check').onclick=check
   get('undo').onclick=undo

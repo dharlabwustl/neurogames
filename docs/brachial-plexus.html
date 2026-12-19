@@ -32,6 +32,7 @@
     section a {border:1px solid #294861;background:#102438;padding:1rem;border-radius:14px}
     strong,span {display:block}
     span {font-size:.92rem;margin-top:.35rem}
+    section small {display:block;color:#93abc2;letter-spacing:.12em;margin-bottom:.35rem}
     section a:hover {border-color:#86ead4}
     :focus-visible {outline:3px solid #ffcf77;outline-offset:2px}
     footer {margin:1.5rem 0;font-size:.88rem}
@@ -42,12 +43,15 @@
 <main>
   <a href="index.html">← NeuroUnbox</a>
   <h1>Brachial plexus</h1>
-  <nav id="tracks" aria-label="Learning track"></nav>
+  <nav id="tracks" aria-label="Learning goal">
+    <a data-track="essentials" href="?track=essentials">Neurology goal</a>
+    <a data-track="detail" href="?track=detail">Anatomy goal</a>
+  </nav>
   <p id="intro"></p>
-  <nav id="topics" aria-label="Topic"></nav>
-  <input type="search" aria-label="Search this track" placeholder="Search all topics in this track">
+  <input type="search" aria-label="Search games" placeholder="Search six games">
+  <p id="empty" hidden>No matching games.</p>
   <section aria-live="polite"></section>
-  <footer>Rounds last while the page is open. Flashcards retain their local progress.
+  <footer>Rounds last while the page is open.
     Clinical teaching examples await independent review.</footer>
   <noscript><a href="core.html">Core builder</a> · <a href="game.html">Expanded builder</a></noscript>
 </main>

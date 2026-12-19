@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Named tests · NeuroUnbox</title>
+<link rel="stylesheet" href="connections.css">
+<script defer src="track.js"></script>
+<script defer src="mobile.js"></script>
+<style>
+body{max-width:940px}
+h1{font-size:clamp(1.9rem,5vw,3rem)}
+fieldset{min-width:0;border:1px solid #385974;border-radius:14px;padding:1rem;margin:1rem 0;background:#102538}
+legend{color:#8ce6d5;font-size:1.15rem;font-weight:bold}
+label{display:inline-flex;gap:.5rem;align-items:center;min-height:44px;padding:.45rem .7rem;margin:3px;border:1px solid #45617a;border-radius:9px;cursor:pointer}
+label:has(:checked),button[aria-pressed=true]{background:#83ecd2;color:#081522}
+label:focus-within{outline:2px solid #ffcd78}
+input[type=checkbox]{width:1.1rem;height:1.1rem;accent-color:#075d59;margin:0}
+fieldset p{margin:.6rem 0}
+output{display:block;margin-top:.7rem;color:#ffdf99}
+</style>
+</head>
+<body>
+<a href="brachial-plexus.html">← Brachial plexus</a>
+<h1>Named tests → Nerves &amp; roots</h1>
+<nav class="modes" aria-label="Learning mode">
+<button data-mode="learn">Learn</button><button data-mode="practice">Practice</button><button data-mode="challenge">Challenge</button>
+</nav>
+<p>Select the nerve supply and all typical roots of the target muscle. A positive test alone does not localise a lesion.</p>
+<main></main>
+<details><summary>Scope &amp; sources</summary>
+<p>These are muscle contributions, not exclusive root tests. Shoulder manoeuvres also assess tendon function. Scapular winging has several causes. Independent clinical review pending.</p>
+<a href="https://www.ncbi.nlm.nih.gov/medgen/713325">Froment sign</a> ·
+<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9547755/">Anterior interosseous nerve</a> ·
+<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13426878/">Wall push-up</a> ·
+<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4935057/">Rotator cuff tests</a> ·
+<a href="https://www.ukri.org/wp-content/uploads/2021/12/MRC-011221-AidsToTheExaminationOfThePeripheralNervousSystem.pdf#page=66">MRC muscle tables</a>
+</details>
+<script src="plexus-model.js"></script>
+<script src="motor-model.js"></script>
+<script src="named-tests.js"></script>
+</body>
+</html>

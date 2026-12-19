@@ -13,36 +13,29 @@ At widths up to 1024 CSS pixels, games use a compact board. Each box shows a pos
 
 On HTTPS or localhost the service worker caches the workbook after a successful online visit. Use the browser's Install or Add to Home Screen option where supported. Open once online before going offline. Direct file access does not register the worker. No progress is uploaded.
 
-## Upper-limb learning tracks
+## Upper-limb goals
 
-The [brachial menu](docs/brachial-plexus.html) shows one topic at a time.
-Search spans the selected track. Changing tracks keeps the topic.
-Neurology Essentials uses the 22-structure core, five terminal nerves,
-10 examination movements and 12 representative muscle entries. Detailed
-Anatomy includes 33 structures, all 51 muscle entries and the original builders
-under Motor → All motor builders. Both retain the blank builder and two-stage
-plexus challenge. Direct links without a track keep their original scope.
+The [brachial menu](docs/brachial-plexus.html) has exactly six games per goal:
+blank construction, sequential movement → muscle → nerve → roots, direct
+movement → roots, direct muscle → roots, sequential plexus tracing and
+[named tests](docs/named-tests.html). No secondary game chooser is needed.
+Neurology uses 22 structures, 10 movements and 12 representative muscle
+entries; Anatomy uses 33 structures, 35 movements and 51 muscle entries.
+Sequential motor rounds teach shared links once and end in **whole-nerve**
+contributions. Direct movement answers combine the selected muscles’ roots.
+Direct muscle answers use their own contributions. These relationships do
+not imply deficits. The clinical selection is a teaching subset, not a protocol.
 
-The seven motor exercises use the same direct relationships across Learn,
-Practice and Challenge within a track. Essentials uses deltoid, biceps,
-triceps, extensor carpi radialis brevis, both wrist flexors named flexor
-carpi, extensor digitorum and dorsal interossei as selected targets for
-their actions, retaining both deep finger flexor territories. These are
-teaching choices, not isolated tests. Movement roots combine only selected
-muscle contributions; the integrated board ends in whole-nerve levels.
-See the UAMS, MRC and clinical references below. Full matching rounds record
-completion by track, exercise and mode in browser storage. Partial attempts
-remain in memory. Review decks are shared; their old progress keys are unchanged.
-
-Essentials samples five cutaneous sites from the existing peripheral map.
-Both tracks separately teach three dorsal proximal digit landmarks from
-[ASIA key sensory points](https://asia-spinalinjury.org/wp-content/uploads/2016/02/Key_Sensory_Points.pdf).
-These are not exclusive borders. Reflex root matching uses the
-[Merck examination convention](https://www.merckmanuals.com/professional/neurologic-disorders/neurologic-examination/how-to-assess-reflexes):
-biceps C5–C6, brachioradialis C6 and triceps C7, not every possible
-contribution. Detailed reflex matching adds the muscle, not a complete
-afferent/efferent arc. Localisation uses the existing six fictional cases.
-Independent clinical review remains pending.
+Both goals use [Froment sign](https://www.ncbi.nlm.nih.gov/medgen/713325),
+[OK sign](https://pmc.ncbi.nlm.nih.gov/articles/PMC9547755/) (thumb flexion,
+anterior interosseous branch of median) and [wall push-up](https://pmc.ncbi.nlm.nih.gov/articles/PMC13426878/).
+Anatomy adds [Jobe and Gerber tests](https://pmc.ncbi.nlm.nih.gov/articles/PMC4935057/).
+Grade target muscle contributions from the existing motor tables, not
+exclusive root tests. The lift-off exercise uses both subscapular nerves.
+Tendon disease and other causes of winging limit specificity. Independent
+clinical review pending. Full matching rounds record completion by goal and
+mode locally; partial attempts last for the open page. Older exercises below
+are outside both goals; legacy URLs and saved progress are retained.
 
 ## Project map
 
@@ -74,7 +67,7 @@ Full map retains the original labeled board; Challenge opens the existing
 free builder. Routes use the explicit contribution models below, not clinical
 predictions. Parallel paths are identified by their penultimate structure.
 
-[Choose from eight anatomy games](docs/brachial-plexus.html). Arrange uses 22 structures in Essentials and 33 in Detailed Anatomy. Connect, Pack, Follow and Find the Mistake use the selected subset of the [33-node teaching model](docs/plexus-model.js). The Grand Challenge starts with the selected builder and unlocks a separate root recall board. Game attempts are in memory, not saved on reload. Flashcard storage is unchanged.
+Legacy arrangement, root recall and repair exercises remain accessible only outside the goal menus.
 
 Root sets follow the terminal conventions above and [Kenhub's plexus anatomy](https://www.kenhub.com/en/library/anatomy/brachial-plexus) for the collateral pattern, with C6–C8 for thoracodorsal (C6 is variable; some descriptions list C7–C8 only). See also [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK500016/). Both divisions use their parent trunk's typical levels. Follow grades explicit spinal contributions, not all branches reachable through a cord. Prefixed/postfixed patterns, additional branches and clinical inference are excluded. Independent anatomy review pending.
 

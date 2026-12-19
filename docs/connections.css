@@ -82,3 +82,19 @@ button:disabled{opacity:.5;cursor:not-allowed}
 }
 #app details.filter {padding:0;margin:6px 0;border:0;background:none}
 .filter summary {color:#83ecd2;cursor:pointer;padding:5px 0}
+
+/* Motor pathway: keep the exercise visible. */
+body:has(.motor-title){max-width:1100px;padding-block:16px}
+body:has(.motor-title)>nav{justify-content:space-between;font-size:.91rem;margin:0 0 18px}
+.motor-title{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.motor-title h1{margin:0;font-size:clamp(1.85rem,4vw,2.75rem)}
+.route-line{color:#a3b9ce;font-size:clamp(.83rem,2vw,1rem);margin:6px 0 16px}
+.route-line b{color:#83ecd2}
+#app:has(.motor-title) .stage{justify-content:space-between;margin-bottom:4px}
+#app:has(.motor-title) .stage small{flex-basis:auto}
+#app:has(.motor-title) .mode-hint{margin:6px 0}
+#app:has(.motor-title) .filter{font-size:.91rem}
+@media(max-width:540px){
+  body:has(.motor-title)>nav{font-size:.8rem;margin-bottom:12px}
+  #app:has(.motor-title) .mode-hint{font-size:.87rem}
+}

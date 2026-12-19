@@ -51,3 +51,47 @@ test('Sensory and reflex key levels are distinct from peripheral nerve supply',(
   assert.deepEqual(sensory.clinical(false).expected.get('firstWeb'),['radial'])
   assert.deepEqual(reflexes.rootBoard().expected.get('tricepsReflex'),['c7'])
 })
+
+test('A continuous motor pathway teaches each challenge pair exactly once',()=>{
+  for(const essential of [true,false]){
+    const pool=motor.curriculum('integrated',essential)
+    for(const joint of [null,...Object.keys(essential?motor.examGroups:motor.joints)]){
+      const board=motor.curriculum('integrated',essential,joint)
+      for(const mode of ['learn','practice']){
+        const stages=guided.build(board,pool,[board.columns[0].ids],mode,x=>x,{uniqueSources:true})
+        assert.deepEqual(stages.flatMap(pairs).sort(),pairs(board).sort())
+        assert.equal(stages[0].columns[0].title,'Movement')
+        assert.equal(stages[0].columns[1].title,'Muscle')
+      }
+    }
+  }
+})
+
+import goalGames from '../docs/curriculum.js'
+import named from '../docs/named-tests.js'
+import {existsSync} from 'node:fs'
+
+for(const detail of [false,true]){
+  test('Six distinct goal destinations, detail='+detail,()=>{
+    const paths=goalGames(detail).map(([,path])=>path)
+    assert.deepEqual(paths,[detail?'game.html':'core.html','motor.html?drill=integrated',
+      'motor.html?drill=actionRoot','motor.html?drill=muscleRoot','trace.html','named-tests.html'])
+    for(const path of paths)assert.ok(existsSync('docs/'+path.split('?')[0]))
+    const direct=motor.curriculum('actionRoot',!detail)
+    assert.deepEqual(direct.columns.map(c=>c.title),['Movement','Root'])
+    assert.deepEqual(motor.curriculum('muscleRoot',!detail).columns.map(c=>c.title),['Muscle','Root'])
+    assert.deepEqual(motor.curriculum('integrated',!detail).columns.map(c=>c.title),['Movement','Muscle','Nerve','Root'])
+  })
+  test('Named tests grade nerve and muscle roots independently, detail='+detail,()=>{
+    const deck=named.deck(detail)
+    assert.equal(deck.length,detail?5:3)
+    for(const item of deck){
+      assert.ok(item.roots.length && item.nerves.length)
+      assert.deepEqual(item.roots,motor.relations.muscleRoot[item.muscle])
+      assert.deepEqual(item.nerves,item.id==='pinch'?['ain']:motor.relations.muscleNerve[item.muscle])
+      assert.deepEqual(named.grade(item,[...item.roots,...item.nerves]),{missing:[],extra:[]})
+      assert.deepEqual(named.grade(item,[...item.roots,'radial']),{missing:item.nerves,extra:['radial']})
+      assert.deepEqual(named.grade(item,item.nerves).missing,item.roots)
+    }
+  })
+}

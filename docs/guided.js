@@ -5,19 +5,23 @@ const Guided=(()=>{
     const count=Math.ceil(ids.length/limit)
     return Array.from({length:count},(_,i)=>ids.slice(Math.round(i*ids.length/count),Math.round((i+1)*ids.length/count)))
   }
-  function build(board,pool,regions,mode,shuffle){
+  function build(board,pool,regions,mode,shuffle,{uniqueSources=false}={}){
     const {expected,columns}=board
     const sets=regions.flatMap(ids=>batches(ids,mode==='learn'?1:5))
     const rounds=[]
+    // In a continuous pathway, a shared source has the same complete answer
+    // in every set. Its downstream links were taught on the first encounter.
+    const taught=new Set()
     sets.forEach((starts,index)=>{
       const active=new Set(starts)
       const stages=[]
       for(const [i,column] of columns.entries()){
-        const sources=column.ids.filter(id=>active.has(id)&&expected.get(id)?.length)
+        const sources=column.ids.filter(id=>active.has(id)&&!taught.has(id)&&expected.get(id)?.length)
         for(const chunk of batches(sources,5)){
           const matches=new Map()
           const excluded=new Set()
           for(const id of chunk){
+            if(uniqueSources)taught.add(id)
             const targets=expected.get(id)
             for(const target of targets)excluded.add(target)
             for(const target of targets)active.add(target)

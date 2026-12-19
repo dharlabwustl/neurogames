@@ -24,6 +24,22 @@ const Reflexes=(()=>{
       {title:'Peripheral nerve',ids:['radial','musculocutaneous','median','ulnar']}
     ]}
   }
-  return {sites,labels,board}
+  function rootBoard(){
+    const expected=new Map([['bicepsReflex',['c5','c6']],['brachioradialisReflex',['c6']],['tricepsReflex',['c7']]])
+    return {expected,columns:[{title:'Reflex',ids:[...expected.keys()]},
+      {title:'Key spinal levels',ids:['c5','c6','c7','c8','t1']}]}
+  }
+  function detailedBoard(){
+    const result=board()
+    const muscles={bicepsReflex:'muscle-biceps-brachii',tricepsReflex:'muscle-triceps-brachii',
+      brachioradialisReflex:'muscle-brachioradialis'}
+    for(const [reflex,muscle] of Object.entries(muscles)){
+      result.expected.set(muscle,result.expected.get(reflex))
+      result.expected.set(reflex,[muscle])
+    }
+    result.columns.splice(2,0,{title:'Muscle',ids:Object.values(muscles)})
+    return result
+  }
+  return {detailedBoard,rootBoard,sites,labels,board}
 })()
 if(typeof module!=='undefined')module.exports=Reflexes

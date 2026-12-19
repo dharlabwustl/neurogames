@@ -51,6 +51,15 @@ const Plexus = (() => {
     const extra = actual.filter(x => !expected.includes(x))
     return {missing,extra,correct:expected.length-missing.length,ok:!missing.length && !extra.length}
   }
-  return {nodes,byId,roots,parts,links,destinations,compare}
+  function core(){
+    const terminal=['axillary','radial','musculocutaneous','median','ulnar']
+    const selected=nodes.filter(n=>terminal.includes(n.id)||nodes.some(child=>child.from.includes(n.id)))
+    const index=Object.fromEntries(selected.map(n=>[n.id,n]))
+    const structures=selected.filter(n=>n.from.length)
+    return {nodes:selected,byId:index,roots,parts:structures,compare,
+      links:links.filter(edge=>index[edge.split(':')[1]]),
+      destinations:root=>destinations(root).filter(id=>index[id])}
+  }
+  return {nodes,byId,roots,parts,links,destinations,compare,core}
 })()
 if (typeof module !== 'undefined') module.exports = Plexus

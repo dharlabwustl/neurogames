@@ -12,6 +12,37 @@ At widths up to 1024 CSS pixels, games use a compact board. Each box shows a pos
 
 On HTTPS or localhost the service worker caches the workbook after a successful online visit. Use the browser's Install or Add to Home Screen option where supported. Open once online before going offline. Direct file access does not register the worker. No progress is uploaded.
 
+## Upper-limb learning tracks
+
+The [brachial menu](docs/brachial-plexus.html) shows one topic at a time.
+Search spans the selected track. Changing tracks keeps the topic.
+Neurology Essentials uses the 22-structure core, five terminal nerves,
+10 examination movements and 12 representative muscle entries. Detailed
+Anatomy includes 33 structures, all 51 muscle entries and the original builders
+under Motor → All motor builders. Both retain the blank builder and two-stage
+plexus challenge. Direct links without a track keep their original scope.
+
+The seven motor exercises use the same direct relationships across Learn,
+Practice and Challenge within a track. Essentials uses deltoid, biceps,
+triceps, extensor carpi radialis brevis, both wrist flexors named flexor
+carpi, extensor digitorum and dorsal interossei as selected targets for
+their actions, retaining both deep finger flexor territories. These are
+teaching choices, not isolated tests. Movement roots combine only selected
+muscle contributions; the integrated board ends in whole-nerve levels.
+See the UAMS, MRC and clinical references below. Full matching rounds record
+completion by track, exercise and mode in browser storage. Partial attempts
+remain in memory. Review decks are shared; their old progress keys are unchanged.
+
+Essentials samples five cutaneous sites from the existing peripheral map.
+Both tracks separately teach three dorsal proximal digit landmarks from
+[ASIA key sensory points](https://asia-spinalinjury.org/wp-content/uploads/2016/02/Key_Sensory_Points.pdf).
+These are not exclusive borders. Reflex root matching uses the
+[Merck examination convention](https://www.merckmanuals.com/professional/neurologic-disorders/neurologic-examination/how-to-assess-reflexes):
+biceps C5–C6, brachioradialis C6 and triceps C7, not every possible
+contribution. Detailed reflex matching adds the muscle, not a complete
+afferent/efferent arc. Localisation uses the existing six fictional cases.
+Independent clinical review remains pending.
+
 ## Project map
 
 - [Phase 2: motor connections](docs/motor.html) uses arrow-matching builders for movement → muscles, muscle → nerves, movement → nerves, movement → nerve roots and muscle → nerve roots, plus a five-stage Grand Challenge. Each builder starts empty, mixes correct names with distractors and grades directed relationships independently. The 51 entries include grouped muscles and separately scored heads or digit territories. Selected actions and usual supply follow the [UAMS upper limb tables](https://medicine.uams.edu/neuroscience/education/medical-school-courses/human-structure-module/anatomy-tables/muscle-tables/muscles-of-the-upper-limb/). Distal branches use parent nerve names; the short thumb flexor and deep finger flexor splits vary, and secondary radial supply to brachialis is omitted. Plexus routes and roots refer only to nerves, not muscle-specific contributions or deficits. Independent anatomy review pending.
@@ -42,7 +73,7 @@ Full map retains the original labeled board; Challenge opens the existing
 free builder. Routes use the explicit contribution models below, not clinical
 predictions. Parallel paths are identified by their penultimate structure.
 
-[Choose from eight anatomy games](docs/brachial-plexus.html). Arrange uses the original 22 structures. Connect, Pack, Follow and Find the Mistake use the [33-node teaching model](docs/plexus-model.js). The Grand Challenge starts with the expanded builder and unlocks a separate root recall board. Game attempts are in memory, not saved on reload. Flashcard storage is unchanged.
+[Choose from eight anatomy games](docs/brachial-plexus.html). Arrange uses 22 structures in Essentials and 33 in Detailed Anatomy. Connect, Pack, Follow and Find the Mistake use the selected subset of the [33-node teaching model](docs/plexus-model.js). The Grand Challenge starts with the selected builder and unlocks a separate root recall board. Game attempts are in memory, not saved on reload. Flashcard storage is unchanged.
 
 Root sets follow the terminal conventions above and [Kenhub's plexus anatomy](https://www.kenhub.com/en/library/anatomy/brachial-plexus) for the collateral pattern, with C6–C8 for thoracodorsal (C6 is variable; some descriptions list C7–C8 only). See also [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK500016/). Both divisions use their parent trunk's typical levels. Follow grades explicit spinal contributions, not all branches reachable through a cord. Prefixed/postfixed patterns, additional branches and clinical inference are excluded. Independent anatomy review pending.
 
@@ -81,11 +112,11 @@ mode=learn, mode=practice or mode=challenge. The original drills are unchanged.
 elbow and wrist flexion and extension, finger MCP extension, DIP flexion,
 finger abduction and adduction, and thumb palmar abduction. This teaching
 subset combines common screening and focused hand tests, not a standardized
-protocol. Exam selection varies with presentation. Learn and Practice focus
-on representative targets (e.g. deltoid for shoulder abduction, biceps for
-elbow flexion and triceps for extension), not isolated muscle tests. Other
-contributors are not graded as distractors for these movements. Challenge
-includes synergists; whole-nerve routes are not clinical myotome scores.
+protocol. Exam selection varies with presentation. All three modes cover the same muscles, including assistants.
+[Movement → roots](docs/motor.html?level=actionRoot) and
+[Muscle → roots](docs/motor.html?level=muscleRoot) use the contributing roots
+described above, with optional joint and exam filters. Movement answers combine
+the listed muscles' roots, not a single predominant clinical myotome.
 Clinical review pending. References: [Mount Sinai](https://medinfo.mssm.edu/Neuro)
 and [Washington University](https://neurology.wustl.edu/Portals/Neurology/Education/PDFs/neurologic-exam-lecture.pdf#page=31).
 

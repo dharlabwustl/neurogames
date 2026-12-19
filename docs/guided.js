@@ -1,16 +1,11 @@
 // Follow explicit direct matches only. Each source is tested once per set,
 // even if several earlier matches converge on it.
 const Guided=(()=>{
-  const examTargets={
-    shoulder:['muscle-deltoid'], elbow:['muscle-biceps-brachii'], straighten:['muscle-triceps-brachii'],
-    flex:['muscle-flexor-carpi-radialis','muscle-flexor-carpi-ulnaris'],
-    knuckle:['muscle-extensor-digitorum'], spread:['muscle-dorsal-interossei']
-  }
   function batches(ids,limit){
     const count=Math.ceil(ids.length/limit)
     return Array.from({length:count},(_,i)=>ids.slice(Math.round(i*ids.length/count),Math.round((i+1)*ids.length/count)))
   }
-  function build(board,pool,regions,mode,shuffle,exam=false){
+  function build(board,pool,regions,mode,shuffle){
     const {expected,columns}=board
     const sets=regions.flatMap(ids=>batches(ids,mode==='learn'?1:5))
     const rounds=[]
@@ -23,10 +18,8 @@ const Guided=(()=>{
           const matches=new Map()
           const excluded=new Set()
           for(const id of chunk){
-            const all=expected.get(id)
-            const focus=exam && i===0 && examTargets[id]
-            const targets=focus?all.filter(t=>focus.includes(t)):all
-            for(const target of all)excluded.add(target)
+            const targets=expected.get(id)
+            for(const target of targets)excluded.add(target)
             for(const target of targets)active.add(target)
             matches.set(id,targets)
           }

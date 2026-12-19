@@ -28,14 +28,24 @@ for(const mode of ['learn','practice']){
   })
 }
 
-test('exam focus excludes assistants from both answers and distractors',()=>{
-  const board=motor.board('Advanced',null,true)
-  const full=motor.board('Advanced')
-  const stages=guided.build(board,full,[board.columns[0].ids],'learn',identity,true)
-  const elbow=stages.filter(stage=>stage.starts[0]==='elbow')
-  assert.deepEqual(elbow[0].expected.get('elbow'),['muscle-biceps-brachii'])
-  assert.ok(!elbow[0].columns[1].ids.includes('muscle-brachioradialis'))
-  assert.deepEqual(elbow[1].columns[0].ids,['muscle-biceps-brachii'])
-  assert.ok(board.expected.get('elbow').includes('muscle-brachioradialis'))
-  for(const stage of stages)assert.ok(links(stage).length)
-})
+for(const exam of [true,false]){
+  const groups=exam?motor.examGroups:motor.joints
+  for(const joint of [null,...Object.keys(groups)]){
+    test(`Guided coverage matches challenge: exam=${exam}, joint=${joint}`,()=>{
+      for(const kind of [...Object.keys(motor.levels),'actionRoot','muscleRoot']){
+        const build=motor.levels[kind]?motor.board:motor.rootBoard
+        const board=build(kind,joint,exam)
+        const ids=board.columns[0].ids
+        assert.ok(ids.length)
+        if(kind.endsWith('Root')){
+          for(const id of ids)assert.deepEqual(board.expected.get(id),motor.relations[kind][id])
+          if(kind==='muscleRoot'&&!exam&&!joint)assert.equal(ids.length,51)
+        }
+        for(const mode of ['learn','practice']){
+          const stages=guided.build(board,build(kind),[ids],mode,identity)
+          assert.deepEqual(new Set(stages.flatMap(links)),new Set(links(board)))
+        }
+      }
+    })
+  }
+}

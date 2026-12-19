@@ -1,5 +1,5 @@
 function playLower(mode, model, buttons, draw) {
-  const {nodes,byId,links,targets,routes} = model
+  const {nodes,byId,links,targets=[],routes} = model
   const arrange = mode==='arrange'
   const get = id => document.getElementById(id)
   const current = document.createElement('strong')
@@ -25,7 +25,7 @@ function playLower(mode, model, buttons, draw) {
   let answer = false
   const describe = path => path.map(id=>byId[id].name).join(' → ')
   const complete = id => attempts[id].done.length===routes(id).length
-  const groups = [
+  const groups = model.nameGroups || [
     ['Spinal roots',model.roots],
     ['Trunk',['trunk']],
     ['Anterior divisions',order.filter(id=>/^ant[A-Z]/.test(id))],
@@ -107,8 +107,8 @@ function playLower(mode, model, buttons, draw) {
     render()
   }
   function render(note='', check=false) {
-    const {done,path,history} = attempts[target]
-    const visible = answer ? routes(target) : [...done,path]
+    const {done,path,history} = attempts[target] || {}
+    const visible = arrange ? [] : answer ? routes(target) : [...done,path]
     const edges = visible.flatMap(p=>p.slice(1).map((id,i)=>p[i]+':'+id))
     const used = new Set(visible.flat())
     let correct = 0

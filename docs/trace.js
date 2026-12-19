@@ -1,5 +1,7 @@
-const labels = Object.fromEntries(Plexus.nodes.map(n=>[n.id,n.name]))
-const targets = Object.keys(supplies)
+const traceBoard=new URLSearchParams(location.search).get('track')==='essentials'?Plexus.core():Plexus
+const labels = Object.fromEntries(traceBoard.nodes.map(n=>[n.id,n.name]))
+const targets = Object.keys(supplies).filter(id=>traceBoard.byId[id])
+if(targets.length===5)document.querySelector('p').textContent='Choose a terminal nerve and trace each contributing root to the star.'
 const lengthOf = id => route(id,supplies[id][0]).length
 const stageOf = id => attempts[id].length % lengthOf(id)
 const byId = id => document.getElementById(id)
@@ -18,7 +20,7 @@ function place(id, x, y) {
   button.onclick = () => step(id)
   byId('board').append(button)
 }
-for (const n of Plexus.nodes) place(n.id,n.x,n.y)
+for (const n of traceBoard.nodes) place(n.id,n.x,n.y)
 
 for (const id of targets) {
   attempts[id] = []
@@ -80,9 +82,9 @@ function complete(id) {
 }
 
 function render(error) {
-  const done = Object.keys(supplies).filter(complete).length
+  const done = targets.filter(complete).length
   byId('progress').textContent = done + ' / '+targets.length+' nerves complete'
-  for (const id of Object.keys(supplies)) {
+  for (const id of targets) {
     const button = byId('pick-' + id)
     button.textContent = (complete(id) ? '✓ ' : '') + labels[id]
     button.setAttribute('aria-pressed',String(id === target))

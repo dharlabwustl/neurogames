@@ -1,6 +1,7 @@
 const region = new URLSearchParams(location.search).get('region')
 const lower = ['lumbar','sacral','combined'].includes(region)
-const model = lower ? lowerModel(region) : Plexus
+const essential=!lower && new URLSearchParams(location.search).get('track')==='essentials'
+const model = lower ? lowerModel(region) : essential ? Plexus.core() : Plexus
 const {nodes,byId,roots,parts,links,destinations,height=765} = model
 const {compare} = Plexus
 const $ = id => document.getElementById(id)
@@ -19,7 +20,7 @@ const games = {
   arrange:['Arrange the Plexus','Choose a name, then a numbered slot. Select a filled slot with no name chosen to return its label.'],
   trace:['Trace the Nerve','Choose a target. Select a contributing root and each step to the target. Trace each distinct route, including parallel paths.'],
   connect:['Connect the Plexus','Select an origin, then its destination. Repeat a pair to remove its arrow. Connect all '+links.length+' pairs.'],
-  pack:['Pack the Roots','Select a structure, then toggle its spinal levels above. Fill all '+parts.length+' structures, including collateral branches.'],
+  pack:['Pack the Roots','Select a structure, then toggle its spinal levels above. Fill all '+parts.length+' structures.'],
   follow:['Follow the Root','Mark every trunk, division, cord and branch carrying the chosen root. Check all '+roots.length+' roots.'],
   fix:['Find the Mistake','One item in the highlighted structure is wrong. Repair its incoming arrows or its root labels, then check.'],
   grand:['Grand Challenge · 2 of 2','Assign spinal levels to all '+parts.length+' structures from memory. No hints. Check the full set when ready.']
@@ -36,7 +37,7 @@ if(connect){
   $('paths').hidden=false
   for(const [key,text] of Object.entries({learn:'Learn',practice:'Practice',challenge:'Challenge',connect:'Full map'})){
     const a=document.createElement('a')
-    a.href=key==='challenge'?(lower?'lumbosacral-plexus.html?mode='+region+'&detail':'game.html'):
+    a.href=key==='challenge'?(lower?'lumbosacral-plexus.html?mode='+region+'&detail':essential?'core.html':'game.html'):
       'anatomy.html?'+key+(lower?'&region='+region:'')
     a.textContent=text
     if(key===mode)a.setAttribute('aria-current','page')
@@ -303,6 +304,9 @@ $('reset').onclick = () => { if (confirm('Restart this game and clear your answe
 if(lessonMode){
   wiring=true
   playLessons(mode==='learn',model,buttons,draw)
+}
+else if(!lower && mode==='arrange'){
+  playLower(mode,{...model,nameGroups:[['Structures',nodes.map(n=>n.id).sort((a,b)=>byId[a].name.localeCompare(byId[b].name))]]},buttons,draw)
 }
 else if (lower && (mode==='arrange' || mode==='trace')) playLower(mode,model,buttons,draw)
 else resetGame()

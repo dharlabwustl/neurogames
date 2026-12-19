@@ -221,6 +221,49 @@ const Motor = (() => {
     const columns=levels[level].map(title=>({title,ids:ids[title].filter(id=>(!joint&&!exam)||active.has(id))}))
     return {columns,expected}
   }
-  return {areas,actions,muscles,nerves,labels,paths,matches,chains,relations,levels,joints,examGroups,unbox,board}
+  function rootBoard(kind,joint,exam=false){
+    const movements=board('Beginner',joint,exam).columns[0].ids
+    const ids=kind==='actionRoot'?movements:
+      joint||exam?[...new Set(movements.flatMap(id=>actionMuscle[id]))]:muscles.map(m=>m.id)
+    const expected=new Map(ids.map(id=>[id,relations[kind][id]]))
+    const roots=[...new Set([...expected.values()].flat())]
+    return {columns:[{title:kind==='actionRoot'?'Movement':'Muscle',ids},{title:'Root',ids:roots}],expected}
+  }
+  // Representative examination targets, not an exhaustive list of synergists.
+  const focus={
+    shoulder:['deltoid'],elbow:['biceps-brachii'],straighten:['triceps-brachii'],
+    wrist:['extensor-carpi-radialis-brevis'],flex:['flexor-carpi-radialis','flexor-carpi-ulnaris'],
+    knuckle:['extensor-digitorum'],spread:['dorsal-interossei']
+  }
+  const drills={
+    actionMuscle:['Movement','Muscle'],muscleNerve:['Muscle','Nerve'],
+    actionNerve:['Movement','Nerve'],actionRoot:['Movement','Root'],
+    muscleRoot:['Muscle','Root'],nerveRoot:['Nerve','Root'],
+    integrated:['Movement','Muscle','Nerve','Root']
+  }
+  function curriculum(kind,essential,joint){
+    const groups=essential?examGroups:joints
+    const Movement=joint?groups[joint].slice(1):essential?
+      Object.values(groups).flatMap(row=>row.slice(1)):Object.keys(actions)
+    const targets=id=>essential && focus[id]?focus[id].map(slug=>'muscle-'+slug):actionMuscle[id]
+    const union=(ids,lookup)=>[...new Set(ids.flatMap(lookup))]
+    const Muscle=union(Movement,targets)
+    const Nerve=union(Muscle,id=>muscleNerve[id])
+    const ids={Movement,Muscle,Nerve,Root:[]}
+    const lookup={
+      Movement:id=>kind==='actionRoot'?union(targets(id),m=>muscleRoot[m]):
+        kind==='actionNerve'?union(targets(id),m=>muscleNerve[m]):targets(id),
+      Muscle:id=>kind==='muscleRoot'?muscleRoot[id]:muscleNerve[id],
+      Nerve:id=>nerveRoots[id]
+    }
+    const expected=new Map()
+    const columns=drills[kind].map((title,i,path)=>{
+      if(i<path.length-1)for(const id of ids[title])expected.set(id,lookup[title](id))
+      else if(title==='Root')ids.Root=union(ids[path[i-1]],id=>expected.get(id))
+      return {title,ids:ids[title]}
+    })
+    return {columns,expected}
+  }
+  return {drills,curriculum,rootBoard,areas,actions,muscles,nerves,labels,paths,matches,chains,relations,levels,joints,examGroups,unbox,board}
 })()
 if (typeof module !== 'undefined') module.exports = Motor

@@ -80,3 +80,5 @@ button:disabled{opacity:.5;cursor:not-allowed}
   .modes button{flex:1;font-size:14px;padding:8px 3px}
   .stage,.mode-hint{font-size:14px}
 }
+#app details.filter {padding:0;margin:6px 0;border:0;background:none}
+.filter summary {color:#83ecd2;cursor:pointer;padding:5px 0}

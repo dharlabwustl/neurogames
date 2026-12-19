@@ -1,4 +1,5 @@
 <!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Plexus • Unboxing Neuroanatomy</title>
+<script defer src="track.js"></script>
 <link rel="manifest" href="app.webmanifest">
 <link rel="stylesheet" href="mobile.css?v=6">
 <script src="brachial-arrows.js"></script>
@@ -11,7 +12,7 @@ body{padding:14px;max-width:1350px}h1{font-size:32px;margin:4px 0}button{padding
 <nav><button id="box" onclick="tool('box')">□ Box</button><button id="link" onclick="tool('link')">↗ Connect</button><button id="move" onclick="tool('move')">Move / swap</button><button id="erase" onclick="tool('erase')">Erase</button><button onclick="undo()">↶ Undo</button><button onclick="if(confirm('Clear your work and reshuffle?'))reset()">New puzzle</button><button class="on" onclick="check()">Check build</button><button id="reveal" onclick="reveal()">Show answer</button></nav>
 <div id="help" role="status"></div>
 <div class="note">Build the standard five-root plexus. Choose five anterior rami from the cervical and thoracic spinal nerves. Leave 16 names unused. Some labels combine real terms incorrectly. Anatomical variants are excluded.</div><main><div id="scroll"><div id="grid"></div></div><aside><small>38 NAMES · USE 22</small><div id="bank" data-search="Search unused names"></div></aside></main>
-<footer><a href="./">Include collateral branches →</a><span>Draw from origin to branch. Click a line to remove it.</span><a href="tiles.html">Play with pre-drawn lines →</a></footer>
+<footer><a href="game.html">Include collateral branches →</a><span>Draw from origin to branch. Click a line to remove it.</span><a href="tiles.html">Play with pre-drawn lines →</a></footer>
 <script>
 const $=x=>document.getElementById(x),names='Cervical 5 (C5)|Cervical 6 (C6)|Cervical 7 (C7)|Cervical 8 (C8)|Thoracic 1 (T1)|Upper trunk|Middle trunk|Lower trunk|Anterior division of upper trunk|Posterior division of upper trunk|Anterior division of middle trunk|Posterior division of middle trunk|Anterior division of lower trunk|Posterior division of lower trunk|Lateral cord|Posterior cord|Medial cord|Musculocutaneous nerve|Median nerve|Axillary nerve|Radial nerve|Ulnar nerve|Cervical 1 (C1)|Cervical 2 (C2)|Cervical 3 (C3)|Cervical 4 (C4)|Thoracic 2 (T2)|Thoracic 3 (T3)|Thoracic 4 (T4)|Thoracic 5 (T5)|Superior cord|Inferior cord|Medial division of upper trunk|Lateral division of upper trunk|Medial division of middle trunk|Lateral division of middle trunk|Medial division of lower trunk|Lateral division of lower trunk'.split('|'),
 parents=[[],[],[],[],[],[0,1],[2],[3,4],[5],[5],[6],[6],[7],[7],[8,10],[9,11,13],[12],[14],[14,16],[15],[15],[16]],
@@ -69,7 +70,7 @@ if(errors.some(x=>x===30||x===31))hints.push('Superior and inferior describe the
 if(errors.some(x=>x>=32))hints.push('Each trunk has anterior and posterior divisions. Medial and lateral describe cords.')
 return errors.length?' Replace '+errors.map(x=>names[x]).join(', ')+'. '+hints.join(' '):''
 }
-function check(){marked=true;first=label=null;let c=score();paint(c===answer.size?'✓ Complete! All 22 structures and 23 directed connections are correct. The standard roots are C5 through T1.':c+' correct · '+(edges.length-c)+' incorrect (red dashes) · '+(answer.size-c)+' connections still needed. Orange borders mark incomplete boxes or extra names.'+explain())}
+function check(){if(saved)return;marked=true;first=label=null;let c=score();paint(c===answer.size?'✓ Complete! All 22 structures and 23 directed connections are correct. The standard roots are C5 through T1.':c+' correct · '+(edges.length-c)+' incorrect (red dashes) · '+(answer.size-c)+' connections still needed. Orange borders mark incomplete boxes or extra names.'+explain())}
 function xy(i){if(saved&&layout[i])return layout[i];return [80+160*(i%6),42.5+85*Math.floor(i/6)]}
 function line([a,b],k,curves){
 let [x,y]=xy(a),[u,v]=xy(b),dx=u-x,dy=v-y
@@ -84,7 +85,16 @@ if(saved){
 }
 let c=marked?right([a,b])?'yes':'no':'raw'
 return '<path data-pair="'+a+':'+b+'" onclick="removeLine('+k+')" class="'+c+(marked&&score()===23?' win':'')+'" d="'+d+'" marker-end="url(#'+c+')"/>'}
+let recall
+if(typeof location!=='undefined' && new URLSearchParams(location.search).has('grand')){
+  recall=document.createElement('a')
+  document.querySelector('h1').textContent='Grand Challenge · 1 of 2'
+  recall.href='anatomy.html?grand&track=essentials&topic=Plexus'
+  recall.textContent='Continue to root recall →'
+  $('help').after(recall)
+}
 function paint(msg){
+if(recall)recall.hidden=!!saved || !marked || score()!==answer.size
 $('help').textContent=msg;let left=order.filter(i=>!cells.includes(i))
 $('status').textContent=(22-cells.filter(x=>x!==null).length)+' boxes left · '+cells.filter(x=>x!==null&&x>=0).length+' / 22 labeled · '+(answer.size-edges.length)+' arrows left'
 if(saved)$('status').textContent='Study view · '+parents.length+' structures · '+answer.size+' connections'

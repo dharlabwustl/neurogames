@@ -68,6 +68,18 @@ const Sensory = (() => {
     ]
     return {columns,expected}
   }
-  return {labels,regions,sites,board}
+  function clinical(dermatomes){
+    const points=dermatomes?['thumbBack','middleBack','littleBack']:
+      ['deltoidPatch','outerForearm','firstWeb','indexPad','littlePad']
+    const levels=['c6','c7','c8']
+    const expected=new Map(points.map((id,i)=>{
+      const branch=sites.find(site=>site.id===id).branch
+      return [id,[dermatomes?levels[i]:branches[branch][1]]]
+    }))
+    return {expected,columns:[{title:'Examination site',ids:points},
+      {title:dermatomes?'Dermatome':'Peripheral nerve',ids:dermatomes?
+        ['c5',...levels,'t1']:[...expected.values()].flat()}]}
+  }
+  return {clinical,labels,regions,sites,board}
 })()
 if(typeof module!=='undefined')module.exports=Sensory

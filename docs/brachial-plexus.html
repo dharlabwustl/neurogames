@@ -20,68 +20,37 @@
     }
     main { width: min(950px, 100%); margin: auto; }
     @media(min-width:700px){ section {grid-template-columns:1fr 1fr} }
-    header { margin-bottom: 2rem; }
-    small { color: #62dfc3; font-weight: 700; letter-spacing: 2px; }
-    h1 { margin: .4rem 0; font: normal clamp(2.4rem, 8vw, 4.5rem) Georgia, serif; }
-    header p { max-width: 600px; color: #b9cee1; }
-    section {
-      display: grid;
-      gap: .8rem;
-      padding: 1.2rem;
-      border: 1px solid #294057;
-      border-radius: 18px;
-      background: radial-gradient(ellipse at center, #142e43, #0d1e30);
-    }
-    a {
-      display: block;
-      padding: 1rem;
-      border: 1px solid #34516b;
-      border-radius: 12px;
-      color: #93dccd;
-      text-decoration: none;
-      background: #112639;
-    }
-    a:hover, a:focus-visible { color: #092431; background: #83ecd2; outline: none; }
-    a strong { display: block; margin-bottom: .2rem; color: inherit; font-size: 1.05rem; }
-    a span { color: #b9cee1; font-size: .92rem; }
-    a:hover span, a:focus-visible span { color: #092431; }
-    footer { margin-top: 1.5rem; color: #92afc8; font-size: .85rem; }
+    a {color:#89e4d2;text-decoration:none}
+    h1 {font:normal clamp(2.6rem,7vw,4rem) Georgia,serif;margin:1rem 0}
+    nav {display:flex;gap:.45rem;flex-wrap:wrap}
+    nav a,input {padding:.7rem 1rem;border:1px solid #365570;border-radius:12px;color:#cee2f4;background:#102539;font:inherit}
+    #tracks a {flex:1;text-align:center;font-weight:700}
+    [aria-current],nav a:hover {background:#86ead4;color:#081522}
+    p,footer,span {color:#b5cbe0}
+    input {width:100%;margin:1rem 0}
+    section {display:grid;padding:0;gap:.7rem}
+    section a {border:1px solid #294861;background:#102438;padding:1rem;border-radius:14px}
+    strong,span {display:block}
+    span {font-size:.92rem;margin-top:.35rem}
+    section a:hover {border-color:#86ead4}
+    :focus-visible {outline:3px solid #ffcf77;outline-offset:2px}
+    footer {margin:1.5rem 0;font-size:.88rem}
+    @media(max-width:600px){body{padding:1rem}nav a{padding:.6rem;font-size:.92rem}}
   </style>
 </head>
 <body>
-  <main>
-    <header>
-      <small>NEUROANATOMY WORKBOOK</small>
-      <h1>Brachial plexus</h1>
-      <p>Choose a way to practice, explore, or review the brachial plexus.</p>
-    </header>
-
-    <a href="motor.html"><strong>Phase 2 · Motor anatomy →</strong><span>Identify movements and connect muscles to their nerves and plexus routes.</span></a>
-    <a href="sensory.html"><strong>Phase 3 · Sensory anatomy →</strong><span>Beginner · Match skin territories to their peripheral nerves.</span></a>
-    <a href="reflexes.html"><strong>Phase 4 · Reflexes →</strong><span>Beginner · Connect tap sites to tendon reflexes and peripheral nerves.</span></a>
-    <a href="myotomes.html"><strong>Phase 5 · Myotomes &amp; Root Localisation →</strong><span>Match muscles to roots and practise localising weakness.</span></a>
-    <h2>Phase 1 · Plexus anatomy</h2>
-    <section aria-label="Eight anatomy games">
-      <a href="tiles.html"><strong>01 · Arrange the Plexus</strong><span>Place the 22 core structures on a connected map.</span></a>
-      <a href="anatomy.html?learn"><strong>02 · Connect the Plexus</strong><span>Learn one route, practice subdivisions or connect the full map.</span></a>
-      <a href="game.html">
-        <strong>03 · Build from Scratch</strong>
-        <span>Play the expanded game with collateral branches.</span>
-      </a>
-      <a href="anatomy.html?pack"><strong>04 · Pack the Roots</strong><span>Assign the spinal levels of every structure.</span></a>
-      <a href="trace.html">
-        <strong>05 · Trace the Nerve</strong>
-        <span>Trace each contributing root to 5 terminal nerves and 11 collateral branches.</span>
-      </a>
-      <a href="anatomy.html?follow"><strong>06 · Follow the Root</strong><span>Find every destination of one spinal level.</span></a>
-      <a href="anatomy.html?fix"><strong>07 · Find the Mistake</strong><span>Repair 10 faulty connections or root sets.</span></a>
-      <a href="game.html?grand"><strong>08 · Grand Challenge</strong><span>Rebuild the plexus, then recall every root set from memory.</span></a>
-    </section>
-    <footer>Game rounds last while the page is open. Flashcard progress is saved locally.</footer>
-      <a href="cards.html">
-        <strong>Flashcards</strong>
-        <span>Review the 100-card neuroanatomy deck.</span>
-      </a>
-  </main>
+<main>
+  <a href="index.html">← NeuroUnbox</a>
+  <h1>Brachial plexus</h1>
+  <nav id="tracks" aria-label="Learning track"></nav>
+  <p id="intro"></p>
+  <nav id="topics" aria-label="Topic"></nav>
+  <input type="search" aria-label="Search this track" placeholder="Search all topics in this track">
+  <section aria-live="polite"></section>
+  <footer>Rounds last while the page is open. Flashcards retain their local progress.
+    Clinical teaching examples await independent review.</footer>
+  <noscript><a href="core.html">Core builder</a> · <a href="game.html">Expanded builder</a></noscript>
+</main>
+<script src="curriculum.js"></script>
 </body>
 </html>

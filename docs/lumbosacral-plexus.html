@@ -1,98 +1,145 @@
 <!doctype html>
 <html lang="en">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lumbosacral plexus · NeuroUnbox</title>
-<link rel="manifest" href="app.webmanifest">
+<head>
+<script>
+if(['lumbar','sacral','combined','cards'].includes(new URLSearchParams(location.search).get('mode')))
+  location.replace('ls-build.html'+location.search)
+</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lumbosacral plexus · NeuroUnbox</title>
+  <link rel="manifest" href="app.webmanifest">
 <link rel="stylesheet" href="mobile.css">
 <script defer src="mobile.js"></script>
 <style>
-  #search{width:100%;padding:9px;background:#081522;color:inherit;border:1px solid #527797;border-radius:8px;font:16px system-ui;margin-bottom:8px;position:sticky;top:0;color-scheme:dark}
-  #regions{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
-  #regions button{flex:1}
-  #regions [aria-pressed=true]{background:#83ecd2;color:#081522}
-  #rounds div:not([hidden]){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:12px}
-  #rounds div>strong{grid-column:1/-1}
-  #rounds a{margin:0;font-size:15px;color:#b9cee1}
-  #rounds a strong{font-size:17px}
-  #rounds a:is(:hover,:focus-visible),#rounds a:is(:hover,:focus-visible) strong{background:#83ecd2;color:#092431}
-  #grid .levels{display:block;color:#91f5dc;margin-top:2px;font-size:12px}
-  #grid [aria-pressed=true] .levels{color:inherit}
-  #grid .with-levels{height:72px;line-height:1.1}
-  * {box-sizing:border-box}
-  body {background:#081522;color:#ebf5ff;font:16px/1.5 system-ui;margin:2rem auto;padding:0 16px;max-width:800px}
-  body.play {max-width:1220px}
-  h1 {font:normal clamp(2rem,5vw,3.5rem) Georgia;margin:16px 0}
-  a,summary {color:#93dccd}
-  nav,article,aside {padding:16px;background:#0d1e30;border:1px solid #294057;border-radius:18px}
-  nav a,button {background:#112639;color:inherit;border:1px solid #34516b;border-radius:12px;padding:10px;cursor:pointer;font:inherit}
-  nav a {display:block;text-decoration:none;padding:16px}
-  nav a+a {margin-top:12px}
-  strong {display:block;color:#83ecd2;margin-bottom:4px}
-  button:hover,nav a:hover,[aria-pressed=true] {background:#204960;border-color:#83ecd2}
-  :focus-visible {outline:3px solid #ffdc95}
-  p,details {color:#b9cee1}
-  details {margin-top:20px}
-  summary {cursor:pointer}
-  #tools,#bank,#lines {display:flex;flex-wrap:wrap;gap:6px}
-  #board {display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:12px}
-  #scroll {overflow:auto;border:1px solid #34516b;border-radius:14px}
-  #grid {position:relative;min-width:790px;background:radial-gradient(#254059 1px,transparent 1px) 0 0/14px 14px}
-  svg {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-  #grid button {position:absolute;width:18%;height:60px;transform:translate(-50%,-50%);padding:2px;font:bold 13px system-ui}
-  #grid .empty {width:38px;height:38px;border-style:dashed;color:#a8c8dd}
-  #grid [aria-pressed=true] {background:#ffdc95;color:#081522}
-  #bank button,#lines button {font-size:14px;padding:7px}
-  #message {color:#ffdc95}
-  #flip {width:100%;min-height:190px;font-size:1.35rem;margin-bottom:12px}
-  #scroll, aside {max-height:65vh;overflow:auto}
-  nav + h2 {margin-top:2rem}
-  #lines div {width:100%}
-  @media(max-width:900px) {
-    #board {display:flex;flex-direction:column}
-    aside {order:-1;max-height:155px;overflow:auto}
-    #scroll {max-height:52vh}
-    body {margin:12px auto}
-  }
-</style>
-<a id="back" href="index.html">← All topics</a>
-<h1>Lumbosacral plexus</h1>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 2rem 1rem;
+      background: #081522;
+      color: #ebf5ff;
+      font: 16px/1.5 system-ui, sans-serif;
+    }
+    main { width: min(950px, 100%); margin: auto; }
+    @media(min-width:700px){ section {grid-template-columns:1fr 1fr} }
+    a {color:#89e4d2;text-decoration:none}
+    h1 {font:normal clamp(2.6rem,7vw,4rem) Georgia,serif;margin:1rem 0}
+    nav {display:flex;gap:.45rem;flex-wrap:wrap}
+    nav a,input {padding:.7rem 1rem;border:1px solid #365570;border-radius:12px;color:#cee2f4;background:#102539;font:inherit}
+    #tracks a {flex:1;text-align:center;font-weight:700}
+    [aria-current],nav a:hover {background:#86ead4;color:#081522}
+    p,footer,span {color:#b5cbe0}
+    input {width:100%;margin:1rem 0}
+    section {display:grid;padding:0;gap:.7rem}
+    section a {border:1px solid #294861;background:#102438;padding:1rem;border-radius:14px}
+    strong,span {display:block}
+    span {font-size:.92rem;margin-top:.35rem}
+    section small {display:block;color:#93abc2;letter-spacing:.12em;margin-bottom:.35rem}
+    section a:hover {border-color:#86ead4}
+    :focus-visible {outline:3px solid #ffcf77;outline-offset:2px}
+    footer {margin:1.5rem 0;font-size:.88rem}
+    @media(max-width:600px){body{padding:1rem}nav a{padding:.6rem;font-size:.92rem}}
+  </style>
+</head>
+<body>
 <main>
-  <h2>Anatomy games</h2>
-  <p>Choose a region and a challenge. Each uses the detailed model. Rounds last while the page is open.</p>
-  <div id="regions" role="group" aria-label="Choose a region"></div>
-  <nav id="rounds" aria-label="Anatomy games"></nav>
-  <h2>Detailed practice</h2>
-  <nav aria-label="Detailed practice">
-    <a href="?mode=lumbar&detail"><strong>Lumbar plexus</strong>Trace muscular branches and anterior and posterior divisions.</a>
-    <a href="?mode=sacral&detail"><strong>Sacral plexus</strong>Build smaller branches and both components of the sciatic nerve.</a>
-    <a href="?mode=combined&detail"><strong>Combined lumbosacral plexus</strong>Connect both networks through the lumbosacral trunk.</a>
-    <a href="?mode=cards&detail"><strong>Detailed flashcards</strong>Recall the direct inputs to 21 structures.</a>
+  <a href="index.html">← NeuroUnbox</a>
+  <h1>Lumbosacral plexus</h1>
+  <nav id="tracks" aria-label="Learning goal">
+    <a data-track="essentials" href="?track=essentials">Neurology goal</a>
+    <a data-track="detail" href="?track=detail">Anatomy goal</a>
   </nav>
-  <h2>Basic practice</h2>
-  <nav>
-    <a href="?mode=lumbar"><strong>Build the lumbar plexus</strong>Connect four spinal levels to six major nerves.</a>
-    <a href="?mode=sacral"><strong>Build the sacral plexus</strong>Reconstruct the trunk and five major branches.</a>
-    <a href="?mode=combined"><strong>Build the entire lumbosacral plexus</strong>Bring both networks together on one board.</a>
-    <a href="?mode=cards"><strong>Flashcards</strong>Review spinal contributions and direct connections in 21 cards.</a>
-  </nav>
+  <p id="intro">12 movements · 12 muscles · 6 sensory views · 3 named tests · 2 reflexes</p>
+  <input type="search" aria-label="Search games" placeholder="Search games">
+  <p id="empty" hidden>No matching games.</p>
+  <section aria-label="Games" aria-live="polite">
+    <a href="ls-build.html?mode=combined&amp;track=essentials" data-detail="ls-build.html?mode=combined&amp;detail">
+      <small>01</small><strong>Plexus construction</strong>
+      <span>Build the lumbar and sacral networks separately or together.</span>
+    </a>
+    <a href="ls-study.html?drill=integrated&amp;track=essentials">
+      <small>02</small><strong>Movement → Roots · Sequential</strong>
+      <span>Follow movement → muscle → nerve → whole-nerve roots.</span>
+    </a>
+    <a href="ls-study.html?drill=actionRoot&amp;track=essentials">
+      <small>03</small><strong>Movement → Roots · Direct</strong>
+      <span>Match a movement directly to the combined roots of its selected muscles.</span>
+    </a>
+    <a href="ls-study.html?drill=muscleRoot&amp;track=essentials">
+      <small>04</small><strong>Muscle → Roots · Direct</strong>
+      <span>Match each muscle to its contributing spinal levels.</span>
+    </a>
+    <a href="ls-study.html?drill=trace&amp;track=essentials">
+      <small>05</small><strong>Plexus · Sequential</strong>
+      <span>Trace each contributing root through the plexus to a target nerve.</span>
+    </a>
+    <a href="ls-study.html?drill=tests&amp;track=essentials">
+      <small>06</small><strong>Named tests → Nerves &amp; roots</strong>
+      <span>Identify the nerve supply and root associations of each examination manoeuvre.</span>
+    </a>
+    <a href="ls-sensory.html?map=explore&amp;track=essentials">
+      <small>Atlas</small><strong>Sensory atlas</strong>
+      <span>Compare nerves and dermatomes side by side or overlay their borders.</span>
+    </a>
+    <a href="ls-sensory.html?map=nerve&amp;track=essentials">
+      <small>07</small><strong>Territory → Named nerve</strong>
+      <span>Connect coloured skin regions to peripheral nerves.</span>
+    </a>
+    <a href="ls-sensory.html?map=root&amp;track=essentials">
+      <small>08</small><strong>Territory → Root</strong>
+      <span>Match dermatomes to spinal levels.</span>
+    </a>
+    <a href="ls-sensory.html?map=localise&amp;track=essentials">
+      <small>09</small><strong>Sensory localisation</strong>
+      <span>Identify a single pattern from a mixed bank of nerves and roots.</span>
+    </a>
+    <a href="ls-reflexes.html?game=atlas&amp;track=essentials">
+      <small>Atlas</small><strong>Reflex atlas</strong><span>Explore tap sites and expected movements.</span>
+    </a>
+    <a href="ls-reflexes.html?game=roots&amp;track=essentials">
+      <small>10</small><strong>Reflex → Roots</strong><span>Match reflexes to spinal levels.</span>
+    </a>
+    <a href="ls-reflexes.html?game=nerve&amp;track=essentials">
+      <small>11</small><strong>Reflex → Nerve</strong><span>Identify the peripheral nerve.</span>
+    </a>
+    <a href="ls-reflexes.html?game=path&amp;track=essentials">
+      <small>12</small><strong>Reflex → Pathway</strong><span>Build the sensory and motor limbs in order.</span>
+    </a>
+  </section>
+  <footer><a id="review" href="ls-build.html?mode=cards">Saved flashcards</a> · Rounds last while the page is open.
+    Clinical teaching examples await independent review.</footer>
 </main>
-<details>
-  <summary>Model scope and references</summary>
-  <p>Levels represent anterior rami, not posterior rami. Basic builds omit T12 and divisions. Detailed builds include T12 via the subcostal nerve and group segmental branches by muscle. This is one teaching pattern, not a universal anatomy.</p>
-  <p>Detailed lumbar model: T12 and L1 for iliohypogastric, L1–L2 for psoas minor when present, L2–L4 for psoas major and T12–L4 for quadratus lumborum. Contributions vary. L4 divisions here refer to the lumbar portion of L4.</p>
-  <p>Detailed sacral model: group the L4 and L5 divisions passing through the trunk by side (anterior or posterior). Only L5 passes from the trunk to the nerve to obturator internus. The tibial and common fibular (peroneal) components join in the sciatic bundle. These arrows do not imply mixing of all fibers. Pelvic autonomic and coccygeal branches are excluded.</p>
-  <p>Where present, use the lumbosacral trunk between lumbar levels and sacral branches. Only L5 contributes through the trunk to the inferior gluteal nerve. L4 contributes in part to the trunk.</p>
-  <p>Teaching model pending independent anatomy review. Sources:
-    <a href="https://teachmeanatomy.info/lower-limb/nerves/lumbar-plexus/">Lumbar plexus</a>,
-    <a href="https://teachmeanatomy.info/lower-limb/nerves/sacral-plexus/">Sacral plexus</a>,
-    <a href="https://www.ncbi.nlm.nih.gov/books/NBK539878/">Lumbosacral trunk</a>,
-    <a href="https://medicine.uams.edu/neuroscience/education/medical-school-courses/human-structure-module/anatomy-tables/muscle-tables/muscles-of-the-abdominal-region/">UAMS muscular branches</a>,
-    <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2813498/">Lumbar divisions and variations</a>,
-    <a href="https://www.kenhub.com/en/library/anatomy/sacral-plexus">Sacral divisions</a>.
-  </p>
-</details>
-<script src="ls-model.js"></script>
-<script src="ls-rounds.js?v=5"></script>
-<script src="ls.js?v=6"></script>
+<script>
+// Keep goal selection with its markup so cached scripts cannot replace the menu.
+(()=>{
+  const detail=new URLSearchParams(location.search).get('track')==='detail'
+  const track=detail?'detail':'essentials'
+  if(detail)document.getElementById('review').href+='&detail'
+  const list=document.querySelector('section')
+  const search=document.querySelector('input')
+  if(detail)document.getElementById('intro').textContent='19 movements · 35 muscles · 6 sensory views · 4 named tests · 3 reflexes'
+  document.querySelector('[data-track="'+track+'"]').setAttribute('aria-current','page')
+  for(const link of list.children){
+    const path=detail && link.dataset.detail || link.getAttribute('href').replace(/[?&]track=essentials$/,'')
+    link.href=path+(path.includes('?')?'&':'?')+'track='+track
+    try{
+      const completed=['Learn','Practice','Challenge'].filter(mode=>
+        localStorage.getItem('neuro.track.'+track+'.'+path+'.'+mode.toLowerCase())==='complete')
+      if(completed.length){
+        const progress=document.createElement('span')
+        progress.textContent='Completed: '+completed.join(', ')
+        link.append(progress)
+      }
+    }catch{}
+  }
+  search.oninput=()=>{
+    const terms=search.value.trim().toLowerCase().split(/\s+/)
+    for(const link of list.children)link.hidden=!terms.every(term=>link.textContent.toLowerCase().includes(term))
+    document.getElementById('empty').hidden=!!list.querySelector('a:not([hidden])')
+  }
+})()
+</script>
+</body>
 </html>

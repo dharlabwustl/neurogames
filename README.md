@@ -15,10 +15,11 @@ On HTTPS or localhost the service worker caches the workbook after a successful 
 
 ## Upper-limb goals
 
-The [brachial menu](docs/brachial-plexus.html) has exactly six games per goal:
+The [brachial menu](docs/brachial-plexus.html) has twelve games and two atlases per goal:
 blank construction, sequential movement → muscle → nerve → roots, direct
-movement → roots, direct muscle → roots, sequential plexus tracing and
-[named tests](docs/named-tests.html). No secondary game chooser is needed.
+movement → roots, direct muscle → roots, sequential plexus tracing,
+[named tests](docs/named-tests.html) and three map games (named nerves,
+dermatomes and mixed localisation), plus a sensory atlas and the reflex module below.
 Neurology uses 22 structures, 10 movements and 12 representative muscle
 entries; Anatomy uses 33 structures, 35 movements and 51 muscle entries.
 Sequential motor rounds teach shared links once and end in **whole-nerve**
@@ -30,6 +31,10 @@ Both goals use [Froment sign](https://www.ncbi.nlm.nih.gov/medgen/713325),
 [OK sign](https://pmc.ncbi.nlm.nih.gov/articles/PMC9547755/) (thumb flexion,
 anterior interosseous branch of median) and [wall push-up](https://pmc.ncbi.nlm.nih.gov/articles/PMC13426878/).
 Anatomy adds [Jobe and Gerber tests](https://pmc.ncbi.nlm.nih.gov/articles/PMC4935057/).
+Tap the test name or camera, right-click, or use Shift+F10 to open the
+[illustrated positions](docs/test-images/) without changing answers.
+These five AI-generated illustrations show the setup, not a positive
+finding, and await clinical review.
 Grade target muscle contributions from the existing motor tables, not
 exclusive root tests. The lift-off exercise uses both subscapular nerves.
 Tendon disease and other causes of winging limit specificity. Independent
@@ -73,7 +78,11 @@ Root sets follow the terminal conventions above and [Kenhub's plexus anatomy](ht
 
 ## Lumbosacral anatomy games
 
-The [lumbosacral menu](docs/lumbosacral-plexus.html) offers eight games each for lumbar, sacral and combined anatomy. The detailed models above supply 20, 27 and 46 structures respectively. Build and Grand Challenge use the existing builder; the other boards share controls with brachial practice. Grand Challenge unlocks root recall after a correct build. Attempts are in memory. The original basic and detailed links and both flashcard storage keys remain available.
+The [lumbosacral menu](docs/lumbosacral-plexus.html) replaces the regional lists with the same twelve games and two atlases as the upper limb. Construction retains the three regions and both previous flashcard progress keys. Old mode URLs redirect to the builder. Rounds are local to the page; completion is recorded separately per goal, activity and mode.
+
+Neurology has 12 selected movements and 12 muscles; Anatomy has 19 movements and 35 muscles. [Motor study](docs/ls-study-model.js) uses representative actions, not every synergist. Direct answers combine the selected muscle levels, whereas sequential rounds finish with whole-nerve or division ranges. Heel walking, toe walking, Trendelenburg and the adductor squeeze are representative functional tasks, not specific lesion tests. The movement and muscle plates are schematic cues, not insertion maps. See [UAMS](https://medicine.uams.edu/neuroscience/education/medical-school-courses/human-structure-module/anatomy-tables/muscle-tables/muscles-of-the-lower-limb/), [OHSU](https://www.ohsu.edu/sites/default/files/2022-11/MSK22-1-Carlson-Cognative%20MSK%20Exam.pdf), [medial plantar convention](https://www.elsevier.com/resources/anatomy/nervous-system/peripheral-nervous-system/medial-plantar-nerve/21919) and [superficial fibular convention](https://www.kenhub.com/en/library/anatomy/superficial-fibular-peroneal-nerve).
+
+[Six aligned surfaces](docs/ls-sensory.html) compare [cutaneous fields](https://teachmeanatomy.info/lower-limb/nerves/cutaneous-innervation/) and representative [dermatomes](https://www.kenhub.com/en/library/anatomy/dermatomes). The obturator patch is variable, foot borders overlap and pelvic/perineal sensation is outside this set. [Reflex games](docs/ls-reflexes.html) use [Merck key levels](https://www.merckmanuals.com/professional/neurologic-disorders/neurologic-examination/how-to-assess-reflexes) for knee and ankle; Anatomy adds the adductor reflex and broader ranges. See [techniques](https://pmc.ncbi.nlm.nih.gov/articles/PMC8075597/) and [patellar arc](https://www.ncbi.nlm.nih.gov/books/NBK539854/). Generated examination illustrations and clinical conventions require independent review.
 
 [Route data](docs/ls-rounds.js) follows the detailed scope and references above. Trace includes direct muscular branches and separate routes through each sciatic component. S2 reaches the posterior femoral cutaneous nerve via both divisions in this pattern. L4 contributes to lumbar divisions and the trunk, but not to the inferior gluteal nerve or nerve to obturator internus. Pack and Follow test explicit level sets without connection hints. Variants are not graded; independent anatomy review pending.
 
@@ -128,29 +137,27 @@ All four motor levels have optional joint filters. Beginner matches movements di
 
 These are regional study groups, not all fascial compartments. Only the workbook's 51 entries count. Follow [TeachMeAnatomy’s regional guide](https://teachmeanatomy.info/upper-limb/muscles/) and the UAMS table above. The [anterior forearm](https://teachmeanatomy.info/upper-limb/muscles/anterior-forearm/) has three layers; the [posterior forearm](https://teachmeanatomy.info/upper-limb/muscles/posterior-forearm/) includes anconeus and brachioradialis in the superficial group. In the [hand](https://teachmeanatomy.info/upper-limb/muscles/hand/), adductor pollicis and palmaris brevis are grouped separately from the thenar and hypothenar trios. Nerve matches use listed muscle supply only, not sensory territory or passage through an area. Variants follow Phase 2 above; independent review pending.
 
-## Sensory anatomy · Beginner
+## Sensory anatomy
 
-The [sensory board](docs/sensory.html) traces 40 representative sites through
-cutaneous branches to parent nerves or directly to the medial cord in six
-regional exercises and a combined challenge. Digital branches are grouped
-by parent nerve. The dorsal proximal digits use the conventional lateral
-3½ / medial 1½ split; nail beds follow palmar digital supply. These are
-not dermatomes or exclusive sensory boundaries: adjacent
-territories overlap and branching varies. The axilla and proximal medial arm
-are excluded to avoid intercostobrachial overlap. Proximal tracing to roots is
-not graded at this level. Educational content pending clinical review.
-Each site in [the model](docs/sensory-model.js) pairs a local anatomical view
-with a [teal skin patch](docs/sensory-images.js) keyed by stable ID. The five
+The [atlas](docs/sensory.html) uses aligned anterior, posterior, lateral,
+medial, palmar, dorsal and shoulder surfaces. Neurology groups branches by
+parent nerve; Anatomy names individual cutaneous branches. Shaded regions
+are illustrative, not exclusive fields or diagnostic predictions. The
+[ASIA landmarks](https://asia-spinalinjury.org/wp-content/uploads/2016/02/Key_Sensory_Points.pdf)
+are points, not borders. Compare [dermatome conventions](https://www.kenhub.com/en/library/anatomy/dermatomes)
+and [peripheral territories](https://www.kenhub.com/en/library/anatomy/neurovasculature-of-the-upper-limb).
+Finger splits, forearm transitions and shoulder margins vary; views simplify
+digital detail outside the enlarged hands. The overlay samples visible
+polygons, not nerve root contributions. Independent clinical review pending.
+The five underlying illustrated
 views were generated with GPT Image 2 ([prompts](sensory-drafts/gpt2.jsonl)).
 The outlines locate example sites, not exact nerve borders. No API is used during play.
 Sources: [UAMS upper limb nerves](https://medicine.uams.edu/neuroscience/education/medical-school-courses/human-structure-module/anatomy-tables/nerve-tables/nerves-of-the-upper-limb/)
 and [NCBI Bookshelf](https://www.ncbi.nlm.nih.gov/sites/books/NBK547735/).
 
-## Beginner reflexes
+## Brachial plexus reflexes
 
-[Reflex matching](docs/reflexes.html) uses typical biceps, triceps and
-brachioradialis tap sites and parent nerves, not a full reflex arc or a
-localization test. Technique and response vary. Clinical review pending.
+The [reflex atlas](docs/reflexes.html) and three games cover roots, nerves and ordered pathways. Neurology uses [Merck bedside levels](https://www.merckmanuals.com/professional/neurologic-disorders/neurologic-examination/how-to-assess-reflexes) for biceps, brachioradialis and triceps. Anatomy adds deltoid and uses [broader ranges](https://pmc.ncbi.nlm.nih.gov/articles/PMC8075597/). The [direct arc](https://www.ncbi.nlm.nih.gov/books/NBK541028/) excludes the parallel inhibitory branch from sequential grading. Technique and ranges vary. Generated illustrations and clinical content await independent review.
 Sources: [SIU exam guide](https://www.siumed.edu/sites/default/files/2024-01/HEAD%20to%20TOE%20Guidelines%202023-2024.pdf#page=15)
 and [UAMS upper limb nerves](https://medicine.uams.edu/neuroscience/education/medical-school-courses/human-structure-module/anatomy-tables/nerve-tables/nerves-of-the-upper-limb/).
 

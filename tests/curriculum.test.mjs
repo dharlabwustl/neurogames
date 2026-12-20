@@ -72,10 +72,12 @@ import named from '../docs/named-tests.js'
 import {existsSync} from 'node:fs'
 
 for(const detail of [false,true]){
-  test('Six distinct goal destinations, detail='+detail,()=>{
+  test('Fourteen distinct goal destinations, detail='+detail,()=>{
     const paths=goalGames(detail).map(([,path])=>path)
     assert.deepEqual(paths,[detail?'game.html':'core.html','motor.html?drill=integrated',
-      'motor.html?drill=actionRoot','motor.html?drill=muscleRoot','trace.html','named-tests.html'])
+      'motor.html?drill=actionRoot','motor.html?drill=muscleRoot','trace.html','named-tests.html',
+      'sensory.html?map=explore','sensory.html?map=nerve','sensory.html?map=root','sensory.html?map=localise',
+      'reflexes.html?game=atlas','reflexes.html?game=roots','reflexes.html?game=nerve','reflexes.html?game=path'])
     for(const path of paths)assert.ok(existsSync('docs/'+path.split('?')[0]))
     const direct=motor.curriculum('actionRoot',!detail)
     assert.deepEqual(direct.columns.map(c=>c.title),['Movement','Root'])
@@ -86,6 +88,8 @@ for(const detail of [false,true]){
     const deck=named.deck(detail)
     assert.equal(deck.length,detail?5:3)
     for(const item of deck){
+      assert.equal(item.image,'test-images/'+item.id+'.png')
+      assert.ok(existsSync('docs/'+item.image))
       assert.ok(item.roots.length && item.nerves.length)
       assert.deepEqual(item.roots,motor.relations.muscleRoot[item.muscle])
       assert.deepEqual(item.nerves,item.id==='pinch'?['ain']:motor.relations.muscleNerve[item.muscle])
@@ -95,3 +99,16 @@ for(const detail of [false,true]){
     }
   })
 }
+
+import {readFileSync} from 'node:fs'
+test('Menu contains fourteen real links before scripts run and cannot load the stale goal renderer',()=>{
+  const html=readFileSync('docs/brachial-plexus.html','utf8')
+  assert.doesNotMatch(html,/src="curriculum\.js/)
+  assert.equal((html.match(/<a data-track=/g)||[]).length,2)
+  const list=html.split('<section ')[1].split('</section>')[0]
+  const links=[...list.matchAll(/<a href="([^"]+)"(?: data-detail="([^"]+)")?>/g)]
+  for(const detail of [false,true]){
+    const paths=links.map(([,href,alternate])=>detail&&alternate||href.replace('&amp;','&').replace(/[?&]track=essentials$/,''))
+    assert.deepEqual(paths,goalGames(detail).map(([,path])=>path))
+  }
+})

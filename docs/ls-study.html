@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lumbosacral study · NeuroUnbox</title>
+<link rel="stylesheet" href="sensory-map.css">
+<style>
+#diagram{text-align:center}#diagram svg{display:block;width:100%;max-height:255px;margin:10px auto}#diagram small{color:#c3d9ef}
+nav a{padding:8px 13px;text-decoration:none;border-radius:9px;border:1px solid #365570}
+[aria-current]{color:#081522;background:#86ead4}
+article{display:grid;grid-template-columns:2fr 3fr;gap:18px;margin:22px 0}
+aside,section{border-radius:16px;background:#102539;padding:20px;min-width:0}
+aside{align-self:start}h2,h3{margin:8px 0}small{color:#86ead4}
+img{width:100%;border-radius:12px;margin:10px 0}
+input[type=search]{max-width:100%;width:100%;border:1px solid #365570;background:#081522;color:white;padding:10px;border-radius:9px;font:inherit}
+#choices,#topics{display:flex;flex-wrap:wrap;gap:6px;max-height:34vh;overflow:auto;margin-top:10px}
+#choices button,#topics button{font-size:14px;text-align:left}
+#trail{color:#86ead4;white-space:pre-line}
+#topics{max-height:190px}summary{padding:8px 0}
+@media(max-width:690px){article{display:block}aside,section{padding:14px;margin:10px 0}img{max-height:220px;object-fit:contain;background:white}}
+</style>
+<main>
+<a id="home" href="lumbosacral-plexus.html">← Lumbosacral plexus</a>
+<h1></h1>
+<nav id="modes" aria-label="Study mode"></nav>
+<details id="browse"><summary>Choose a topic</summary>
+<input type="search" id="find" placeholder="Search topics" aria-label="Search topics"><div id="topics"></div></details>
+<article>
+<aside><small id="position"></small><h2></h2><img hidden id="plate" alt="">
+<div id="diagram"></div>
+<p id="hint"></p><div id="trail"></div></aside>
+<section><small id="phase"></small><h3></h3>
+<input type="search" id="filter" placeholder="Search answers" aria-label="Search answers">
+<div id="choices"></div><p id="selected"></p><div id="feedback" role="status"></div><div id="actions"></div>
+</section>
+</article>
+<footer>Representative associations, not isolated lesion predictions. Root ranges vary by reference. Tests focus on the named muscle, not every contributor. Clinical review pending.
+<a href="https://medicine.uams.edu/neuroscience/education/medical-school-courses/human-structure-module/anatomy-tables/muscle-tables/muscles-of-the-lower-limb/">Muscles and nerves</a> ·
+<a href="https://www.ohsu.edu/sites/default/files/2022-11/MSK22-1-Carlson-Cognative%20MSK%20Exam.pdf">Motor examination</a></footer>
+</main>
+<script src="ls-model.js"></script>
+<script src="ls-rounds.js"></script>
+<script src="ls-study-model.js"></script>
+<script src="ls-plates.js"></script>
+<script src="ls-study.js"></script>
+<script src="mobile.js"></script>
+</html>

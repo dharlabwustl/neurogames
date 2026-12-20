@@ -80,6 +80,86 @@ const Sensory = (() => {
       {title:dermatomes?'Dermatome':'Peripheral nerve',ids:dermatomes?
         ['c5',...levels,'t1']:[...expected.values()].flat()}]}
   }
-  return {clinical,labels,regions,sites,board}
+  const plexus=typeof module==='undefined'?Plexus:require('./plexus-model.js')
+  const landmarks=[
+    {id:'lateralElbow',name:'Lateral elbow crease · just above the elbow'},
+    {id:'medialElbow',name:'Medial elbow crease · just above the medial epicondyle'}
+  ].map(point=>({...point,view:'anterior',image:'sensory-images/anterior.webp'}))
+  // Keep the original 40-site board and saved links separate from the goal decks.
+  const goalRegions={...regions,boundary:'Shoulder & axilla',digital:'Proper digital nerves'}
+  Object.assign(branches,{
+    shoulderBranch:['Lateral supraclavicular branches','supraclavicular'],
+    clavicleBranch:['Intermediate supraclavicular branches','supraclavicular'],
+    intercostobrachial:['Intercostobrachial nerve','secondIntercostal']
+  })
+  const externalLevels={supraclavicular:['c3','c4'],secondIntercostal:['t2']}
+  labels.supraclavicular='Supraclavicular nerves'
+  labels.secondIntercostal='Second intercostal nerve'
+  const boundary=[
+    ['acJoint','Shoulder tip · acromioclavicular joint','shoulderBranch'],
+    ['clavicle','Skin over the middle of the clavicle','clavicleBranch'],
+    ['upperChest','Upper chest just below the middle of the clavicle','clavicleBranch'],
+    ['axilla','Apex of the axilla','intercostobrachial'],
+    ['proximalArm','Proximal medial arm · next to the axilla','intercostobrachial'],
+    ['neckFossa','Supraclavicular fossa · above the midclavicle']
+  ].map(([id,name,branch])=>({id,name,branch,region:'boundary',view:'anterior',image:'sensory-images/shoulder.svg'}))
+  const digital=[]
+  for(const finger of ['Index','Middle','Ring','Little']){
+    for(const side of ['Radial','Ulnar']){
+      const id=finger+side
+      const branch='proper'+id
+      const ulnar=finger==='Little'||(finger==='Ring'&&side==='Ulnar')
+      branches[branch]=[side+' proper palmar digital nerve of '+finger.toLowerCase()+' finger',ulnar?'ulnar':'median']
+      digital.push({id,name:finger+' finger · '+side.toLowerCase()+' edge of palmar middle phalanx',
+        branch,region:'digital',view:'palmar',image:'sensory-images/palmar.webp'})
+    }
+  }
+  const peripheral=[...sites,...boundary.filter(point=>point.branch),...digital]
+  const illustrated=[...sites,...landmarks,...boundary,...digital]
+  for(const point of illustrated)labels[point.id]=point.name
+  for(const [id,[name]] of Object.entries(branches))labels[id]=name
+  const clinicalIds=['deltoidPatch','outerForearm','firstWeb','indexPad','littlePad',
+    'innerArm','backArm','innerForearm','backForearm','thenar','hypothenar','handBorder',
+    'ringOuter','ringInner','indexBack','indexNail','acJoint','axilla']
+  // ASIA key points are independent of the peripheral supply of nearby skin.
+  const keyLevels={acJoint:'c4',lateralElbow:'c5',thumbBack:'c6',middleBack:'c7',littleBack:'c8',medialElbow:'t1',axilla:'t2'}
+  const regionalLevels={neckFossa:'c3',upperChest:'c4',outerArm:'c5',outerForearm:'c6',
+    thumbPad:'c6',backForearm:'c7',middlePad:'c7',littlePad:'c8',innerForearm:'t1',proximalArm:'t2'}
+  const drills={
+    sensoryPath:'Skin → Roots · Sequential',
+    skinNerve:'Skin → Nerve · Direct',
+    skinRoot:'Skin → Roots · Direct'
+  }
+  function curriculum(kind,essential,region='all'){
+    if(kind==='skinRoot'){
+      const levels=essential?keyLevels:{...keyLevels,...regionalLevels}
+      const expected=new Map(Object.entries(levels).map(([id,level])=>[id,[level]]))
+      return {expected,columns:[{title:'Examination landmark',ids:[...expected.keys()]},
+        {title:'Dermatome',ids:[...new Set(Object.values(levels))]}]}
+    }
+    const selected=essential?clinicalIds.map(id=>peripheral.find(site=>site.id===id)):
+      peripheral.filter(site=>region==='all'||site.region===region)
+    const ids=selected.map(site=>site.id)
+    const expected=new Map()
+    const columns=[{title:'Skin territory',ids}]
+    function connect(title,target){
+      for(const id of columns.at(-1).ids)expected.set(id,target(id))
+      columns.push({title,ids:[...new Set(columns.at(-1).ids.flatMap(id=>expected.get(id)))]})
+    }
+    const branchOf=Object.fromEntries(selected.map(site=>[site.id,site.branch]))
+    if(kind==='skinNerve'){
+      connect('Peripheral nerve',id=>{
+        const branch=branchOf[id]
+        const parent=branches[branch][1]
+        return [parent==='medial_cord'||branch==='intercostobrachial'?branch:parent]
+      })
+    }else{
+      connect('Cutaneous branch',id=>[branchOf[id]])
+      connect('Parent nerve or cord',id=>[branches[id][1]])
+      connect('Bundle roots',id=>externalLevels[id]||plexus.byId[id].levels)
+    }
+    return {expected,columns}
+  }
+  return {clinical,labels,goalRegions,regions,sites,board,illustrated,drills,curriculum}
 })()
 if(typeof module!=='undefined')module.exports=Sensory

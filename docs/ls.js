@@ -1,10 +1,11 @@
 const $ = id => document.getElementById(id)
 const main = document.querySelector('main')
-const mode = new URLSearchParams(location.search).get('mode')
+const requestedMode = new URLSearchParams(location.search).get('mode')
 const titles = new Map([
   ['lumbar','Build the lumbar plexus'], ['sacral','Build the sacral plexus'],
   ['combined','Build the lumbosacral plexus'], ['cards','Lumbosacral flashcards']
 ])
+const mode = titles.has(requestedMode) ? requestedMode : 'combined'
 const expanded = new URLSearchParams(location.search).has('detail')
 const {labels} = plexus
 const cards = expanded ? plexus.detailedCards : plexus.cards
@@ -282,54 +283,15 @@ function game() {
   draw()
 }
 if (titles.has(mode)) {
-  $('back').href = 'lumbosacral-plexus.html' + (mode==='cards' ? '' : '#'+mode)
+  $('back').href = 'lumbosacral-plexus.html' + (expanded?'?track=detail':'')
   $('back').textContent = '← Lumbosacral plexus'
   document.title = document.querySelector('h1').textContent = titles.get(mode) + (expanded ? ' · Detailed' : '')
   if (mode === 'cards') deck()
   else game()
-} else {
-  const games = {
-    arrange:'Arrange the Plexus', connect:'Connect the Plexus', build:'Build from Scratch',
-    pack:'Pack the Roots', trace:'Trace the Nerve', follow:'Follow the Root',
-    fix:'Find the Mistake', grand:'Grand Challenge'
-  }
-  const regions = ['lumbar','sacral','combined']
-  for (const region of regions) {
-    const name = region[0].toUpperCase()+region.slice(1)
-    button($('regions'),name,()=>{location.hash=region})
-    const anatomy = lowerModel(region)
-    const descriptions = {
-      arrange:'Place all '+anatomy.nodes.length+' names on a connected map.',
-      connect:'Learn one route, practice subdivisions or connect the full map.',
-      build:'Reconstruct the entire network from a shuffled name bank.',
-      pack:'Assign spinal levels to '+anatomy.parts.length+' structures.',
-      trace:'Trace each contributing root to '+anatomy.targets.length+' targets.',
-      follow:'Find every destination of one spinal level.',
-      fix:'Repair 10 incorrect connections or root sets.',
-      grand:'Rebuild the plexus, then recall every root set from memory.'
-    }
-    const group = document.createElement('div')
-    const heading = document.createElement('strong')
-    heading.textContent = name+' · '+anatomy.nodes.length+' structures'
-    group.append(heading)
-    Object.entries(games).forEach(([key,label],i)=>{
-      const link = document.createElement('a')
-      link.href = key==='build' || key==='grand' ? '?mode='+region+'&detail'+(key==='grand'?'&grand':'') :
-        'anatomy.html?'+(key==='connect'?'learn':key)+'&region='+region
-      const title = document.createElement('strong')
-      title.textContent = '0'+(i+1)+' · '+label
-      link.append(title,descriptions[key])
-      group.append(link)
+  if(mode!=='cards')for(const region of ['lumbar','sacral','combined']){
+    const b=button($('regions'),region[0].toUpperCase()+region.slice(1),()=>{
+      location.href='?mode='+region+(expanded?'&detail':'')
     })
-    $('rounds').append(group)
+    b.setAttribute('aria-pressed',String(region===mode))
   }
-  function showRegion() {
-    const current = Math.max(0,regions.indexOf(location.hash.slice(1)))
-    regions.forEach((region,i)=>{
-      $('regions').children[i].setAttribute('aria-pressed',String(i===current))
-      $('rounds').children[i].hidden = i!==current
-    })
-  }
-  window.addEventListener('hashchange',showRegion)
-  showRegion()
 }

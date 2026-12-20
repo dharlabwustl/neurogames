@@ -12,7 +12,15 @@ function goalGames(detail){
     ['Plexus · Sequential','trace.html',
       'Trace each root through the plexus to '+(detail?'terminal and collateral branches.':'the five terminal nerves.')],
     ['Named tests → Nerves & roots','named-tests.html',
-      'Identify the nerve supply and root associations of each examination manoeuvre.']
+      'Identify the nerve supply and root associations of each examination manoeuvre.'],
+    ['Sensory atlas','sensory.html?map=explore','Compare nerves and dermatomes side by side or overlay their borders.'],
+    ['Territory → Named nerve','sensory.html?map=nerve','Connect coloured skin regions to peripheral nerves.'],
+    ['Territory → Root','sensory.html?map=root','Match dermatomes to spinal levels.'],
+    ['Sensory localisation','sensory.html?map=localise','Identify a single pattern from a mixed bank of nerves and roots.'],
+    ['Reflex atlas','reflexes.html?game=atlas','Explore tap sites and expected movements.'],
+    ['Reflex → Roots','reflexes.html?game=roots','Match reflexes to spinal levels.'],
+    ['Reflex → Nerve','reflexes.html?game=nerve','Identify the peripheral nerve.'],
+    ['Reflex → Pathway','reflexes.html?game=path','Build the sensory and motor limbs in order.'],
   ]
 }
 if(typeof module!=='undefined')module.exports=goalGames

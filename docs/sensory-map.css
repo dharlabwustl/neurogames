@@ -1,0 +1,39 @@
+*{box-sizing:border-box}
+body{margin:0;background:#081522;color:#edf6ff;font:16px/1.45 system-ui,sans-serif}
+main{max-width:1110px;margin:auto;padding:24px}
+h1{font: bold clamp(28px,4vw,46px)/1.15 Georgia;margin:12px 0 18px}
+a,summary{color:#86ead4}
+button{font:inherit;color:inherit;background:#122b41;border:1px solid #365570;border-radius:10px;padding:8px 13px;min-height:42px;cursor:pointer}
+button:hover,button.on{border-color:#86ead4;background:#21445a}
+button.on,.primary{background:#86ead4;color:#081522;font-weight:600}
+:focus-visible{outline:3px solid #ffc15b;outline-offset:2px}
+nav,#layers,.toolbar,#actions,#controls:not([hidden]){display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:9px 0}
+.toolbar,#controls:not([hidden]){justify-content:space-between;font-size:14px;color:#c2d6e9}
+input{vertical-align:middle;accent-color:#86ead4;max-width:100px}
+#work{display:grid;grid-template-columns:1.25fr 1fr;gap:6%;position:relative}
+#maps{display:flex;gap:5px;min-width:0}
+figure{margin:0;flex:1;min-width:0;position:relative}
+figcaption{position:absolute;top:6px;left:8px;color:#203348;background:#ffffffd9;font-size:12px;padding:3px 7px;border-radius:6px;pointer-events:none}
+.surface{height:clamp(470px,64vh,680px);overflow:auto;background:#eaf1f5;border-radius:16px;overscroll-behavior:contain}
+.surface svg{display:block;width:100%;height:100%}
+[data-area]{cursor:pointer}
+[data-area]:focus-visible{outline:none;stroke:#fff;stroke-width:5}
+#links{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+#bank{align-self:center;display:grid;gap:5px;min-width:0}
+#bank button{text-align:left;font-size:14px;display:flex;gap:8px;align-items:center;padding:6px 10px}
+#bank small{color:#a8c4db;font-weight:bold;letter-spacing:1px;text-transform:uppercase}
+#bank b{border-radius:50%;color:#071421;flex:none;width:25px;line-height:25px;text-align:center}
+#bank em{margin-left:auto;font-style:normal;font-weight:bold}
+#feedback{white-space:pre-line;color:#ffdca6;margin:10px 0}
+footer{border-top:1px solid #28455d;margin-top:22px;padding:14px 0;font-size:14px;color:#acc4da}
+summary{cursor:pointer;margin-top:8px}
+@media(max-width:680px){
+main{padding:12px}button{font-size:14px;padding:6px 9px}
+#work{grid-template-columns:44% 51%;gap:5%}
+#bank button{font-size:12px;overflow-wrap:anywhere;padding:5px;gap:4px}
+#bank b{width:20px;line-height:20px}
+#work.compare{display:block}#work.compare #bank{margin-top:10px}
+.surface{height:475px}
+#maps{align-self:start;position:sticky;top:4px}
+#work.compare #maps{position:relative}
+}

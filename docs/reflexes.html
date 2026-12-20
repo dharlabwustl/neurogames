@@ -1,30 +1,48 @@
 <!doctype html>
 <html lang="en">
-<head>
 <meta charset="utf-8">
-<script defer src="track.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Beginner · Reflexes · NeuroUnbox</title>
-<link rel="stylesheet" href="connections.css">
+<title>Reflex atlas · NeuroUnbox</title>
+<link rel="stylesheet" href="sensory-map.css">
 <style>
-.joints [aria-pressed=true]{background:#83ecd2;color:#082333;font-weight:bold}
-#board.sequence{gap:clamp(70px,10vw,120px)}
+nav a{padding:7px 12px;text-decoration:none;border-bottom:2px solid transparent}
+nav a[aria-current]{border-color:#86ead4;color:white}
+article{display:grid;grid-template-columns:1.15fr 1fr;gap:24px;margin:20px 0}
+figure{align-self:start}
+img{width:100%;display:block;border-radius:16px}
+figure svg{position:absolute;width:100%;top:0;left:0;pointer-events:none}
+aside{background:#102539;padding:20px;border-radius:16px}
+h2{margin:4px 0 12px}small,dt{color:#86ead4;font-weight:bold}
+dd{margin:2px 0 14px}
+#options,#commands{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+#options button{font-size:15px}
+#route{padding-left:26px}
+#route li{padding:3px}
+.in{color:#87e6da}.out{color:#ffcd8c}
+#result{color:#ffdcab;white-space:pre-line}
+@media(max-width:720px){article{display:block}aside{margin-top:12px;padding:14px}nav a{font-size:14px;padding:6px}}
 </style>
-</head>
-<body>
-<nav><a href="brachial-plexus.html">← Brachial plexus</a><a href="motor.html">Motor</a><a href="sensory.html">Sensory</a></nav>
-<small>PHASE 4 · UPPER LIMB</small>
-<div id="app"></div>
-<details><summary>Scope &amp; anatomy notes</summary>
-<p>These are matching relationships, not the direction of impulse travel. The reflex arc includes sensory and motor fibers. Key levels follow the <a href="https://www.merckmanuals.com/professional/neurologic-disorders/neurologic-examination/how-to-assess-reflexes">Merck examination convention</a>, not exhaustive supply. Independent clinical review pending.</p>
-<a href="https://www.siumed.edu/sites/default/files/2024-01/HEAD%20to%20TOE%20Guidelines%202023-2024.pdf#page=15">SIU examination guide</a> ·
-<a href="https://medicine.uams.edu/neuroscience/education/medical-school-courses/human-structure-module/anatomy-tables/nerve-tables/nerves-of-the-upper-limb/">UAMS nerve table</a></details>
-<script src="plexus-model.js"></script>
-<script src="trace-model.js"></script>
-<script src="motor-model.js"></script>
-<script src="reflex-model.js"></script>
-<script src="brachial-arrows.js"></script>
-<script src="guided.js"></script>
-<script src="motor.js"></script>
-</body>
+<main>
+<a id="home" href="brachial-plexus.html">← Brachial plexus</a>
+<h1>Reflex atlas</h1>
+<nav id="games" aria-label="Reflex activities"></nav>
+<nav id="modes" aria-label="Study mode"></nav>
+<nav id="cards" aria-label="Reflexes"></nav>
+<article>
+<figure><img id="picture" alt=""><svg viewBox="0 0 150 100" aria-hidden="true"><defs><marker id="tip" orient="auto" markerWidth="5" markerHeight="5" refX="4" refY="2.5"><path d="M0 0L5 2.5L0 5Z" fill="#006660"/></marker></defs><path id="motion" stroke="#006660" stroke-width="1.6" fill="none" marker-end="url(#tip)"/></svg></figure>
+<aside>
+<small id="progress"></small><h2></h2>
+<div id="info"></div><ol id="route"></ol><div id="options"></div>
+<div id="result" role="status"></div><div id="commands"></div>
+</aside>
+</article>
+<footer>Illustrative upper limb reflexes · Clinical review pending.
+<details><summary>Conventions and references</summary>
+Neurology uses <a href="https://www.merckmanuals.com/professional/neurologic-disorders/neurologic-examination/how-to-assess-reflexes">key examination levels</a>.
+Anatomy uses <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8075597/">broader reflex ranges and technique</a>.
+References vary. The <a href="https://www.ncbi.nlm.nih.gov/books/NBK541028/">stretch reflex</a> shows the direct excitatory limb; sensory cell bodies are not relay synapses. Not a lesion localisation test.</details></footer>
+</main>
+<script src="reflex-arc.js"></script>
+<script src="reflex-game.js"></script>
+<script src="mobile.js"></script>
 </html>

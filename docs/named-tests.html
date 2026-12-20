@@ -18,6 +18,11 @@ label:focus-within{outline:2px solid #ffcd78}
 input[type=checkbox]{width:1.1rem;height:1.1rem;accent-color:#075d59;margin:0}
 fieldset p{margin:.6rem 0}
 output{display:block;margin-top:.7rem;color:#ffdf99}
+.test-preview{font:inherit;color:inherit;min-height:44px;padding:5px 10px}
+dialog{width:min(92vw,620px);max-height:94dvh;padding:16px;border:1px solid #45617a;border-radius:16px;color:#edf5ff;background:#102538}
+dialog::backdrop{background:#03101ddd}
+dialog h2{margin:0;font-size:1.2rem}
+dialog img{display:block;margin:12px auto;max-width:100%;max-height:60dvh;border-radius:10px}
 </style>
 </head>
 <body>
@@ -27,7 +32,14 @@ output{display:block;margin-top:.7rem;color:#ffdf99}
 <button data-mode="learn">Learn</button><button data-mode="practice">Practice</button><button data-mode="challenge">Challenge</button>
 </nav>
 <p>Select the nerve supply and all typical roots of the target muscle. A positive test alone does not localise a lesion.</p>
+<small>View the position: tap 📷, right-click the test name or press Shift+F10.</small>
 <main></main>
+<dialog id="preview" aria-labelledby="preview-title" aria-describedby="caption">
+  <div class="bar"><h2 id="preview-title"></h2><form method="dialog"><button autofocus>Close</button></form></div>
+  <img alt="">
+  <p id="caption"></p>
+  <small>AI illustration of the test position, not a positive finding. Clinical review pending.</small>
+</dialog>
 <details><summary>Scope &amp; sources</summary>
 <p>These are muscle contributions, not exclusive root tests. Shoulder manoeuvres also assess tendon function. Scapular winging has several causes. Independent clinical review pending.</p>
 <a href="https://www.ncbi.nlm.nih.gov/medgen/713325">Froment sign</a> ·

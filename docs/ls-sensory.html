@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sensory atlas · NeuroUnbox</title>
+<link rel="stylesheet" href="sensory-map.css">
+<script defer src="ls-atlas.js"></script>
+<script defer src="sensory-map.js"></script>
+<script defer src="mobile.js"></script>
+<main>
+<a id="home" href="lumbosacral-plexus.html">← Lumbosacral plexus</a>
+<h1></h1>
+<nav id="modes" aria-label="Mode"></nav>
+<nav id="views" aria-label="Surface"></nav>
+<div id="controls" hidden>
+<div id="layers"></div>
+<label>Root opacity <input type="range" id="opacity" min="10" max="90" value="50"></label>
+<label><input type="checkbox" id="labels" checked> Labels</label>
+<button id="reset">Show all</button>
+</div>
+<div class="toolbar"><span id="hint"></span><label>Zoom <input type="range" id="zoom" min="100" max="230" value="100"></label></div>
+<section id="work">
+<div id="maps"></div>
+<div id="bank"></div>
+<svg id="links" aria-hidden="true"></svg>
+</section>
+<p id="feedback" role="status"></p>
+<div id="actions"></div>
+<footer>Approximate teaching maps. Borders vary and adjacent territories overlap. Surface overlap does not establish a nerve’s root supply. Not for diagnosis; clinical review pending.
+<details><summary>Map conventions &amp; sources</summary>
+Whole-leg views simplify the foot. Use the enlarged views for the sole and dorsum. The obturator patch is variable and may be absent.
+<a href="https://asia-spinalinjury.org/wp-content/uploads/2016/02/Key_Sensory_Points.pdf">ASIA landmarks</a> ·
+<a href="https://www.kenhub.com/en/library/anatomy/dermatomes">Dermatomes</a> ·
+<a href="https://teachmeanatomy.info/lower-limb/nerves/cutaneous-innervation/">Lower limb nerves</a>
+</details></footer>
+</main>
+</html>
+

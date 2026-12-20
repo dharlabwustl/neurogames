@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <title>Anterior shoulder with the arm raised to the side</title>
+  <defs>
+    <linearGradient id="skin" x2=".15" y2="1">
+      <stop stop-color="#efbf99"/><stop offset=".4" stop-color="#ffe5c9"/>
+      <stop offset=".65" stop-color="#e7af87"/><stop offset="1" stop-color="#fbd9b6"/>
+    </linearGradient>
+    <radialGradient id="fold"><stop stop-color="#9b5c41" stop-opacity=".6"/><stop offset="1" stop-color="#9b5c41" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="512" height="512" fill="#fff"/>
+  <path d="M0 157 Q80 159 154 146 Q191 136 222 149 C273 140 333 119 366 90 Q381 72 375 0 H512 V512 H280 Q283 403 251 333 Q227 298 177 298 Q93 309 0 294" fill="url(#skin)" stroke="#895c42" stroke-width="2"/>
+  <ellipse cx="243" cy="276" rx="63" ry="36" fill="url(#fold)" transform="rotate(27 243 276)"/>
+  <ellipse cx="309" cy="150" rx="71" ry="22" fill="url(#fold)" transform="rotate(-15 309 150)"/>
+  <g fill="none" stroke-linecap="round">
+    <path d="M206 172 Q242 160 302 179 T417 194 M379 31 Q390 124 428 191 M126 221 Q178 198 205 171" stroke="#b27a57" stroke-width="3"/>
+    <path d="M210 165 Q246 156 304 173 T417 188" stroke="#ffedd5" stroke-width="7"/>
+    <path d="M0 269 Q115 273 166 254 C222 231 235 297 309 315 Q373 333 433 308 M170 296 Q224 277 254 334 M440 221 L447 450" stroke="#bb815f" stroke-width="2"/>
+    <path d="M36 201 Q115 184 160 180 M284 212 Q330 245 415 233" stroke="#fff0dc" stroke-width="10" opacity=".5"/>
+  </g>
+</svg>

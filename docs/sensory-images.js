@@ -1,7 +1,23 @@
-// Paths are traced in a 512-unit square over the five local anatomical views.
+// Paths are traced in a 512-unit square over the local anatomical views.
 // These show representative skin patches, not precise innervation boundaries.
 const sensoryIllustrations = (() => {
   const patches = {
+    acJoint:'M195 156 Q209 145 227 155 L224 174 Q210 184 195 172Z',
+    clavicle:'M285 167 Q308 169 336 179 L332 194 Q303 183 283 183Z',
+    upperChest:'M282 204 Q317 214 350 211 L345 243 Q304 244 280 231Z',
+    neckFossa:'M292 143 L328 130 L338 155 Q314 167 292 158Z',
+    axilla:'M218 273 Q232 263 246 277 L249 292 Q231 297 218 285Z',
+    proximalArm:'M127 269 Q154 257 185 263 L190 286 L132 294Z',
+    IndexRadial:'M171 106 L183 104 L186 146 L174 149Z',
+    IndexUlnar:'M196 102 L207 100 L215 141 L202 143Z',
+    MiddleRadial:'M245 74 L257 74 L256 121 L242 123Z',
+    MiddleUlnar:'M270 74 L282 74 L285 122 L271 121Z',
+    RingRadial:'M314 96 L326 97 L320 141 L305 140Z',
+    RingUlnar:'M338 99 L348 100 L346 142 L333 141Z',
+    LittleRadial:'M383 151 L393 154 L380 186 L370 182Z',
+    LittleUlnar:'M404 158 L413 161 L403 195 L393 190Z',
+    lateralElbow:'M266 186 Q273 181 278 188 L277 195 Q270 199 265 193Z',
+    medialElbow:'M218 185 Q224 181 230 187 L230 194 Q224 198 218 193Z',
     deltoidPatch:'M224 57 Q255 44 290 57 Q291 91 257 114 Q225 95 224 57Z',
     outerArm:'M234 139 Q255 130 280 139 L275 183 Q257 198 240 185Z',
     backArm:'M238 87 Q256 99 282 83 L273 167 Q261 184 243 170Z',

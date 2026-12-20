@@ -9,7 +9,7 @@ const NamedTests=(()=>{
   ].map(([id,name,cue,slug])=>{
     const muscle='muscle-'+slug
     const nerves=id==='pinch'?['ain']:motor.relations.muscleNerve[muscle]
-    return {id,name,cue,muscle,nerves,roots:motor.relations.muscleRoot[muscle]}
+    return {id,name,cue,muscle,nerves,roots:motor.relations.muscleRoot[muscle],image:'test-images/'+id+'.png'}
   })
   const deck=detail=>tests.slice(0,detail?5:3)
   function grade(test,selected){
@@ -26,6 +26,32 @@ else {
   const names={...Motor.labels,ain:'Anterior interosseous nerve (median branch)'}
   const nerveIds=[...new Set([...tests.flatMap(t=>t.nerves),'radial','axillary','musculocutaneous'])]
   const main=document.querySelector('main')
+  const dialog=document.getElementById('preview')
+  function attachPreview(field,test){
+    const button=document.createElement('button')
+    button.type='button'
+    button.className='test-preview'
+    button.textContent=test.name+' 📷'
+    button.setAttribute('aria-label','View illustration: '+test.name)
+    button.setAttribute('aria-haspopup','dialog')
+    button.setAttribute('aria-keyshortcuts','Shift+F10')
+    function open(event){
+      event.preventDefault()
+      if(dialog.open)return
+      button.focus({preventScroll:true})
+      document.getElementById('preview-title').textContent=test.name
+      const image=dialog.querySelector('img')
+      image.alt=test.name+' — test position'
+      image.src=test.image
+      document.getElementById('caption').textContent=test.cue
+      dialog.showModal()
+    }
+    button.onclick=button.oncontextmenu=open
+    button.onkeydown=event=>{
+      if(event.key==='ContextMenu'||(event.shiftKey&&event.key==='F10'))open(event)
+    }
+    field.querySelector('legend').replaceChildren(button)
+  }
   const buttons=[...document.querySelectorAll('[data-mode]')]
   const states=new Map()
   const label=id=>names[id]||Plexus.byId[id].name
@@ -56,6 +82,7 @@ else {
         for(const id of ids)field.innerHTML+='<label><input type="checkbox" value="'+id+'">'+label(id)+'</label>'
       }
       field.innerHTML+='<output></output>'
+      attachPreview(field,test)
       for(const input of field.querySelectorAll('input'))input.checked=state.answers.get(test.id)?.includes(input.value)||false
       field.onchange=()=>{
         state.answers.set(test.id,[...field.querySelectorAll(':checked')].map(input=>input.value))

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumbosacral plexus · NeuroUnbox</title>
+<link rel="manifest" href="app.webmanifest">
+<link rel="stylesheet" href="mobile.css">
+<script defer src="mobile.js"></script>
+<style>
+  #search{width:100%;padding:9px;background:#081522;color:inherit;border:1px solid #527797;border-radius:8px;font:16px system-ui;margin-bottom:8px;position:sticky;top:0;color-scheme:dark}
+  #regions{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+  #regions button{flex:1}
+  #regions [aria-pressed=true]{background:#83ecd2;color:#081522}
+  #rounds div:not([hidden]){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:12px}
+  #rounds div>strong{grid-column:1/-1}
+  #rounds a{margin:0;font-size:15px;color:#b9cee1}
+  #rounds a strong{font-size:17px}
+  #rounds a:is(:hover,:focus-visible),#rounds a:is(:hover,:focus-visible) strong{background:#83ecd2;color:#092431}
+  #grid .levels{display:block;color:#91f5dc;margin-top:2px;font-size:12px}
+  #grid [aria-pressed=true] .levels{color:inherit}
+  #grid .with-levels{height:72px;line-height:1.1}
+  * {box-sizing:border-box}
+  body {background:#081522;color:#ebf5ff;font:16px/1.5 system-ui;margin:2rem auto;padding:0 16px;max-width:800px}
+  body.play {max-width:1220px}
+  h1 {font:normal clamp(2rem,5vw,3.5rem) Georgia;margin:16px 0}
+  a,summary {color:#93dccd}
+  nav,article,aside {padding:16px;background:#0d1e30;border:1px solid #294057;border-radius:18px}
+  nav a,button {background:#112639;color:inherit;border:1px solid #34516b;border-radius:12px;padding:10px;cursor:pointer;font:inherit}
+  nav a {display:block;text-decoration:none;padding:16px}
+  nav a+a {margin-top:12px}
+  strong {display:block;color:#83ecd2;margin-bottom:4px}
+  button:hover,nav a:hover,[aria-pressed=true] {background:#204960;border-color:#83ecd2}
+  :focus-visible {outline:3px solid #ffdc95}
+  p,details {color:#b9cee1}
+  details {margin-top:20px}
+  summary {cursor:pointer}
+  #tools,#bank,#lines {display:flex;flex-wrap:wrap;gap:6px}
+  #board {display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:12px}
+  #scroll {overflow:auto;border:1px solid #34516b;border-radius:14px}
+  #grid {position:relative;min-width:790px;background:radial-gradient(#254059 1px,transparent 1px) 0 0/14px 14px}
+  svg {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  #grid button {position:absolute;width:18%;height:60px;transform:translate(-50%,-50%);padding:2px;font:bold 13px system-ui}
+  #grid .empty {width:38px;height:38px;border-style:dashed;color:#a8c8dd}
+  #grid [aria-pressed=true] {background:#ffdc95;color:#081522}
+  #bank button,#lines button {font-size:14px;padding:7px}
+  #message {color:#ffdc95}
+  #flip {width:100%;min-height:190px;font-size:1.35rem;margin-bottom:12px}
+  #scroll, aside {max-height:65vh;overflow:auto}
+  nav + h2 {margin-top:2rem}
+  #lines div {width:100%}
+  @media(max-width:900px) {
+    #board {display:flex;flex-direction:column}
+    aside {order:-1;max-height:155px;overflow:auto}
+    #scroll {max-height:52vh}
+    body {margin:12px auto}
+  }
+</style>
+<a id="back" href="index.html">← All topics</a>
+<h1>Lumbosacral plexus</h1>
+<nav id="regions" aria-label="Construction region"></nav><main></main>
+<details>
+  <summary>Model scope and references</summary>
+  <p>Levels represent anterior rami, not posterior rami. Basic builds omit T12 and divisions. Detailed builds include T12 via the subcostal nerve and group segmental branches by muscle. This is one teaching pattern, not a universal anatomy.</p>
+  <p>Detailed lumbar model: T12 and L1 for iliohypogastric, L1–L2 for psoas minor when present, L2–L4 for psoas major and T12–L4 for quadratus lumborum. Contributions vary. L4 divisions here refer to the lumbar portion of L4.</p>
+  <p>Detailed sacral model: group the L4 and L5 divisions passing through the trunk by side (anterior or posterior). Only L5 passes from the trunk to the nerve to obturator internus. The tibial and common fibular (peroneal) components join in the sciatic bundle. These arrows do not imply mixing of all fibers. Pelvic autonomic and coccygeal branches are excluded.</p>
+  <p>Where present, use the lumbosacral trunk between lumbar levels and sacral branches. Only L5 contributes through the trunk to the inferior gluteal nerve. L4 contributes in part to the trunk.</p>
+  <p>Teaching model pending independent anatomy review. Sources:
+    <a href="https://teachmeanatomy.info/lower-limb/nerves/lumbar-plexus/">Lumbar plexus</a>,
+    <a href="https://teachmeanatomy.info/lower-limb/nerves/sacral-plexus/">Sacral plexus</a>,
+    <a href="https://www.ncbi.nlm.nih.gov/books/NBK539878/">Lumbosacral trunk</a>,
+    <a href="https://medicine.uams.edu/neuroscience/education/medical-school-courses/human-structure-module/anatomy-tables/muscle-tables/muscles-of-the-abdominal-region/">UAMS muscular branches</a>,
+    <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2813498/">Lumbar divisions and variations</a>,
+    <a href="https://www.kenhub.com/en/library/anatomy/sacral-plexus">Sacral divisions</a>.
+  </p>
+</details>
+<script src="ls-model.js"></script>
+<script src="ls-rounds.js?v=5"></script>
+<script src="ls.js?v=7"></script>
+</html>
+

@@ -1,16 +1,22 @@
 // Only cache the workbook's public static files. Query parameters select games client-side.
 const prefix = 'neurounbox:' + self.registration.scope + ':'
-const cacheName = prefix + 'v28'
+const cacheName = prefix + 'v36'
 const files = [
+  'ls-plates.js','ls-study.js','ls-study-model.js','ls-atlas.js','ls-build.html','ls-study.html','ls-sensory.html','ls-reflexes.html',
+  ...'trendelenburg heel toe squeeze patellar achilles adductor'.split(' ').map(id=>'ls-images/'+id+'.png'),
   'curriculum.js','track.js','named-tests.html','named-tests.js',
+  ...['froment','pinch','wall','jobe','lift'].map(id=>'test-images/'+id+'.png'),
   'brachial-arrows.js',
   'guided.js',
   'plexus-lessons.js',
   'muscle-cards.html','muscle-cards.js',
   'muscle-quiz.html','muscle-quiz.js',
   'reflexes.html','reflex-model.js',
+  'reflex-arc.js','reflex-game.js',
+  ...['biceps','triceps','brachioradialis','deltoid'].map(id=>'reflex-images/'+id+'.png'),
   'connections.css','sensory.html','sensory-model.js',
-  'sensory-images.js',
+  'sensory-images.js','sensory-atlas.js','sensory-map.js','sensory-map.css',
+  'sensory-images/shoulder.svg',
   ...'anterior posterior lateral palmar dorsal'.split(' ').map(view=>'sensory-images/'+view+'.webp'),
   'name-search.js',
   'motor.html','motor-model.js','motor-cues.js','motor-images.js','motor.js',

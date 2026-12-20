@@ -20,11 +20,14 @@ const exam=!myotomes && !sensory && !reflexes && query.get('exam')==='1'
 const essential=query.get('track')==='essentials'
 const drill=query.get('drill')
 const motorDrill=!myotomes&&!sensory&&!reflexes&&Object.hasOwn(Motor.drills,drill)
+const sensoryDrill=sensory&&Object.hasOwn(Sensory.drills,drill)
+const regionalSensory=sensoryDrill&&!essential&&drill!=='skinRoot'
 const dermatomes=sensory&&drill==='dermatomes'
 const detailedReflex=reflexes&&query.get('track')==='detail'&&drill!=='reflexRoots'
-const focused=detailedReflex||motorDrill||(sensory&&(essential||dermatomes))||(reflexes&&drill==='reflexRoots')
+const focused=sensoryDrill||detailedReflex||motorDrill||(sensory&&(essential||dermatomes))||(reflexes&&drill==='reflexRoots')
 const groups=reflexes?Reflexes.sites:exam||motorDrill&&essential?Motor.examGroups:Motor.joints
-let region=sensory && Object.hasOwn(Sensory.regions,query.get('region'))?query.get('region'):'all'
+const sensoryRegions=sensory&&(regionalSensory?Sensory.goalRegions:Sensory.regions)
+let region=sensory && Object.hasOwn(sensoryRegions,query.get('region'))?query.get('region'):'all'
 const depth=query.get('level')
 const directRoots=!myotomes && !sensory && !reflexes && ['actionRoot','muscleRoot'].includes(depth)
 const level=motorDrill?drill:directRoots?depth:myotomes?(Object.hasOwn(Myotomes.levels,depth)?depth:'Beginner'):sensory||reflexes?'Beginner':depth==='Expert'?'Advanced':Object.hasOwn(Motor.levels,depth)?depth:exam?'Elementary':null
@@ -113,16 +116,18 @@ function myotomeNav(){
   ).join('')+'</nav><p>'+tips[level]+'</p>'
 }
 function focusedDeck(){
-  const board=detailedReflex?Reflexes.detailedBoard():reflexes?Reflexes.rootBoard():sensory?Sensory.clinical(dermatomes):
+  const board=sensoryDrill?Sensory.curriculum(drill,essential,region):
+    detailedReflex?Reflexes.detailedBoard():reflexes?Reflexes.rootBoard():sensory?Sensory.clinical(dermatomes):
     Motor.curriculum(drill,essential,joint)
-  const title=board.columns.map(c=>c.title).join(' → ')
+  const title=sensoryDrill?Sensory.drills[drill]:board.columns.map(c=>c.title).join(' → ')
+  if(sensoryDrill)document.title=title+' · NeuroUnbox'
   const spec={title}
   if(guided()){
-    const pool=motorDrill?Motor.curriculum(drill,essential):board
+    const pool=sensoryDrill?Sensory.curriculum(drill,essential):motorDrill?Motor.curriculum(drill,essential):board
     if(motorDrill && pool.columns.at(-1).title==='Root'){
       pool.columns.at(-1).ids=[...new Set([...pool.columns.at(-1).ids,...rootIds,'c4','t2'])]
     }
-    return Guided.build(board,pool,[board.columns[0].ids],mode,shuffle,{uniqueSources:motorDrill})
+    return Guided.build(board,pool,[board.columns[0].ids],mode,shuffle,{uniqueSources:motorDrill||sensoryDrill})
       .map(stage=>({...stage,id:level,spec}))
   }
   for(const column of board.columns)column.ids=shuffle(column.ids)
@@ -224,7 +229,7 @@ function selectNode(id,side){
     const forward=target===origin+1 || (!myotomes && level==='Advanced' && round.columns[origin]?.title==='Nerve' && ['Trunk','Root'].includes(round.columns[target]?.title))
     side=selected && forward?'to':target<round.columns.length-1?'from':'to'
     if(selected && side==='to' && !forward){
-      setMessage(reflexes?'Connect the tap site to a reflex first.':sensory?'Select a cutaneous nerve before its parent.':'Connect to the next column. Only early nerve branches can skip layers.')
+      setMessage(reflexes?'Connect the tap site to a reflex first.':sensory?'Choose a match in the next column.':'Connect to the next column. Only early nerve branches can skip layers.')
       return
     }
   }
@@ -333,7 +338,7 @@ function finish(){
 
 const muscleImages=new Map(muscles.map(m=>[m.id,m.image]))
 function illustration(id){
-  if(sensory)return sensoryIllustrations.preview(Sensory.sites.find(s=>s.id===id))
+  if(sensory)return sensoryIllustrations.preview(Sensory.illustrated.find(s=>s.id===id))
   if(muscleImages.has(id)){
     return {
       html:`<img src="${muscleImages.get(id)}" alt="${label(id)} highlighted in red">`,
@@ -413,6 +418,12 @@ function switchJoint(key,newMode=mode,newRegion=region){
 function focusNote(){
   if(detailedReflex)return 'Connect each tap site to the reflex, muscle and peripheral nerve. These are associations, not the direction of impulse travel.'
   if(reflexes)return 'Use the key levels in the Merck examination convention, not every contributing fiber.'
+  if(sensoryDrill){
+    if(drill==='skinRoot')return essential?'Match ASIA key points from C4 to T2. Adjacent dermatomes overlap.':
+      'Match C3–T2 using ASIA key points and typical regional patterns. Maps vary and overlap.'
+    if(drill==='skinNerve')return 'Choose the peripheral nerve. For the axilla, choose the named cutaneous nerve, not its intercostal parent.'
+    return 'Match adjacent columns. Roots describe the entire parent nerve or cord, not the dermatome of the skin site.'
+  }
   if(sensory)return dermatomes?'Match dorsal proximal finger landmarks to ASIA sensory levels, not peripheral nerves.':'Match the illustrated site to its peripheral nerve, not a dermatome.'
   if(drill==='nerveRoot')return 'Match the roots of the whole nerve, not a single muscle.'
   const scope=essential?'Use representative exam muscles, not every assistant. ':'Use all listed contributors. '
@@ -463,7 +474,9 @@ function renderRound(){
     ${motorDrill?'<details class="filter"><summary>'+(joint?groups[joint][0]:'Filter by region')+'</summary>'+jointTabs()+'</details>':
       level && !myotomes && !sensory && !focused?jointTabs():''}
     ${reflexes&&!focused&&!guided()?'<p>Choose a tap site, then its reflex. Select that reflex again and connect it to its nerve. A nerve can serve more than one reflex. Leave unused options blank. Repeat a pair to remove it.</p>':''}
-    ${sensory&&!focused?`<nav aria-label="Sensory assignments">${Object.entries(Sensory.regions).map(([key,name])=>
+    ${regionalSensory?'<details class="filter"><summary>'+sensoryRegions[region]+'</summary><nav aria-label="Sensory assignments">'+Object.entries(sensoryRegions).map(([id,name])=>
+      '<button data-region="'+id+'" aria-pressed="'+(region===id)+'">'+name+'</button>').join('')+'</nav></details>':''}
+    ${sensory&&!focused?`<nav aria-label="Sensory assignments">${Object.entries(sensoryRegions).map(([key,name])=>
         '<button data-region="'+key+'" aria-pressed="'+(key===region)+'">'+name+'</button>').join('')}</nav>
       ${guided()?'':'<p>Match each skin territory to its cutaneous nerve or branch. Then select that branch again and connect it to its parent nerve or cord. Shared branches need only one outgoing arrow. Leave unrelated choices unused. Repeat a pair to remove it.</p>'}`:level&&!focused&&!myotomes&&!reflexes&&!guided()?`<p>${round.columns.map(c=>c.title).join(' → ')}</p>
       <p>Start in any column except the last. Select a name, then its match in the next column. Repeat a pair to remove it.
@@ -540,7 +553,7 @@ function renderRound(){
       button.className='node'
       button.dataset.id=id
       button.textContent=label(id)
-      if(!reflexes && (sensory ? Sensory.sites.some(site=>site.id===id) : Object.hasOwn(actions,id)||muscleImages.has(id)))attachPreview(button,id)
+      if(!reflexes && (sensory ? Sensory.illustrated.some(site=>site.id===id) : Object.hasOwn(actions,id)||muscleImages.has(id)))attachPreview(button,id)
       if(guided() && index===0){
         const count=document.createElement('span')
         count.className='remaining'

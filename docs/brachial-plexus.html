@@ -47,14 +47,94 @@
     <a data-track="essentials" href="?track=essentials">Neurology goal</a>
     <a data-track="detail" href="?track=detail">Anatomy goal</a>
   </nav>
-  <p id="intro"></p>
-  <input type="search" aria-label="Search games" placeholder="Search six games">
+  <p id="intro">22 plexus structures · 12 muscle entries · 7 sensory views · 3 named tests</p>
+  <input type="search" aria-label="Search games" placeholder="Search games">
   <p id="empty" hidden>No matching games.</p>
-  <section aria-live="polite"></section>
+  <section aria-label="Games" aria-live="polite">
+    <a href="core.html?track=essentials" data-detail="game.html">
+      <small>01</small><strong>Plexus construction</strong>
+      <span>Place structures on a blank board and draw their connections.</span>
+    </a>
+    <a href="motor.html?drill=integrated&amp;track=essentials">
+      <small>02</small><strong>Movement → Roots · Sequential</strong>
+      <span>Follow movement → muscle → nerve → whole-nerve roots.</span>
+    </a>
+    <a href="motor.html?drill=actionRoot&amp;track=essentials">
+      <small>03</small><strong>Movement → Roots · Direct</strong>
+      <span>Match a movement directly to the combined roots of its selected muscles.</span>
+    </a>
+    <a href="motor.html?drill=muscleRoot&amp;track=essentials">
+      <small>04</small><strong>Muscle → Roots · Direct</strong>
+      <span>Match each muscle to its contributing spinal levels.</span>
+    </a>
+    <a href="trace.html?track=essentials">
+      <small>05</small><strong>Plexus · Sequential</strong>
+      <span>Trace each contributing root through the plexus to a target nerve.</span>
+    </a>
+    <a href="named-tests.html?track=essentials">
+      <small>06</small><strong>Named tests → Nerves &amp; roots</strong>
+      <span>Identify the nerve supply and root associations of each examination manoeuvre.</span>
+    </a>
+    <a href="sensory.html?map=explore&amp;track=essentials">
+      <small>Atlas</small><strong>Sensory atlas</strong>
+      <span>Compare nerves and dermatomes side by side or overlay their borders.</span>
+    </a>
+    <a href="sensory.html?map=nerve&amp;track=essentials">
+      <small>07</small><strong>Territory → Named nerve</strong>
+      <span>Connect coloured skin regions to peripheral nerves.</span>
+    </a>
+    <a href="sensory.html?map=root&amp;track=essentials">
+      <small>08</small><strong>Territory → Root</strong>
+      <span>Match dermatomes to spinal levels.</span>
+    </a>
+    <a href="sensory.html?map=localise&amp;track=essentials">
+      <small>09</small><strong>Sensory localisation</strong>
+      <span>Identify a single pattern from a mixed bank of nerves and roots.</span>
+    </a>
+    <a href="reflexes.html?game=atlas&amp;track=essentials">
+      <small>Atlas</small><strong>Reflex atlas</strong><span>Explore tap sites and expected movements.</span>
+    </a>
+    <a href="reflexes.html?game=roots&amp;track=essentials">
+      <small>10</small><strong>Reflex → Roots</strong><span>Match reflexes to spinal levels.</span>
+    </a>
+    <a href="reflexes.html?game=nerve&amp;track=essentials">
+      <small>11</small><strong>Reflex → Nerve</strong><span>Identify the peripheral nerve.</span>
+    </a>
+    <a href="reflexes.html?game=path&amp;track=essentials">
+      <small>12</small><strong>Reflex → Pathway</strong><span>Build the sensory and motor limbs in order.</span>
+    </a>
+  </section>
   <footer>Rounds last while the page is open.
     Clinical teaching examples await independent review.</footer>
-  <noscript><a href="core.html">Core builder</a> · <a href="game.html">Expanded builder</a></noscript>
 </main>
-<script src="curriculum.js"></script>
+<script>
+// Keep goal selection with its markup so cached scripts cannot replace the menu.
+(()=>{
+  const detail=new URLSearchParams(location.search).get('track')==='detail'
+  const track=detail?'detail':'essentials'
+  const list=document.querySelector('section')
+  const search=document.querySelector('input')
+  if(detail)document.getElementById('intro').textContent='33 plexus structures · 51 muscle entries · 7 sensory views · 5 named tests'
+  document.querySelector('[data-track="'+track+'"]').setAttribute('aria-current','page')
+  for(const link of list.children){
+    const path=detail && link.dataset.detail || link.getAttribute('href').replace(/[?&]track=essentials$/,'')
+    link.href=path+(path.includes('?')?'&':'?')+'track='+track
+    try{
+      const completed=['Learn','Practice','Challenge'].filter(mode=>
+        localStorage.getItem('neuro.track.'+track+'.'+path+'.'+mode.toLowerCase())==='complete')
+      if(completed.length){
+        const progress=document.createElement('span')
+        progress.textContent='Completed: '+completed.join(', ')
+        link.append(progress)
+      }
+    }catch{}
+  }
+  search.oninput=()=>{
+    const terms=search.value.trim().toLowerCase().split(/\s+/)
+    for(const link of list.children)link.hidden=!terms.every(term=>link.textContent.toLowerCase().includes(term))
+    document.getElementById('empty').hidden=!!list.querySelector('a:not([hidden])')
+  }
+})()
+</script>
 </body>
 </html>

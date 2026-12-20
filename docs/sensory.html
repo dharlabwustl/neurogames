@@ -1,37 +1,37 @@
 <!doctype html>
 <html lang="en">
-<head>
 <meta charset="utf-8">
-<script defer src="track.js"></script>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Beginner · Sensory connections · NeuroUnbox</title>
-<link rel="manifest" href="app.webmanifest">
-<link rel="stylesheet" href="connections.css">
-<style>
-.sequence .column:first-of-type{flex:1.25;max-width:270px}
-.column strong{font-size:14px}
-</style>
-</head>
-<body>
-<nav><a href="brachial-plexus.html">← Brachial plexus</a><a href="motor.html">Motor connections</a></nav>
-<small>PHASE 3 · BRACHIAL PLEXUS</small>
-<div id="app"></div>
-<dialog id="preview" aria-labelledby="preview-title" aria-describedby="caption">
-  <div class="bar"><h2 id="preview-title"></h2><form method="dialog"><button autofocus>Close</button></form></div>
-  <div id="picture"></div><p id="caption"></p>
-</dialog>
-<details><summary>Scope &amp; anatomy notes</summary>
-<p>Hand dermatomes use <a href="https://asia-spinalinjury.org/wp-content/uploads/2016/02/Key_Sensory_Points.pdf">ASIA sensory landmarks</a>. Skin territories overlap; these are not exclusive borders.</p>
-<p>Peripheral territory rounds use cutaneous supply, not dermatomes. Digital branches are grouped by parent nerve. The medial cutaneous nerves arise directly from the medial cord. The medial cutaneous nerves of the arm and forearm are separate choices. Skin territories overlap and vary, especially at the ring finger and medial arm. The axilla and shoulder tip are excluded.</p>
-<p>Arrows show associations, not predicted deficits. Independent anatomical review pending.
-<a href="https://medicine.uams.edu/neuroscience/education/medical-school-courses/human-structure-module/anatomy-tables/nerve-tables/nerves-of-the-upper-limb/">UAMS upper limb nerve table</a></p></details>
-<script src="plexus-model.js"></script>
-<script src="trace-model.js"></script>
-<script src="motor-model.js"></script>
-<script src="sensory-model.js"></script>
-<script src="sensory-images.js"></script>
-<script src="brachial-arrows.js"></script>
-<script src="guided.js"></script>
-<script src="motor.js"></script>
-</body>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sensory atlas · NeuroUnbox</title>
+<link rel="stylesheet" href="sensory-map.css">
+<script defer src="sensory-atlas.js"></script>
+<script defer src="sensory-map.js"></script>
+<script defer src="mobile.js"></script>
+<main>
+<a id="home" href="brachial-plexus.html">← Brachial plexus</a>
+<h1></h1>
+<nav id="modes" aria-label="Mode"></nav>
+<nav id="views" aria-label="Surface"></nav>
+<div id="controls" hidden>
+<div id="layers"></div>
+<label>Root opacity <input type="range" id="opacity" min="10" max="90" value="50"></label>
+<label><input type="checkbox" id="labels" checked> Labels</label>
+<button id="reset">Show all</button>
+</div>
+<div class="toolbar"><span id="hint"></span><label>Zoom <input type="range" id="zoom" min="100" max="230" value="100"></label></div>
+<section id="work">
+<div id="maps"></div>
+<div id="bank"></div>
+<svg id="links" aria-hidden="true"></svg>
+</section>
+<p id="feedback" role="status"></p>
+<div id="actions"></div>
+<footer>Approximate teaching maps. Borders vary and adjacent territories overlap. Surface overlap does not establish a nerve’s root supply. Not for diagnosis; clinical review pending.
+<details><summary>Map conventions &amp; sources</summary>
+Whole-limb views simplify the fingers. Use the enlarged hand views for digital branches. Root colours show one representative pattern, not exclusive boundaries. The shoulder includes neighbouring cervical and thoracic territories.
+<a href="https://asia-spinalinjury.org/wp-content/uploads/2016/02/Key_Sensory_Points.pdf">ASIA landmarks</a> ·
+<a href="https://www.kenhub.com/en/library/anatomy/dermatomes">Dermatomes</a> ·
+<a href="https://www.kenhub.com/en/library/anatomy/neurovasculature-of-the-upper-limb">Upper limb nerves</a>
+</details></footer>
+</main>
 </html>

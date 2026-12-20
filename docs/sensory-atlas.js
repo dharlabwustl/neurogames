@@ -32,6 +32,7 @@ const Atlas=(()=>{
       area('mf',232,264,'Inner forearm','M180 187Q247 211 322 182V376H180Z'),
       area('lf',268,254,'Outer forearm','M252 199Q273 197 310 186V368H251Q265 299 249 253Q243 228 252 199Z'),
       area('med',268,401,'Thumb side of palm','M196 356Q251 365 317 353V512H196Z'),
+      area('sr',293,388,'Radial edge of thumb base','M272 360Q279 396 316 400L320 351Z'),
       area('uln',233,408,'Little finger side','M190 356L241 361Q235 399 244 424L244 512H190Z')
     ],
     roots:[
@@ -98,9 +99,10 @@ const Atlas=(()=>{
     name:'Palmar',box:'44 0 420 512',
     outline:'M128 502 Q135 428 109 397 Q76 345 74 222 Q65 181 104 211 L155 287 Q169 302 181 257 L168 76 C166 36 200 27 206 65 L220 203 Q230 210 238 198 L244 30 Q258 -8 282 21 L292 192 Q297 212 302 194 L316 53 Q329 16 352 46 L341 213 Q346 233 355 214 L396 112 Q419 85 422 125 L376 300 Q351 389 329 430 L324 506Z',
     nerves:[area('md',263,104,'Radial digits'),
-      area('ud',389,177,'Ulnar digits','M336 0Q334 133 317 266L361 331H480V0Z'),
+      area('ud',389,177,'Ulnar digits','M337 0Q334 133 317 266L361 331H480V0Z'),
       area('mp',193,385,'Thenar palm','M64 294Q223 338 349 272V512H64Z'),
-      area('up',304,372,'Hypothenar palm','M316 271Q264 306 256 512H440V282Z')],
+      area('up',304,372,'Hypothenar palm','M317 266Q264 306 256 512H440V277Z'),
+      area('sr',104,354,'Radial edge of thenar eminence · variable','M56 254Q143 378 133 459L50 449Z')],
     roots:[area('C7',265,155,'Middle finger and central palm'),
       area('C6',131,310,'Thumb and radial palm','M0 0H203Q213 158 181 274Q209 388 196 512H0Z'),
       area('C8',320,303,'Ulnar digits and palm','M298 0Q315 197 283 270Q261 349 278 512H470V0Z')]
@@ -109,9 +111,9 @@ const Atlas=(()=>{
     name:'Dorsal',box:palmar.box,
     outline:'M165 491Q163 447 150 390L134 264L105 134 Q102 106 129 117 L168 234 Q184 243 177 206 L168 65 Q171 30 196 46 L220 205Q227 211 229 201L237 28Q247 -2 272 17L276 202Q283 210 288 199L312 56Q322 25 343 46Q350 73 335 210L344 290Q354 295 370 250Q386 192 424 193Q441 193 414 234L389 321Q375 373 323 429L303 494Q230 510 165 491Z',
     nerves:[area('sr',297,314,'Radial dorsum and first web'),
-      area('du',186,293,'Ulnar dorsum','M185 0Q188 135 204 220Q253 370 216 512H55V0Z'),
-      area('md',255,48,'Radial nail beds','M184 0L188 103Q264 75 353 121V0ZM372 229L431 268L467 154Z'),
-      area('ud',125,136,'Ulnar nail beds','M62 0H184L188 103L154 110L149 165H62Z')],
+      area('du',186,293,'Ulnar dorsum','M180 0Q191 135 203 220Q252 370 234 512H55V0Z'),
+      area('md',255,48,'Radial nail beds','M180 0L192 137Q260 105 354 144V0ZM369 229Q397 240 431 268L467 154H369Z'),
+      area('ud',125,136,'Ulnar nail beds','M62 0H180L192 137L160 145L154 171H62Z')],
     roots:[area('C7',256,253,'Middle digit and central dorsum'),
       area('C6',356,302,'Thumb and radial dorsum','M347 0Q348 210 296 283L268 512H490V0Z'),
       area('C8',182,282,'Ulnar digits and dorsum','M222 0Q218 218 226 277L208 512H56V0Z')]

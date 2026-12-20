@@ -51,8 +51,15 @@ if(['lumbar','sacral','combined','cards'].includes(new URLSearchParams(location.
     <a data-track="essentials" href="?track=essentials">Neurology goal</a>
     <a data-track="detail" href="?track=detail">Anatomy goal</a>
   </nav>
-  <p id="intro">12 movements · 12 muscles · 6 sensory views · 3 named tests · 2 reflexes</p>
+  <p id="intro">17 movements · 34 muscles · 7 sensory views · 3 named tests · 6 tendon reflexes</p>
+  <details><summary>T12 · Thoracolumbar junction</summary>
+    <p>The subcostal nerve is the anterior ramus of T12. Both goals use a pattern in which it contributes to the iliohypogastric nerve alongside L1. This connection varies.</p>
+    <p><a href="ls-study.html?drill=integrated">Trunk lateral flexion</a> ·
+    <a href="ls-sensory.html?map=explore&amp;view=abdomen">Lower abdominal sensation</a> ·
+    <a href="clinical-reflexes.html?group=skin&amp;topic=lower">Lower abdominal reflex (T10–T12)</a></p>
+  </details>
   <p><a id="clinical" href="clinical-reflexes.html?group=skin">Clinical reflexes → Superficial, sacral and pathological signs</a></p>
+  <p><a id="cases" href="clinical-reflexes.html?game=cases">Localise a reflex pattern →</a></p>
   <input type="search" aria-label="Search games" placeholder="Search games">
   <p id="empty" hidden>No matching games.</p>
   <section aria-label="Games" aria-live="polite">
@@ -66,7 +73,7 @@ if(['lumbar','sacral','combined','cards'].includes(new URLSearchParams(location.
     </a>
     <a href="ls-study.html?drill=actionRoot&amp;track=essentials">
       <small>03</small><strong>Movement → Roots · Direct</strong>
-      <span>Match a movement directly to the combined roots of its selected muscles.</span>
+      <span>Recall the main clinical levels for each movement, not every assisting root.</span>
     </a>
     <a href="ls-study.html?drill=muscleRoot&amp;track=essentials">
       <small>04</small><strong>Muscle → Roots · Direct</strong>
@@ -118,10 +125,12 @@ if(['lumbar','sacral','combined','cards'].includes(new URLSearchParams(location.
   const detail=new URLSearchParams(location.search).get('track')==='detail'
   const track=detail?'detail':'essentials'
   document.getElementById('clinical').href+='&track='+track
+  document.getElementById('cases').href+='&track='+track
   if(detail)document.getElementById('review').href+='&detail'
   const list=document.querySelector('section')
   const search=document.querySelector('input')
-  if(detail)document.getElementById('intro').textContent='19 movements · 35 muscles · 6 sensory views · 4 named tests · 3 reflexes'
+  for(const link of document.querySelectorAll('details a'))link.href+='&track='+track
+  if(detail)document.getElementById('intro').textContent='20 movements · 48 muscles · 7 sensory views · 4 named tests · 6 tendon reflexes'
   document.querySelector('[data-track="'+track+'"]').setAttribute('aria-current','page')
   for(const link of list.children){
     const path=detail && link.dataset.detail || link.getAttribute('href').replace(/[?&]track=essentials$/,'')

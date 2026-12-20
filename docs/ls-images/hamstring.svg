@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400">
+<title>Medial tap site · amber ring</title>
+<defs><linearGradient id="skin"><stop stop-color="#c98764"/><stop offset=".5" stop-color="#ffe1bd"/><stop offset="1" stop-color="#cc8f70"/></linearGradient></defs>
+<rect width="600" height="400" fill="#edf4f7"/>
+<g fill="url(#skin)" stroke="#80594c" stroke-width="2">
+<path d="M170 -10Q175 84 208 160Q212 186 196 232Q165 293 215 411H385Q431 301 400 222Q387 180 399 147Q433 69 424 -10"/>
+<path d="M221 4Q275 94 236 167L218 206M390 4Q333 74 366 164L389 209" stroke="#a76248" stroke-width="13" fill="none"/>
+<path d="M226 185Q292 205 379 185M306 362Q312 268 300 231" fill="none" opacity=".65"/>
+</g>
+<g transform="translate(235 163) scale(1 1)">
+<circle r="19" stroke="#83431a" stroke-width="3" fill="#ffd073"/>
+<circle r="7" fill="#733f24"/>
+<path d="M-38 0L-178 55" stroke="#37556a" stroke-width="10"/>
+<rect x="-55" y="-37" width="30" height="74" rx="10" transform="rotate(-19 -40 0)" fill="#16293a"/>
+</g>
+<g font-family="system-ui" font-size="18" font-weight="600" fill="#16364d">
+<text x="18" y="33">Posterior · right knee</text>
+<text x="20" y="370">Medial</text><text x="508" y="370">Lateral</text>
+</g></svg>

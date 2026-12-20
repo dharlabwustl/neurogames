@@ -12,6 +12,24 @@ let mode=Object.hasOwn(modes,query.get('mode'))?query.get('mode'):'learn'
 let view=Object.hasOwn(views,query.get('view'))?query.get('view'):'anterior'
 let display='split',focusKey='',review=false
 const palette=['#f6b35f','#6fc0f4','#b99af4','#70d9ae','#fa8699','#e5d85f','#7ed7de','#efa1dc','#9abd66','#ff9870','#81a0ff','#c9ba92']
+// Keep landmarks comparable across study views. Quiz colours remain shuffled.
+const rootsByLevel={
+  C3:'#f6b35f',C4:'#7ed7de',C5:'#e5d85f',C6:'#81a0ff',C7:'#70d9ae',C8:'#efa1dc',
+  T1:'#ff9870',T2:'#b99af4',T10:'#7ed7de',T11:'#efa1dc',T12:'#f6b35f',
+  L1:'#d7f3c8',L2:'#77d576',L3:'#309e64',L4:'#c4e6f7',L5:'#63b4de',
+  S1:'#4084a9',S2:'#f5ddf6',S3:'#d69ae0',S4:'#ae62c2'
+}
+const nerveColours=Atlas.page?{
+  ant:'#78c354',lat:'#399ba4',obt:'#71e1dc',post:'#fa7376',lc:'#f7df53',sap:'#68cee9',
+  sf:'#b7d961',df:'#8396ff',sur:'#ac8bc6',heel:'#f388a2',mp:'#7ed7de',lp:'#f6b35f',
+  superior:'#cfd2e6',middle:'#909da5',inferior:'#ffaf81',gen:'#df76b2',inguinal:'#ff9751',
+  subcostal:'#f6b35f',hypogastric:'#b99af4',abdominal:'#70d9ae'
+}:{
+  med:'#80bcff',md:'#80bcff',mp:'#80bcff',uln:'#a1ebca',ud:'#a1ebca',up:'#a1ebca',du:'#a1ebca',
+  sr:'#ce88cd',lower:'#85c8ed',upper:'#f5dd57',supra:'#54acb7',icb:'#d96a99',
+  ma:'#dfafcf',mf:'#c4d79b',lf:'#edaa82',post:'#b99af4',pf:'#ff9870'
+}
+const studyColour=id=>rootsByLevel[id]||nerveColours[id]
 const rounds=new Map()
 const shuffle=list=>{
   const copy=[...list]
@@ -96,7 +114,7 @@ function drawMap(layers,index,shown,lit){
     for(const [i,a] of areas(layer).entries()){
       const visible=shown.some(item=>item.key===a.key)
       const muted=!visible||lit&&!lit.has(a.key)
-      const color=muted?'#c7d2db':studying?palette[i+(roots?3:0)]:mixed?'#14c2a4':r.colors[i]
+      const color=muted?'#c7d2db':studying?studyColour(a.id):mixed?'#14c2a4':r.colors[i]
       const stroke=mixed?color:roots?'#482d68':'#20384b'
       content+='<path d="'+a.d+'" fill="'+color+'" stroke="'+stroke+'" stroke-width="1.6" '+
         (roots?'stroke-dasharray="5 3" ':'')+(visible?'data-area="'+a.key+'" ':'')+'/>'
@@ -201,7 +219,7 @@ function study(shown,lit){
     }
     const b=button('bank','',()=>select(a.key),focusKey===a.key)
     const roots=layer==='roots'
-    const color=palette[areas(layer).findIndex(item=>item.key===a.key)+(roots?3:0)]
+    const color=studyColour(a.id)
     b.innerHTML='<b style="background:'+color+'">'+(roots?a.id:i+1)+'</b>'+($('labels').checked?names[a.answer]+' · ':'')+a.site
   }
   if(lit)$('feedback').textContent=['split','overlay'].includes(display)?
@@ -269,4 +287,3 @@ $('zoom').oninput=zoom
 window.addEventListener('resize',arrows)
 window.addEventListener('scroll',arrows)
 render()
-

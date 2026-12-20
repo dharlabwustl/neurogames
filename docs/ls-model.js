@@ -1,11 +1,12 @@
 const plexus = (() => {
   const lumbar = [
-    ['hypogastric', 'Iliohypogastric nerve', 'L1'],
+    ['hypogastric', 'Iliohypogastric nerve', 'T12 L1'],
     ['inguinal', 'Ilioinguinal nerve', 'L1'],
     ['genital', 'Genitofemoral nerve', 'L1 L2'],
     ['cutaneous', 'Lateral femoral cutaneous nerve', 'L2 L3'],
     ['femoral', 'Femoral nerve', 'L2 L3 L4'],
-    ['obturator', 'Obturator nerve', 'L2 L3 L4']
+    ['obturator', 'Obturator nerve', 'L2 L3 L4'],
+    ['major', 'Branches to psoas major', 'L1 L2 L3']
   ]
   const sacral = [
     ['trunk', 'Lumbosacral trunk', 'L4 L5'],
@@ -28,12 +29,11 @@ const plexus = (() => {
     }
   }
   // Keep the L4 lumbar divisions distinct from the contribution to the trunk.
-  labels.T12 = 'Thoracic 12 (T12)'
+  labels.T12 = 'Thoracic 12 (T12) · subcostal nerve'
   const detailedLumbar = [
-    ['hypogastric', labels.hypogastric, 'T12 L1'],
-    ...lumbar.slice(1,3),
+    ...lumbar.slice(0,3),
     ['minor', 'Branches to psoas minor', 'L1 L2'],
-    ['major', 'Branches to psoas major', 'L2 L3 L4'],
+    lumbar.find(([id])=>id==='major'),
     ['lumborum', 'Branches to quadratus lumborum', 'T12 L1 L2 L3 L4'],
     ['cutaneous', labels.cutaneous, 'postL2 postL3'],
     ['femoral', labels.femoral, 'postL2 postL3 postL4'],
@@ -86,7 +86,7 @@ const plexus = (() => {
   const cards = all.map(([id, name, inputs, levels = inputs]) => [
     id, 'Which spinal levels contribute to the ' + name.toLowerCase() + '?', levels.split(' ').join(', ')
   ])
-  for (const level of build('combined').ids.filter(id => /^[LS]\d$/.test(id))) {
+  for (const level of build('combined').ids.filter(id => /^[TLS]\d+$/.test(id))) {
     const targets = all.filter(([,, inputs]) => inputs.split(' ').includes(level))
     cards.push([level, 'Where do arrows from ' + level + ' go directly on the basic combined board?',
       targets.map(row => row[1]).join(' · ')])
@@ -95,6 +95,9 @@ const plexus = (() => {
     'detail-' + id, 'Detailed board: what connects directly into ' + name + '?',
     inputs.split(' ').map(key => labels[key]).join(' · ')
   ])
+  for(const card of [...cards,...detailedCards]){
+    if(['hypogastric','detail-hypogastric','T12'].includes(card[0]))card[2]+=' · T12 contribution is variable.'
+  }
   return {labels, build, grade, cards, detailedCards}
 })()
 if (typeof module !== 'undefined') module.exports = plexus

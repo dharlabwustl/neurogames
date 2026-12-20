@@ -23,10 +23,10 @@ for (const [mode,n,e] of [['lumbar',20,29],['sacral',27,41],['combined',46,70]])
   })
 }
 test('detailed deck has separate identifiers',()=>{
-  assert.equal(new Set([...model.cards,...model.detailedCards].map(c=>c[0])).size,42)
+  assert.equal(new Set([...model.cards,...model.detailedCards].map(c=>c[0])).size,44)
 })
 
-for (const [mode,n,e] of [['lumbar',10,12],['sacral',12,17],['combined',21,29]]) {
+for (const [mode,n,e] of [['lumbar',12,16],['sacral',12,17],['combined',23,33]]) {
   test(mode+' directed connections and distractors', () => {
     const graph = model.build(mode)
     assert.equal(graph.ids.length,n)
@@ -40,7 +40,7 @@ for (const [mode,n,e] of [['lumbar',10,12],['sacral',12,17],['combined',21,29]])
   })
 }
 test('deck distinguishes root contributions from trunk connections',()=>{
-  assert.equal(new Set(model.cards.map(row=>row[1])).size,21)
+  assert.equal(new Set(model.cards.map(row=>row[1])).size,23)
   assert.equal(model.cards.find(row=>row[0]==='inferior')[2],'L5, S1, S2')
   assert.ok(model.build('combined').edges.includes('trunk:inferior'))
 })

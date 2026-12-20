@@ -24,7 +24,7 @@ for(const round of rounds){
     shuffle(step.bank)
   }
 }
-let index=0
+let index=Math.max(0,rounds.findIndex(r=>r.name===query.get('topic')))
 const done=r=>r.pos===r.steps.length
 $('home').href+='?track='+track
 $('home').textContent+=' · '+(detail?'Anatomy':'Neurology')
@@ -44,8 +44,9 @@ function button(parent,label,fn){
   return b
 }
 function filter(parent,input){
-  const terms=$(input).value.toLowerCase().trim().split(/\s+/)
-  for(const b of $(parent).children)b.hidden=!terms.every(t=>b.textContent.toLowerCase().includes(t))
+  const normalize=value=>value.toLowerCase().replace(/peroneus/g,'fibularis').replace(/peroneal/g,'fibular')
+  const terms=normalize($(input).value).trim().split(/\s+/)
+  for(const b of $(parent).children)b.hidden=!terms.every(t=>normalize(b.textContent).includes(t))
 }
 $('find').oninput=()=>filter('topics','find')
 $('filter').oninput=()=>filter('choices','filter')
@@ -78,6 +79,7 @@ function render(){
   $('position').textContent='Topic '+(index+1)+' of '+rounds.length+' · '+rounds.filter(done).length+' complete'
   document.querySelector('h2').textContent=r.name
   $('hint').textContent=r.hint
+  if(!s&&r.note)$('feedback').textContent=r.note
   $('diagram').innerHTML=drill==='muscleRoot'?LowerPlates.muscle(r.name):
     ['integrated','actionRoot'].includes(drill)?LowerPlates.movement(r.name):''
   $('plate').hidden=!r.image
@@ -102,7 +104,12 @@ function render(){
     for(const text of s.bank)button('choices',text,()=>{
       $('feedback').textContent=''
       if(s.picks.has(text))s.picks.delete(text)
-      else if(mode==='learn'&&!s.answers.includes(text))$('feedback').textContent=text+' is not part of this selection for '+r.name+'.'
+      else if(mode==='learn'&&!s.answers.includes(text)){
+        $('feedback').textContent=r.pos===0&&r.assistants?.includes(text)?
+          text+' can contribute, but is covered in Anatomy rather than this core set.':
+          s.title==='Main movement levels'?text+' is not a main level in this exercise. '+r.note:
+          text+' is not a match for '+s.title+' in this teaching pattern.'
+      }
       else s.picks.add(text)
       update()
     })

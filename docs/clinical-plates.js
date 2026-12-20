@@ -7,7 +7,11 @@ function clinicalPlate(card,variant){
   const sole='M123 186Q133 145 104 91Q77 47 103 43Q111 20 126 32Q136 8 154 28Q168 4 182 27Q218 3 215 60Q203 111 185 182C184 224 115 223 123 186ZM104 74L199 72M125 32L132 61M154 28L156 58M182 27L180 58'
   const thigh='M91 14L75 87L98 213H142L160 96L178 213H222L245 87L229 14ZM75 87L149 78L160 96L171 78L245 87M91 33H229'
   const pelvis='M65 40Q160 74 255 40L239 145Q224 209 160 215Q96 209 81 145ZM94 80Q138 65 159 112Q182 65 226 80Q214 156 160 184Q107 156 94 80ZM151 155a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M153 95Q161 80 167 95L160 116Z'
+  const buttocks='M87 21Q88 55 61 103Q53 131 80 216H145L160 152L175 216H240Q264 141 258 103Q232 57 233 21M160 82V149M69 136Q117 167 160 141Q203 167 251 136'
   const sites={
+    geigel:[thigh,139,109,'Upper inner thigh','M134 138L141 102'],
+    gluteal:[buttocks,99,97,'Posterior gluteal skin','M99 97L137 116'],
+    withdrawal:[sole,153,135,'Cutaneous trigger · schematic'],
     finger:[hand,151,86,'Palmar fingers'],hoffmann:[hand,136,23,'Middle fingernail','M136 22L139 65'],
     tromner:[hand,136,23,'Middle finger pad','M140 68L136 24'],digits:[hand,158,87,'Maintain extension','M157 98L141 38'],
     pectoral:[trunk,92,79,'Anterior axillary fold'],upper:[trunk,115,124,'Above umbilicus','M113 124L151 151'],

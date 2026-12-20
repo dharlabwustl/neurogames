@@ -1,7 +1,8 @@
 // Only cache the workbook's public static files. Query parameters select games client-side.
 const prefix = 'neurounbox:' + self.registration.scope + ':'
-const cacheName = prefix + 'v38'
+const cacheName = prefix + 'v42'
 const files = [
+  ...['hamstring','lateralHamstring','posteriorTibial'].map(id=>'ls-images/'+id+'.svg'),
   'clinical-reflexes.html','clinical-model.js','clinical-plates.js','clinical-game.js',
   'ls-plates.js','ls-study.js','ls-study-model.js','ls-atlas.js','ls-build.html','ls-study.html','ls-sensory.html','ls-reflexes.html',
   ...'trendelenburg heel toe squeeze patellar achilles adductor'.split(' ').map(id=>'ls-images/'+id+'.png'),

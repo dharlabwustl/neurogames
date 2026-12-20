@@ -38,7 +38,7 @@ function lowerModel(mode, model = plexus) {
   // Explicit branch contributions; do not propagate every trunk fiber.
   const levels = {
     hypogastric:'T12 L1', inguinal:'L1', genital:'L1 L2', minor:'L1 L2',
-    major:'L2 L3 L4', lumborum:'T12 L1 L2 L3 L4', cutaneous:'L2 L3',
+    major:'L1 L2 L3', lumborum:'T12 L1 L2 L3 L4', cutaneous:'L2 L3',
     femoral:'L2 L3 L4', obturator:'L2 L3 L4', trunk:'L4 L5',
     superior:'L4 L5 S1', inferior:'L5 S1 S2', piriformis:'S1 S2',
     perforating:'S2 S3', posterior:'S1 S2 S3', quadratus:'L4 L5 S1',

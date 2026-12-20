@@ -10,7 +10,7 @@ test('both limbs distinguish the tap site from the muscle receptor before Ia tra
       assert.ok(steps[1].startsWith('Spindle stretch · '+card.muscle))
       if(card.id==='achilles')assert.match(steps[1],/gastrocnemius and soleus/)
       assert.match(steps[2],/^Ia afferent/)
-      assert.match(steps[3],detail?/ganglion/:/Dorsal root entry/)
+      assert.match(steps[3],/ganglion/)
       assert.ok(arc.grade(steps,[steps[1],steps[0],...steps.slice(2)],true))
     }
   }

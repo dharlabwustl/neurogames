@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400">
+<title>Medial ankle tap site · amber ring</title>
+<defs><linearGradient id="skin"><stop stop-color="#c98764"/><stop offset=".5" stop-color="#ffe1bd"/><stop offset="1" stop-color="#cc8f70"/></linearGradient></defs>
+<rect width="600" height="400" fill="#edf4f7"/>
+<g fill="url(#skin)" stroke="#80594c" stroke-width="2">
+<path d="M205 0Q240 159 199 260Q163 318 213 338Q252 346 301 321Q347 300 415 336L526 339Q557 331 538 308Q532 296 479 295Q439 276 392 268Q304 245 324 179L370 0"/>
+<path d="M278 193Q321 222 288 247Q250 246 263 209" fill="#ffdfc4"/>
+<path d="M261 41Q245 164 252 236Q265 276 348 285" fill="none" stroke="#a76248" stroke-width="10"/>
+</g>
+<g transform="translate(252 236) scale(1 1)">
+<circle r="19" stroke="#83431a" stroke-width="3" fill="#ffd073"/>
+<circle r="7" fill="#733f24"/>
+<path d="M-38 0L-178 55" stroke="#37556a" stroke-width="10"/>
+<rect x="-55" y="-37" width="30" height="74" rx="10" transform="rotate(-19 -40 0)" fill="#16293a"/>
+</g>
+<g font-family="system-ui" font-size="18" font-weight="600" fill="#16364d">
+<text x="18" y="33">Medial view</text>
+
+</g></svg>

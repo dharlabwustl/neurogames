@@ -80,7 +80,7 @@ function game() {
   const anatomy = expanded ? lowerModel(mode) : null
   const rows = Math.max(mode === 'combined' ? 7 : 5, Math.ceil(model.ids.length / 3))
   const scope = challenge ? `One challenge, two rounds. Round 1: Place ${model.ids.length} structures and draw ${model.edges.length} arrows, then select Check build. When your build is correct, select Continue to root recall. Round 2: Assign spinal roots to all ${anatomy.parts.length} non-root structures.` :
-    expanded ? 'Include divisions and muscular branches. See model scope for variants.' : 'Selected branches only, without T12.'
+    expanded ? 'Include divisions and muscular branches. See model scope for variants.' : 'Selected branches without divisions.'
   main.innerHTML = `<p>Choose a name, then a +. Connect each contributor to its target. Leave six names unused. ${scope}</p>
     <div id="tools"></div><p id="message" role="status"></p>
     <div id="board"><div id="scroll"><div id="grid"></div></div>
@@ -143,8 +143,8 @@ function game() {
   }
   function solution() {
     if (expanded) return detailedLayout(mode)
-    const layout = Array(55).fill(null)
-    const levels = model.ids.filter(id => /^[LS]\d$/.test(id)).sort()
+    const layout = Array(model.ids.length*5).fill(null)
+    const levels = model.ids.filter(id => /^[TLS]\d+$/.test(id)).sort((a,b)=>a==='T12'?-1:b==='T12'?1:a.localeCompare(b))
     levels.forEach((id,i) => layout[i*5] = id)
     let branch = 0
     for (const id of model.ids) {

@@ -2,6 +2,17 @@
 const LowerPlates=(()=>{
   const leg='M112 18Q152 0 189 24Q202 50 183 106Q173 127 176 151Q192 180 174 222L165 262Q165 270 181 291Q184 305 170 304H128Q118 302 125 289L136 260Q114 188 126 155Q132 137 117 99Q102 54 112 18Z'
   const regions={
+    'Pectineus':['Proximal medial thigh','M177 42L143 71L137 55Z'],
+    'Adductor magnus · hamstring part':['Posteromedial thigh','M141 54Q158 84 129 144L124 130Z'],
+    'Obturator externus':['Deep anterior hip','M178 57L131 51L165 73Z'],
+    'Superior gemellus':['Deep posterior hip','M166 45L126 54L166 52Z'],
+    'Inferior gemellus':['Deep posterior hip','M165 58L128 57L164 65Z'],
+    'Plantaris':['Posterior leg','M173 143Q180 158 157 171L137 256L152 170Z'],
+    'Popliteus':['Posterior knee','M174 137L139 167L126 154Z'],
+    'Fibularis tertius':['Distal anterior leg','M130 201L145 226L130 285L138 234Z'],
+    'Extensor digitorum brevis':['Dorsal foot','M139 270L134 294L162 292Z'],
+    'Flexor hallucis brevis':['Medial sole','M154 269L163 295L174 295Z'],
+    'Flexor digiti minimi brevis':['Lateral sole','M139 271L125 294L134 294Z'],
     'Iliacus':['Anterior pelvis','M117 26Q151 8 171 26L164 78Q124 54 117 26'],
     'Sartorius':['Anterior thigh','M117 27Q142 75 176 145L169 157Q140 103 112 43Z'],
     'Gluteus maximus':['Posterior hip','M121 21Q165 3 188 28Q205 70 133 75Q103 64 121 21'],
@@ -38,7 +49,24 @@ const LowerPlates=(()=>{
     'Dorsal interossei':['Dorsal foot','M131 291L138 272L139 291ZM143 291L148 270L151 291ZM154 291L157 272L163 291Z'],
     'Plantar interossei':['Sole','M128 292L137 277L135 292ZM139 292L146 274L147 292ZM150 292L153 275L157 292Z']
   }
+  function trunk(motion){
+    return `<svg viewBox="0 0 300 230" role="img" aria-label="Posterior trunk">
+      <path d="M82 178Q150 152 218 178L204 217Q150 197 96 217Z" fill="#34556b" stroke="#95b5cc"/>
+      <g transform="rotate(${motion?-19:0} 150 173)">
+        <path d="M80 40Q150 19 220 40Q186 109 210 171Q150 149 90 171Q114 109 80 40Z" fill="#244660" stroke="#95b5cc"/>
+        <path d="M150 31V163M96 93Q150 109 204 93" fill="none" stroke="#95b5cc" stroke-width="4"/>
+        <path d="M111 97L140 101L137 160L100 166Z" fill="#86ead4"/>
+      </g>
+      ${motion?'<path d="M124 16Q60 18 28 94L26 74M28 94L46 84" fill="none" stroke="#ffd384" stroke-width="5"/>':''}
+    </svg><small>Posterior trunk · schematic</small>`
+  }
   function muscle(name){
+    if(name==='Psoas major')return `<svg viewBox="0 0 300 245" role="img" aria-label="Deep anterior trunk and hip">
+      <path d="M78 22Q150 5 222 22L203 116L224 162L206 232H167L150 181L133 232H94L76 162L97 116Z" fill="#21435c" stroke="#86b4cf"/>
+      <path d="M150 25V151M91 130L146 167L208 130M115 179L110 231M185 179L190 231" fill="none" stroke="#95b5cc" stroke-width="10"/>
+      <path d="M137 37Q113 96 121 143L117 188Q151 133 137 37Z" fill="#86ead4"/>
+    </svg><small>Deep anterior trunk and hip · schematic</small>`
+    if(name==='Quadratus lumborum')return trunk(false)
     const [view,d]=regions[name]
     const foot=/foot|sole/i.test(view)
     const box=foot?'91 251 120 63':'0 0 300 315'
@@ -47,6 +75,7 @@ const LowerPlates=(()=>{
       '<path d="'+d+'" fill="#86ead4" stroke="#c1ffeb" stroke-width=".7"/></svg><small>'+view+' · schematic region</small>'
   }
   function movement(name){
+    if(name==='Trunk lateral flexion')return trunk(true)
     const hip=name.startsWith('Hip'),knee=name.startsWith('Knee')
     const toe=/toe/i.test(name),side=/abduction|adduction|spreading|version/.test(name)
     const rotation=name.includes('rotation')

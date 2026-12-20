@@ -22,6 +22,6 @@ test('each surface has two independently addressable maps and stable answer keys
 })
 test('palmar branches share parent answers only in Neurology',()=>{
   const answers=detail=>atlas.regions('palmar','nerves',detail).map(a=>a.answer)
-  assert.deepEqual(answers(false),['med','uln','med','uln'])
-  assert.deepEqual(answers(true),['md','ud','mp','up'])
+  assert.deepEqual(answers(false),['med','uln','med','uln','rad'])
+  assert.deepEqual(answers(true),['md','ud','mp','up','sr'])
 })

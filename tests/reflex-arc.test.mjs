@@ -2,6 +2,19 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {existsSync} from 'node:fs'
 import arc from '../docs/reflex-arc.js'
+test('both limbs distinguish the tap site from the muscle receptor before Ia transmission',()=>{
+  for(const lower of [false,true])for(const detail of [false,true]){
+    for(const card of arc.deck(detail,lower)){
+      const steps=arc.pathway(card,detail)
+      assert.match(steps[0],/^Tap · .+/)
+      assert.ok(steps[1].startsWith('Spindle stretch · '+card.muscle))
+      if(card.id==='achilles')assert.match(steps[1],/gastrocnemius and soleus/)
+      assert.match(steps[2],/^Ia afferent/)
+      assert.match(steps[3],detail?/ganglion/:/Dorsal root entry/)
+      assert.ok(arc.grade(steps,[steps[1],steps[0],...steps.slice(2)],true))
+    }
+  }
+})
 test('skipped reflexes remain pending even after solving the last card',()=>{
   const rounds=[{done:false,picks:['C5']},{done:true},{done:true}]
   assert.equal(arc.nextPending(rounds,2),0)

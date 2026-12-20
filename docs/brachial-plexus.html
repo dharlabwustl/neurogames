@@ -48,6 +48,7 @@
     <a data-track="detail" href="?track=detail">Anatomy goal</a>
   </nav>
   <p id="intro">22 plexus structures · 12 muscle entries · 7 sensory views · 3 named tests</p>
+  <p><a id="clinical" href="clinical-reflexes.html?group=skin">Clinical reflexes → Superficial, sacral and pathological signs</a></p>
   <input type="search" aria-label="Search games" placeholder="Search games">
   <p id="empty" hidden>No matching games.</p>
   <section aria-label="Games" aria-live="polite">
@@ -112,6 +113,7 @@
 (()=>{
   const detail=new URLSearchParams(location.search).get('track')==='detail'
   const track=detail?'detail':'essentials'
+  document.getElementById('clinical').href+='&track='+track
   const list=document.querySelector('section')
   const search=document.querySelector('input')
   if(detail)document.getElementById('intro').textContent='33 plexus structures · 51 muscle entries · 7 sensory views · 5 named tests'

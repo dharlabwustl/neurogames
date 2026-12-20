@@ -27,11 +27,21 @@ const ReflexArc=(()=>{
   function deck(detail,lower=false){
     return (lower?lowerCards:cards).filter(c=>detail||c.key).map(c=>({...c,roots:detail?c.levels:c.key}))
   }
+  const tapSites={
+    biceps:'Biceps tendon at the elbow',
+    brachioradialis:'Brachioradialis tendon above the wrist',
+    triceps:'Triceps tendon above the olecranon',
+    deltoid:'Deltoid insertion on the humerus',
+    patellar:'Patellar ligament below the kneecap',
+    achilles:'Achilles tendon above the heel',
+    adductor:'Adductor tendon above the medial knee'
+  }
   function pathway(c,detail){
-    const steps=['Muscle spindle stretch','Ia afferent · '+c.nerve+' nerve','Dorsal root entry',
+    const muscle=c.id==='achilles'?'Triceps surae (gastrocnemius and soleus)':c.muscle
+    const steps=['Tap · '+tapSites[c.id],'Spindle stretch · '+muscle,'Ia afferent · '+c.nerve+' nerve',
+      ...(detail?['Dorsal root ganglion · sensory cell body']:[]),'Dorsal root entry',
       'Spinal synapse · '+c.roots.join('–'),'Alpha motor neuron','Ventral root exit',
       'Motor axon · '+c.nerve+' nerve',c.muscle+' contraction',c.movement]
-    if(detail)steps.splice(2,0,'Dorsal root ganglion · sensory cell body')
     return steps
   }
   function grade(expected,picks,ordered){

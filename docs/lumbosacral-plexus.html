@@ -52,6 +52,7 @@ if(['lumbar','sacral','combined','cards'].includes(new URLSearchParams(location.
     <a data-track="detail" href="?track=detail">Anatomy goal</a>
   </nav>
   <p id="intro">12 movements · 12 muscles · 6 sensory views · 3 named tests · 2 reflexes</p>
+  <p><a id="clinical" href="clinical-reflexes.html?group=skin">Clinical reflexes → Superficial, sacral and pathological signs</a></p>
   <input type="search" aria-label="Search games" placeholder="Search games">
   <p id="empty" hidden>No matching games.</p>
   <section aria-label="Games" aria-live="polite">
@@ -116,6 +117,7 @@ if(['lumbar','sacral','combined','cards'].includes(new URLSearchParams(location.
 (()=>{
   const detail=new URLSearchParams(location.search).get('track')==='detail'
   const track=detail?'detail':'essentials'
+  document.getElementById('clinical').href+='&track='+track
   if(detail)document.getElementById('review').href+='&detail'
   const list=document.querySelector('section')
   const search=document.querySelector('input')

@@ -174,3 +174,19 @@ The docs directory is the static site. Keep relative paths so it can run under a
 5. Optional review cards generated locally from repeated errors. Preserve the current deck in the meantime.
 
 The graph describes the standard teaching model and selected branches. It has not undergone independent clinical review.
+
+## Clinical reflexes
+
+The [shared module](docs/clinical-reflexes.html) reuses the seven limb tendon
+plates and adds three stretch reflexes, six superficial/sacral arcs and seven
+clinical signs. Amber rings mark contact on original schematic diagrams.
+The [tendon review](https://pmc.ncbi.nlm.nih.gov/articles/PMC8075597/) and
+[medial hamstring study](https://pmc.ncbi.nlm.nih.gov/articles/PMC6123850/)
+inform the extra tendon examples. L5 is a bedside emphasis. Abdominal
+segment boundaries overlap; T7–T9 and T10–T12 are teaching groups.
+[Cremasteric afferents](https://www.ncbi.nlm.nih.gov/books/NBK606133/)
+are grouped, and [sacral pathways](https://pmc.ncbi.nlm.nih.gov/articles/PMC6946808/)
+represent specified stimuli rather than every variant. The adult flexor
+plantar arc is separate from [five methods of eliciting an extensor response](https://www.ncbi.nlm.nih.gov/books/NBK397/).
+[Clinical signs](https://www.aafp.org/afp/2020/1215/p740) are contextual findings,
+not standalone diagnoses. Clinical and illustration review pending.

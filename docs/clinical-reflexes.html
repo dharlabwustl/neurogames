@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clinical reflexes · NeuroUnbox</title>
+<link rel="stylesheet" href="sensory-map.css">
+<style>
+nav a{padding:7px 10px;text-decoration:none;border:1px solid #365570;border-radius:9px}
+[aria-current]{background:#86ead4;color:#081522}
+article{display:grid;grid-template-columns:1fr 1.15fr;gap:18px;margin:15px 0}
+aside,section{padding:18px;background:#102539;border-radius:16px;min-width:0;align-self:start}
+h2,h3{margin:6px 0}small,dt{color:#86ead4;font-weight:bold}dd{margin:3px 0 12px}
+img,figure svg{display:block;width:100%;border-radius:12px}
+#answers,#topics,#variants{display:flex;gap:6px;flex-wrap:wrap}
+#answers button,#topics button,#variants button{font-size:14px;text-align:left}
+#topics{max-height:180px;overflow:auto}
+#answers button:disabled{opacity:.52}
+input[type=search]{max-width:100%;width:100%;padding:10px;background:#081522;color:white;border:1px solid #365570;border-radius:9px;font:inherit;margin:8px 0}
+summary{padding:8px 0}#pick{white-space:pre-line;color:#b4e6ee}#actions{margin-top:16px}
+@media(max-width:700px){article{display:block}aside,section{padding:12px;margin:10px 0}figure svg,img{max-height:205px;object-fit:contain}}
+</style>
+<main>
+<a href="index.html">← NeuroUnbox</a> · <a id="arm" href="brachial-plexus.html">Brachial plexus</a> · <a id="leg" href="lumbosacral-plexus.html">Lumbosacral plexus</a>
+<h1>Clinical reflexes</h1>
+<nav id="goals" aria-label="Goal"></nav>
+<nav id="games" aria-label="Activity"></nav>
+<nav id="groups" aria-label="Category"></nav>
+<nav id="modes" aria-label="Mode"></nav>
+<details id="chooser"><summary>Find a reflex or sign</summary>
+<input type="search" id="search" aria-label="Search reflexes" placeholder="Search names or techniques">
+<div id="topics"></div></details>
+<article>
+<aside><small id="count"></small><h2 tabindex="-1"></h2><figure id="figure"></figure><p id="stimulus"></p><div id="variants"></div></aside>
+<section><small id="type"></small><h3></h3><div id="description"></div>
+<div id="pick"></div><div id="answers"></div><div id="feedback" role="status"></div><div id="actions"></div></section>
+</article>
+<footer>Adult examination teaching model · Independent clinical review pending. Findings require clinical context. Intimate examinations require consent, privacy and appropriate clinical supervision.
+<details><summary>Conventions and references</summary>
+Neurology uses key bedside levels where available. Anatomy includes wider ranges and sensory ganglia. The abdominal ranges are one teaching convention. Peripheral labels group overlapping branches. Pathways simplify spinal circuitry; abnormal signs are not graded as isolated root lesions.
+<a href="https://www.merckmanuals.com/professional/neurologic-disorders/neurologic-examination/how-to-assess-reflexes">Merck</a> ·
+<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8075597/">Tendon reflexes</a> ·
+<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6123850/">Hamstring</a> ·
+<a href="https://www.ncbi.nlm.nih.gov/books/NBK606133/">Genitofemoral nerve</a> ·
+<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6946808/">Sacral examination</a> ·
+<a href="https://www.ncbi.nlm.nih.gov/books/NBK397/">Plantar techniques</a> ·
+<a href="https://www.aafp.org/afp/2020/1215/p740">Cervical myelopathy</a>
+</details></footer>
+</main>
+<script src="reflex-arc.js"></script>
+<script src="clinical-model.js"></script>
+<script src="clinical-plates.js"></script>
+<script src="clinical-game.js"></script>
+<script src="mobile.js"></script>
+</html>

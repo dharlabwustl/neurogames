@@ -22,7 +22,8 @@ const deck=ReflexArc.deck(detail,lower)
 const rounds=(atlas||mode==='learn'?deck:shuffle(deck)).map(c=>{
   const expected=ordered?ReflexArc.pathway(c,detail):game==='nerve'?[c.nerve]:c.roots
   const other=deck.find(x=>x.nerve!==c.nerve)
-  const pool=ordered?[...expected,'Motor axon · '+other.nerve+' nerve','Ia afferent · '+other.nerve+' nerve',other.movement]:
+  const pool=ordered?[...expected,...ReflexArc.pathway(other,detail).slice(0,2),
+    'Motor axon · '+other.nerve+' nerve','Ia afferent · '+other.nerve+' nerve',other.movement]:
     lower?(game==='nerve'?['Femoral','Obturator','Tibial','Common fibular','Superior gluteal']:['L2','L3','L4','L5','S1','S2']):
     game==='nerve'?['Axillary','Median','Ulnar','Radial','Musculocutaneous']:['C5','C6','C7','C8','T1']
   return {c,expected,bank:shuffle(pool),picks:[],done:false}
@@ -40,6 +41,10 @@ function link(id,title,g,m,active){
   $(id).append(a)
 }
 for(const [g,title] of Object.entries(titles))link('games',title,g,mode,g===game)
+const clinical=document.createElement('a')
+clinical.href='clinical-reflexes.html?group=skin&track='+track+'&mode='+mode
+clinical.textContent='Clinical reflexes & signs →'
+$('games').append(clinical)
 if(!atlas)for(const m of ['learn','practice','challenge'])link('modes',m[0].toUpperCase()+m.slice(1),game,m,m===mode)
 function button(id,text,action,on=false){
   const b=document.createElement('button')
@@ -81,7 +86,7 @@ function render(){
       location.href=page+'?game='+nextGame+'&track='+track+'&mode='+mode
     })
   }
-  $('info').textContent=ordered?'Build the arc from stretch to movement. Select each step in order.':
+  $('info').textContent=ordered?'Start with the tap site, then choose the muscle whose spindles stretch. Continue to the movement.':
     game==='nerve'?'Which peripheral nerve carries both limbs of this reflex?':
     detail?'Select all levels in the anatomical reflex range.':'Select the key bedside level or levels.'
   if(mode==='learn')$('info').textContent+=' '+c.tap

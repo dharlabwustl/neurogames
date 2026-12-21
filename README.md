@@ -1,6 +1,6 @@
 
 # NeuroUnbox
-https://dharlabwustl.github.io/neurogames/ 
+[https://dharlabwustl.github.io/neurogames/](https://dharlabwustl.github.io/neurogames/)
 An interactive neuroanatomy workbook for residents. Start with the brachial plexus. The learner reconstructs the graph from memory, checks a prediction, then revises errors.
 
 ## Run locally

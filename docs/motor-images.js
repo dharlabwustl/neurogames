@@ -48,7 +48,6 @@ function movementImage(id, cues) {
     ulnarShift:['Palm down, right hand. Tilt the wrist toward the little finger.',wrist(0),wrist(25)],
     pip:['Side view: bend the middle finger joint toward the palm.',finger('M110 89H179',110),finger('M110 89L122 155',110)],
     dip:['Side view: bend the fingertip at the last joint.',finger('M147 89H179',147),finger('M147 89L155 120',147)],
-    knuckle:['Side view: straighten the finger at the knuckle.',finger(bent,65),finger(straight,65)],
     curl:['Bend at the knuckle while keeping the two finger joints straight.',finger(straight,65),finger(bent,65)],
     thumbTip:['Bend the tip of the thumb at its end joint.',finger('M107 89H155',107,true),finger(thumbBent,107,true)],
     thumbOpen:['Straighten the end joint of the thumb.',finger(thumbBent,107,true),finger('M107 89H155',107,true)],

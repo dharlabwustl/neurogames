@@ -1,4 +1,5 @@
 const cues = {
+  "knuckle": "Palm down, fingers pointing down from the large knuckles. Keep the wrist still and straighten the fingers at the knuckles until they line up with the back of the hand.",
   "shoulder": "Front view. Start with arms by your sides. Lift both straight arms out sideways to shoulder height to form a T.",
   "forward": "Side view facing right. Start with arm down by your side. Raise the straight arm directly forward to shoulder height.",
   "back": "Side view facing right. Start arm down by your side. Move the straight arm behind the body about 35 degrees without leaning.",

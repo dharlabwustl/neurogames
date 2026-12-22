@@ -1,6 +1,6 @@
 // Only cache the workbook's public static files. Query parameters select games client-side.
 const prefix = 'neurounbox:' + self.registration.scope + ':'
-const cacheName = prefix + 'v48'
+const cacheName = prefix + 'v49'
 const files = [
   'ls-cards.html',
   ...[
@@ -84,7 +84,7 @@ const files = [
     'flexor-digiti-minimi-brevis.webp',
     'palmaris-brevis.webp',
   ].map(file=>'muscles/'+file),
-  ...'shoulder forward back elbow straighten spread close wrist flex prone supine'.split(' ').map(id=>'movements/'+id+'.webp'),
+  ...'shoulder forward back elbow straighten spread close wrist flex prone supine knuckle'.split(' ').map(id=>'movements/'+id+'.webp'),
   'index.html','brachial-plexus.html','lumbosacral-plexus.html','anatomy.html',
   'game.html','trace.html','core.html','cards.html','practice.html','tiles.html',
   'anatomy.js','trace.js','trace-model.js','plexus-model.js','ls-model.js',

@@ -8,11 +8,28 @@ import arc from '../docs/reflex-arc.js'
 import model from '../docs/ls-model.js'
 import lower from '../docs/ls-rounds.js'
 
-test('lower menu exposes fourteen distinct activities, not regional duplicates',()=>{
+test('lower menu exposes fourteen activities and illustrated flashcards',()=>{
   const section=readFileSync('docs/lumbosacral-plexus.html','utf8').split('<section')[1].split('</section>')[0]
   const urls=[...section.matchAll(/href="([^"]+)"/g)].map(m=>m[1])
-  assert.equal(new Set(urls).size,14)
+  assert.equal(new Set(urls).size,15)
+  assert.ok(urls.some(url=>url.startsWith('ls-cards.html?')))
   for(const path of urls)assert.ok(existsSync('docs/'+path.split('?')[0]))
+})
+test('movement cards match each goal and distinguish movement roots from nerve ranges',()=>{
+  for(const detail of [false,true]){
+    const cards=study.motor('cards',detail)
+    const direct=study.motor('actionRoot',detail)
+    const sequential=study.motor('integrated',detail)
+    assert.equal(cards.length,detail?20:17)
+    cards.forEach((card,i)=>{
+      assert.equal(card.id,direct[i].name)
+      assert.ok(plates.movementImage(card.id))
+      assert.deepEqual(card.muscles,sequential[i].steps[0].answers)
+      assert.deepEqual(card.nerves,[...new Set(card.muscles.map(m=>study.muscles[m][0]))])
+      assert.deepEqual(card.roots,direct[i].steps[0].answers)
+    })
+    assert.deepEqual(cards.find(c=>c.id==='Hip flexion').roots,['L1','L2'])
+  }
 })
 test('lower movement illustrations cover both drills and are cached offline',()=>{
   const worker=readFileSync('docs/offline.js','utf8')

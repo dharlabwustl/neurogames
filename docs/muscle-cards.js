@@ -37,17 +37,16 @@ function muscleDeck(muscles,saved={}){
     snapshot:()=>({order,current,marks,review})}
 }
 
-function startMuscleCards(){
+function startImageCards(cards,key,showCard){
   const get=id=>document.getElementById(id)
-  const key='neuro.muscleCards.v1'
   let saved,turned=false
   try{saved=JSON.parse(localStorage.getItem(key))}catch{}
-  const deck=muscleDeck(Motor.muscles,saved)
+  const deck=muscleDeck(cards,saved)
   const card=get('card')
   function render(){
     const state=deck.snapshot()
     const ids=deck.list()
-    const muscle=deck.card()
+    const item=deck.card()
     const known=Object.values(state.marks).filter(v=>v==='known').length
     const missed=deck.missed().length
     get('position').textContent=(state.review?'Missed ':'Card ')+(ids.indexOf(state.current)+1)+' / '+ids.length
@@ -59,7 +58,8 @@ function startMuscleCards(){
     get('again').disabled=get('known').disabled=!turned
     card.classList.toggle('turned',turned)
     card.classList.remove('unavailable')
-    if(turned)card.textContent=muscle.name
+    if(showCard)showCard(card,item,turned)
+    else if(turned)card.textContent=item.name
     else{
       const img=new Image()
       img.alt='Which muscle is highlighted in red?'
@@ -68,7 +68,7 @@ function startMuscleCards(){
         card.classList.add('unavailable')
         card.textContent='Picture unavailable. Check the connection and tap to retry.'
       }
-      img.src=muscle.image
+      img.src=item.image
       card.replaceChildren(img)
     }
     try{
@@ -101,4 +101,4 @@ function startMuscleCards(){
   render()
 }
 if(typeof module!=='undefined')module.exports=muscleDeck
-else startMuscleCards()
+else if(typeof Motor!=='undefined')startImageCards(Motor.muscles,'neuro.muscleCards.v1')

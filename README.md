@@ -78,6 +78,8 @@ Root sets follow the terminal conventions above and [Kenhub's plexus anatomy](ht
 
 ## Lumbosacral anatomy games
 
+[Movement flashcards](docs/ls-cards.html) show the movement and its illustration on the front. Choose selected muscles, distinct nerve supplies (including direct branches), or main clinical movement roots on the back. The decks reuse the study tables below, not whole-nerve root ranges. Each deck saves its place and ratings separately by goal in this browser.
+
 Both movement drills use [two-panel illustrations](docs/ls-images/movements/) for all 20 topics, including trunk lateral flexion. Read left to right, from start to finish. The [prompts](motor-drafts/lower-movements.jsonl) use GPT Image 2 via the image CLI (medium, 1024×1024 WebP). The poses illustrate direction, not measured ranges. Independent clinical review is pending.
 
 The [lumbosacral menu](docs/lumbosacral-plexus.html) replaces the regional lists with the same twelve games and two atlases as the upper limb. Construction retains the three regions and both previous flashcard progress keys. Old mode URLs redirect to the builder. Rounds are local to the page; completion is recorded separately per goal, activity and mode.

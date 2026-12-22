@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Movement flashcards · NeuroUnbox</title>
+<link rel="stylesheet" href="connections.css">
+<style>
+body{max-width:740px;padding-block:16px}
+h1{font-size:clamp(28px,5vw,42px);margin:8px 0}
+#decks a{flex:1;text-align:center}
+#decks [aria-current]{background:#83ecd2;color:#081522;font-weight:600}
+#card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;width:100%;min-height:clamp(270px,48dvh,510px);padding:14px}
+#card strong{font:clamp(24px,4vw,34px) Georgia}
+#card img{width:100%;height:clamp(180px,35dvh,410px);object-fit:contain;background:white;border-radius:8px}
+#card span{line-height:1.6;font-size:clamp(17px,3vw,22px);text-wrap:balance}
+#card.turned{border-color:#83ecd2}
+#hint{text-align:center;color:#bad0e4;font-size:14px;margin:6px}
+#actions{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+#again{color:#ffd081}#known{color:#83ecd2}
+button,.button{min-height:44px}
+@media(max-width:500px){button,.button{padding:8px 4px;font-size:14px}nav,.bar{gap:5px}}
+</style>
+<main>
+<a id="home" href="lumbosacral-plexus.html">← Lumbosacral plexus</a>
+<h1>Movement flashcards</h1>
+<nav id="decks" aria-label="Answer deck">
+  <a class="button" data-deck="muscles" href="?deck=muscles">Muscles</a>
+  <a class="button" data-deck="nerves" href="?deck=nerves">Nerves</a>
+  <a class="button" data-deck="roots" href="?deck=roots">Roots</a>
+</nav>
+<nav class="bar"><span id="position"></span><button id="shuffle">Shuffle</button><button id="review">Review missed</button></nav>
+<button id="card" aria-live="polite" aria-describedby="hint"></button>
+<p id="hint">Tap the card or press Space to flip</p>
+<nav id="actions" aria-label="Review controls">
+  <button id="prev">← Prev</button><button id="again">↓ Again</button>
+  <button id="known">↑ Got it</button><button id="next">Next →</button>
+</nav>
+<div class="bar"><span id="score" role="status"></span><small id="save"></small></div>
+<progress id="meter" aria-label="Cards marked Got it" style="width:100%"></progress>
+<p class="note">Selected teaching associations only. Roots are the main clinical levels for the movement, not the full supply of each nerve. Illustrations and content await clinical review.</p>
+</main>
+<script src="ls-study-model.js"></script>
+<script src="ls-plates.js"></script>
+<script src="muscle-cards.js"></script>
+<script>
+const params=new URLSearchParams(location.search)
+const detail=params.get('track')==='detail'
+const track=detail?'detail':'essentials'
+const labels={muscles:'Selected muscles',nerves:'Supplying nerves and branches',roots:'Main movement roots'}
+const deck=Object.hasOwn(labels,params.get('deck'))?params.get('deck'):'muscles'
+const home=document.getElementById('home')
+home.href+='?track='+track
+home.textContent+=' · '+(detail?'Anatomy':'Neurology')
+for(const link of document.querySelectorAll('[data-deck]')){
+  link.href+='&track='+track
+  if(link.dataset.deck===deck)link.setAttribute('aria-current','page')
+}
+function showMovement(card,item,turned){
+  const title=document.createElement('strong')
+  title.textContent=item.id
+  const label=document.createElement('small')
+  label.textContent=labels[deck]+(turned?'':'?')
+  card.replaceChildren(title)
+  if(turned){
+    const answer=document.createElement('span')
+    answer.textContent=item[deck].join(' · ')
+    card.append(label,answer)
+  }else{
+    const plate=LowerPlates.movementImage(item.id)
+    const img=new Image()
+    img.alt='Start to finish: '+plate.cue
+    img.onerror=()=>img.replaceWith(plate.cue)
+    img.src=plate.src
+    card.append(img,label)
+  }
+}
+startImageCards(LowerStudy.motor('cards',detail),'neuro.lowerCards.v1.'+track+'.'+deck,showMovement)
+</script>
+</html>

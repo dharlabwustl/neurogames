@@ -123,6 +123,10 @@ const LowerStudy=(()=>{
     const nerve=m=>muscles[m][0]
     const levels=(title,value)=>step(title,value.split(' '),roots)
     const clinical=row=>levels('Main movement levels',row[1])
+    if(drill==='cards')return movements.map(row=>{
+      const group=selected(row)
+      return {id:row[0],muscles:group,nerves:unique(group.map(nerve)),roots:clinical(row).answers}
+    })
     const nerveStep=group=>step('Supply · '+group.join(', '),group.map(nerve),Object.keys(supplies))
     if(drill==='tests')return tests.slice(0,detail?4:3).map(([image,name,action,group,hint])=>{
       const row=actions.find(a=>a[0]===action)

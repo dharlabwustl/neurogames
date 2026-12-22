@@ -56,6 +56,23 @@ function go(i){
   render()
   document.querySelector('h2').focus()
 }
+function moveStep(delta){
+  const r=rounds[index]
+  if(delta<0){
+    if(r.pos>0)r.pos--
+    else if(index>0){
+      index--
+      rounds[index].pos=Math.max(0,rounds[index].steps.length-1)
+    }else return
+  }else if(r.pos<r.steps.length-1)r.pos++
+  else if(index<rounds.length-1){
+    index++
+    rounds[index].pos=0
+  }else if(r.pos<r.steps.length)r.pos++
+  else return
+  render()
+  document.querySelector('h3').focus()
+}
 function check(r,s){
   const missing=s.answers.filter(a=>!s.picks.has(a))
   const extra=[...s.picks].filter(a=>!s.answers.includes(a))
@@ -114,7 +131,11 @@ function render(){
       update()
     })
     update()
+    const back=button('actions','← Back',()=>moveStep(-1))
+    back.disabled=index===0&&r.pos===0
     button('actions','Check',()=>check(r,s)).className='primary'
+    const next=button('actions','Next step →',()=>moveStep(1))
+    next.disabled=index===rounds.length-1&&r.pos===r.steps.length
     if(mode!=='challenge')button('actions','Show answer',()=>{$('feedback').textContent=s.answers.join(' · ')})
   }
   button('actions','Next topic →',()=>{

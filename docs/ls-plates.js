@@ -84,7 +84,7 @@ const LowerPlates=(()=>{
     'Hip external rotation':'Front view seated on a high bench, knees apart and bent at right angles. Start with vertical shins. Keep knees fixed and swing both feet inward toward each other, rotating thighs outward.',
     'Knee extension':'Right-facing profile seated on bench. Start with knee bent and shin vertical. Straighten the near knee until the leg is horizontal. Thigh stays still.',
     'Knee flexion':'Right-facing profile standing upright. Start with both legs straight, then bend the near knee to lift the heel backward, keeping thighs vertical.',
-    'Ankle dorsiflexion':'Side view, shin upright. Start foot level, then pull the whole forefoot upward toward the shin, heel fixed.',
+    'Ankle dorsiflexion':'Start with the foot flat. Keep the heel down and lift the forefoot toward the shin at the ankle, not just the toes.',
     'Ankle plantarflexion':'Side view, shin upright and foot suspended. Start foot level, then point the whole foot downward at the ankle.',
     'Foot inversion':'Front view of both suspended feet, shins vertical. Start level, then lift both inner edges, turning the soles toward each other.',
     'Foot eversion':'Front view of both suspended feet, shins vertical. Start level, then lift both outer edges, turning the soles away from each other.',

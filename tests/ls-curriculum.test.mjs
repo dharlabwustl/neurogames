@@ -14,6 +14,20 @@ test('lower menu exposes fourteen distinct activities, not regional duplicates',
   assert.equal(new Set(urls).size,14)
   for(const path of urls)assert.ok(existsSync('docs/'+path.split('?')[0]))
 })
+test('lower movement illustrations cover both drills and are cached offline',()=>{
+  const worker=readFileSync('docs/offline.js','utf8')
+  for(const detail of [false,true]){
+    for(const drill of ['integrated','actionRoot']){
+      const paths=study.motor(drill,detail).map(({name})=>{
+        const {src,cue}=plates.movementImage(name)
+        assert.ok(cue && existsSync('docs/'+src),name)
+        assert.ok(worker.includes(src.split('/').pop()),src)
+        return src
+      })
+      assert.equal(new Set(paths).size,detail?20:17)
+    }
+  }
+})
 for(const detail of [false,true]){
   test('lower study banks, pathways and plates · detail='+detail,()=>{
     const anatomy=lower('combined',model)

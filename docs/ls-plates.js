@@ -74,6 +74,32 @@ const LowerPlates=(()=>{
       '<path d="M134 141Q150 152 171 141M135 262H165M136 294V304M146 294V304M157 294V304M166 293V304" fill="none" stroke="#86b4cf"/>'+
       '<path d="'+d+'" fill="#86ead4" stroke="#c1ffeb" stroke-width=".7"/></svg><small>'+view+' · schematic region</small>'
   }
+  const cues={
+    'Trunk lateral flexion':'Front view, hips fixed. Stand upright, then bend the trunk sideways without twisting.',
+    'Hip flexion':'Right-facing profile. Stand tall, then lift the near knee forward until the thigh is horizontal and the shin hangs vertically. Keep the other foot planted.',
+    'Hip extension':'Right-facing profile. Stand tall, then move the straight near leg slightly behind the body without leaning forward.',
+    'Hip abduction':'Front view. Stand with feet together, then lift one straight leg out to the side, toes forward, pelvis level.',
+    'Hip adduction':'Front view. Start with one straight leg lifted out to the side, then bring it back beside the standing leg. Toes forward.',
+    'Hip internal rotation':'Front view seated on a high bench, knees bent at right angles. Start with shins vertical. Keep knees fixed and swing both feet apart, rotating thighs inward.',
+    'Hip external rotation':'Front view seated on a high bench, knees apart and bent at right angles. Start with vertical shins. Keep knees fixed and swing both feet inward toward each other, rotating thighs outward.',
+    'Knee extension':'Right-facing profile seated on bench. Start with knee bent and shin vertical. Straighten the near knee until the leg is horizontal. Thigh stays still.',
+    'Knee flexion':'Right-facing profile standing upright. Start with both legs straight, then bend the near knee to lift the heel backward, keeping thighs vertical.',
+    'Ankle dorsiflexion':'Side view, shin upright. Start foot level, then pull the whole forefoot upward toward the shin, heel fixed.',
+    'Ankle plantarflexion':'Side view, shin upright and foot suspended. Start foot level, then point the whole foot downward at the ankle.',
+    'Foot inversion':'Front view of both suspended feet, shins vertical. Start level, then lift both inner edges, turning the soles toward each other.',
+    'Foot eversion':'Front view of both suspended feet, shins vertical. Start level, then lift both outer edges, turning the soles away from each other.',
+    'Great toe extension':'Medial side view. Start toes level, then lift only the big toe upward. Keep the smaller toes flat.',
+    'Great toe flexion':'Medial side view with toes over a ledge. Start toes level, then curl only the big toe down. Keep smaller toes level.',
+    'Lesser toe extension':'Outer side view slightly from above. Start toes level, then raise the four smaller toes while the big toe stays down.',
+    'Lesser toe flexion':'Outer side view slightly from above. Start toes straight, then curl the four smaller toes underneath while keeping the big toe straight.',
+    'Great toe abduction':'Overhead right foot, toes pointing up the page. Start toes together, then move only the big toe left away from the second toe.',
+    'Toe spreading':'Overhead right foot, toes pointing up the page. Start toes together, then fan the smaller toes apart, opening gaps between them.',
+    'Toe adduction':'Overhead right foot, toes pointing up the page. Start smaller toes spread apart, then bring toes three through five together toward the second toe.',
+  }
+  function movementImage(name){
+    if(!Object.hasOwn(cues,name))return null
+    return {src:'ls-images/movements/'+name.toLowerCase().replaceAll(' ','-')+'.webp',cue:cues[name]}
+  }
   function movement(name){
     if(name==='Trunk lateral flexion')return trunk(true)
     const hip=name.startsWith('Hip'),knee=name.startsWith('Knee')
@@ -117,6 +143,6 @@ const LowerPlates=(()=>{
       '<g stroke-linecap="round" fill="none"><g stroke="#95b5cc">'+base+'</g><g stroke="#86ead4" opacity=".82">'+active+'</g>'+
       '<path d="'+arrow+'" marker-end="url(#move)" stroke="#ffd384" stroke-width="4"/></g></svg>'
   }
-  return {muscle,movement,regions}
+  return {muscle,movement,movementImage,regions}
 })()
 if(typeof module!=='undefined')module.exports=LowerPlates

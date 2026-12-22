@@ -97,8 +97,25 @@ function render(){
   document.querySelector('h2').textContent=r.name
   $('hint').textContent=r.hint
   if(!s&&r.note)$('feedback').textContent=r.note
-  $('diagram').innerHTML=drill==='muscleRoot'?LowerPlates.muscle(r.name):
-    ['integrated','actionRoot'].includes(drill)?LowerPlates.movement(r.name):''
+  const diagram=$('diagram')
+  diagram.innerHTML=drill==='muscleRoot'?LowerPlates.muscle(r.name):''
+  if(['integrated','actionRoot'].includes(drill)){
+    const plate=LowerPlates.movementImage(r.name)
+    if(plate){
+      const img=new Image()
+      img.alt=r.name+' · Start on left, finish on right'
+      img.onerror=()=>{
+        if(img.parentNode!==diagram)return
+        diagram.innerHTML=LowerPlates.movement(r.name)
+        diagram.append(caption)
+      }
+      img.src=plate.src
+      diagram.append(img)
+      const caption=document.createElement('small')
+      caption.textContent=plate.cue
+      diagram.append(caption)
+    }else diagram.innerHTML=LowerPlates.movement(r.name)
+  }
   $('plate').hidden=!r.image
   if(r.image){
     $('plate').src='ls-images/'+r.image+'.png'

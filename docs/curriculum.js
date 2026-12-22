@@ -1,6 +1,7 @@
 // One destination per task. The goal changes coverage, not the navigation.
 function goalGames(detail){
   return [
+    ['Movement flashcards','ls-cards.html?region=brachial','Recall selected muscles, nerves or contributing roots.'],
     ['Plexus construction',detail?'game.html':'core.html',
       'Place '+(detail?33:22)+' structures on a blank board and draw their connections.'],
     ['Movement → Roots · Sequential','motor.html?drill=integrated',

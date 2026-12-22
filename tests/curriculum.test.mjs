@@ -72,9 +72,21 @@ import named from '../docs/named-tests.js'
 import {existsSync} from 'node:fs'
 
 for(const detail of [false,true]){
-  test('Fourteen distinct goal destinations, detail='+detail,()=>{
+  test('Brachial movement decks follow direct drills, detail='+detail,()=>{
+    const cards=motor.movementCards(!detail)
+    assert.equal(new Set(cards.map(c=>c.id)).size,detail?35:10)
+    for(const [field,kind] of Object.entries({muscles:'actionMuscle',nerves:'actionNerve',roots:'actionRoot'})){
+      const answers=motor.curriculum(kind,!detail).expected
+      for(const card of cards){
+        assert.ok(card.name && card[field].length && card[field].every(Boolean))
+        const expected=answers.get(card.id).map(id=>field==='roots'?id.toUpperCase():motor.labels[id])
+        assert.deepEqual(new Set(card[field]),new Set(expected))
+      }
+    }
+  })
+  test('Distinct goal destinations including flashcards, detail='+detail,()=>{
     const paths=goalGames(detail).map(([,path])=>path)
-    assert.deepEqual(paths,[detail?'game.html':'core.html','motor.html?drill=integrated',
+    assert.deepEqual(paths,['ls-cards.html?region=brachial',detail?'game.html':'core.html','motor.html?drill=integrated',
       'motor.html?drill=actionRoot','motor.html?drill=muscleRoot','trace.html','named-tests.html',
       'sensory.html?map=explore','sensory.html?map=nerve','sensory.html?map=root','sensory.html?map=localise',
       'reflexes.html?game=atlas','reflexes.html?game=roots','reflexes.html?game=nerve','reflexes.html?game=path'])
@@ -101,7 +113,7 @@ for(const detail of [false,true]){
 }
 
 import {readFileSync} from 'node:fs'
-test('Menu contains fourteen real links before scripts run and cannot load the stale goal renderer',()=>{
+test('Menu contains all goal links before scripts run and cannot load the stale goal renderer',()=>{
   const html=readFileSync('docs/brachial-plexus.html','utf8')
   assert.doesNotMatch(html,/src="curriculum\.js/)
   assert.equal((html.match(/<a data-track=/g)||[]).length,2)

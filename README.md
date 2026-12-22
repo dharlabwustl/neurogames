@@ -15,6 +15,8 @@ On HTTPS or localhost the service worker caches the workbook after a successful 
 
 ## Upper-limb goals
 
+[Brachial movement flashcards](docs/ls-cards.html?region=brachial) pair each movement name and visual with selected muscles, supplying nerves or contributing roots. The three decks follow the direct drills (10 Neurology or 35 Anatomy movements). Ratings and position are saved separately by region, goal and deck.
+
 The [brachial menu](docs/brachial-plexus.html) has twelve games and two atlases per goal:
 blank construction, sequential movement → muscle → nerve → roots, direct
 movement → roots, direct muscle → roots, sequential plexus tracing,

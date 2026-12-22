@@ -12,6 +12,7 @@ h1{font-size:clamp(28px,5vw,42px);margin:8px 0}
 #card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;width:100%;min-height:clamp(270px,48dvh,510px);padding:14px}
 #card strong{font:clamp(24px,4vw,34px) Georgia}
 #card img{width:100%;height:clamp(180px,35dvh,410px);object-fit:contain;background:white;border-radius:8px}
+#card svg{width:100%;max-height:35dvh}
 #card span{line-height:1.6;font-size:clamp(17px,3vw,22px);text-wrap:balance}
 #card.turned{border-color:#83ecd2}
 #hint{text-align:center;color:#bad0e4;font-size:14px;margin:6px}
@@ -42,22 +43,34 @@ button,.button{min-height:44px}
 <script src="ls-study-model.js"></script>
 <script src="ls-plates.js"></script>
 <script src="muscle-cards.js"></script>
+<script src="plexus-model.js"></script>
+<script src="motor-model.js"></script>
+<script src="motor-cues.js"></script>
+<script src="motor-images.js"></script>
 <script>
 const params=new URLSearchParams(location.search)
+const upper=params.get('region')==='brachial'
 const detail=params.get('track')==='detail'
 const track=detail?'detail':'essentials'
 const labels={muscles:'Selected muscles',nerves:'Supplying nerves and branches',roots:'Main movement roots'}
 const deck=Object.hasOwn(labels,params.get('deck'))?params.get('deck'):'muscles'
 const home=document.getElementById('home')
+if(upper){
+  home.href='brachial-plexus.html'
+  home.textContent='← Brachial plexus'
+  labels.roots='Contributing roots'
+  document.querySelector('.note').textContent='Roots combine the contributions of the selected muscles, not the full supply of each nerve. Teaching associations and illustrations await clinical review.'
+}
 home.href+='?track='+track
 home.textContent+=' · '+(detail?'Anatomy':'Neurology')
 for(const link of document.querySelectorAll('[data-deck]')){
   link.href+='&track='+track
+  if(upper)link.href+='&region=brachial'
   if(link.dataset.deck===deck)link.setAttribute('aria-current','page')
 }
 function showMovement(card,item,turned){
   const title=document.createElement('strong')
-  title.textContent=item.id
+  title.textContent=item.name||item.id
   const label=document.createElement('small')
   label.textContent=labels[deck]+(turned?'':'?')
   card.replaceChildren(title)
@@ -65,6 +78,12 @@ function showMovement(card,item,turned){
     const answer=document.createElement('span')
     answer.textContent=item[deck].join(' · ')
     card.append(label,answer)
+  }else if(upper){
+    const plate=movementImage(item.id,cues)
+    title.insertAdjacentHTML('afterend',plate.html)
+    const img=card.querySelector('img')
+    if(img)img.onerror=()=>img.replaceWith(plate.cue)
+    card.append(label)
   }else{
     const plate=LowerPlates.movementImage(item.id)
     const img=new Image()
@@ -74,6 +93,8 @@ function showMovement(card,item,turned){
     card.append(img,label)
   }
 }
-startImageCards(LowerStudy.motor('cards',detail),'neuro.lowerCards.v1.'+track+'.'+deck,showMovement)
+const cards=upper?Motor.movementCards(!detail):LowerStudy.motor('cards',detail)
+const key=upper?'neuro.upperCards.v1.':'neuro.lowerCards.v1.'
+startImageCards(cards,key+track+'.'+deck,showMovement)
 </script>
 </html>

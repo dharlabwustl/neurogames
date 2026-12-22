@@ -264,6 +264,17 @@ const Motor = (() => {
     })
     return {columns,expected}
   }
-  return {drills,curriculum,rootBoard,areas,actions,muscles,nerves,labels,paths,matches,chains,relations,levels,joints,examGroups,unbox,board}
+  function movementCards(essential){
+    const muscles=curriculum('actionMuscle',essential).expected
+    const nerves=curriculum('actionNerve',essential).expected
+    const roots=curriculum('actionRoot',essential).expected
+    return [...muscles.keys()].map(id=>({
+      id,name:actions[id],
+      muscles:muscles.get(id).map(m=>labels[m]),
+      nerves:nerves.get(id).map(n=>labels[n]),
+      roots:roots.get(id).map(root=>root.toUpperCase()).sort()
+    }))
+  }
+  return {movementCards,drills,curriculum,rootBoard,areas,actions,muscles,nerves,labels,paths,matches,chains,relations,levels,joints,examGroups,unbox,board}
 })()
 if (typeof module !== 'undefined') module.exports = Motor

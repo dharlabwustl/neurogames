@@ -230,10 +230,15 @@ Two interactive diagrams simplify the [central network](https://doi.org/10.1007/
 and medullary circuit. Intermediate relays, including trigeminal sensory relays,
 are omitted. Illustrations and labels await independent anatomy review.
 
-[Unbox a swallow](docs/swallowing.html?game=flow) is a single 11-box reveal
+[Unbox a swallow](docs/swallowing.html?game=flow) is the original 11-box anatomy reveal
 chart. The branches show selected functional influences and overlapping events,
 not a serial reflex arc. Oral sensory feedback begins before oral transit ends.
 The chart uses the swallowing references above and awaits clinical review.
+
+The swallowing chart also offers [Essentials](docs/swallowing.html?game=flow&view=essentials)
+and [Clinical localisation](docs/swallowing.html?game=flow&view=clinical).
+Clinical arrows group reasoning prompts, not obligatory sequences or diagnostic rules.
+See the swallowing sources above. Independent clinical review pending.
 
 ## Olfactory pathway
 

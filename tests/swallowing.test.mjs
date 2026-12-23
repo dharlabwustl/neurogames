@@ -63,9 +63,10 @@ test('illustration quadrants follow the meal and diagrams use distinct visible p
   }
 })
 
-import flow from '../docs/swallow-flow.js'
+import views from '../docs/swallow-flow.js'
 
 test('swallow flow joins sensory and descending inputs and separates parallel jobs',()=>{
+  const flow = views.anatomy.nodes
   const nodes = new Map(flow.map(node=>[node.id,node]))
   assert.equal(nodes.size,flow.length)
   for(const node of flow) {
@@ -74,4 +75,17 @@ test('swallow flow joins sensory and descending inputs and separates parallel jo
   }
   assert.deepEqual(flow.filter(n=>n.targets.includes('dorsal')).map(n=>n.id),['drive','sense'])
   assert.deepEqual(nodes.get('ventral').targets,['airway','push'])
+})
+
+test('swallow tabs expose three independent flowcharts with valid targets',()=>{
+  assert.deepEqual(Object.values(views).map(v=>v.label),['Essentials','Anatomy & physiology','Clinical localisation'])
+  assert.deepEqual(Object.values(views).map(v=>v.nodes.length),[7,11,11])
+  for(const {nodes} of Object.values(views)) {
+    const byId = new Map(nodes.map(n=>[n.id,n]))
+    assert.equal(byId.size,nodes.length)
+    for(const node of nodes) {
+      assert.ok(node.question.endsWith('?') && node.answer && node.title)
+      for(const id of node.targets) assert.ok(byId.get(id).row>node.row)
+    }
+  }
 })

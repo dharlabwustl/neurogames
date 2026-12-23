@@ -2,7 +2,7 @@ const {names,routes,decks,grade} = swallowing
 const app = document.querySelector('#app')
 const mode = new URLSearchParams(location.search).get('game')
 const activities = {
-  flow:['Unbox a swallow','Follow one bite from mouth to stomach. Open the flowchart one box at a time.'],
+  flow:['Unbox a swallow','Explore essentials, anatomy & physiology and clinical localisation one box at a time.'],
   atlas:['Study atlas','Search the circuit, phases, mechanisms and clinical patterns.'],
   trace:['Trace the swallow','Build a sequence from memory, from bolus transport to neural loops.'],
   circuit:[decks.circuit.title,'Match sensory inputs, motor outputs and medullary roles.'],

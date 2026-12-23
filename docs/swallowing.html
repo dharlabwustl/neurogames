@@ -26,6 +26,23 @@ article,section{margin:12px 0}
 nav{justify-content:space-between;border-top:1px solid #365570;padding-top:12px}
 nav button:disabled{opacity:.5;cursor:default}
 @media(max-width:600px){#menu,#choices{grid-template-columns:1fr}article,section{padding:13px}}
+#plates{justify-content:flex-start;border:0;padding:0}
+#illustration{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center}
+#illustration h2{margin-top:4px}
+#illustration svg,.phase-frame{width:100%;display:block;border-radius:12px}
+.phase-frame{aspect-ratio:1;overflow:hidden}
+.phase-frame img{display:block;width:200%;max-width:none}
+#phase-picks{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0}
+#phase-picks button{text-align:left;font-size:14px;padding:6px}
+#illustration g[role]{cursor:pointer;outline:none}
+#illustration rect{fill:#16364e;stroke:#57738a}
+#illustration text{fill:white;font:14px system-ui;text-anchor:middle}
+#illustration .near rect{stroke:#86ead4;stroke-width:2}
+#illustration .active rect,#illustration g:focus-visible rect{stroke:#ffd185;stroke-width:3;fill:#30435a}
+#illustration path.link{stroke:#7595ad;stroke-width:2;fill:none}
+#illustration path.direct{stroke:#ffd185;stroke-width:3}
+#illustration p{margin:9px 0}
+@media(max-width:700px){#illustration{grid-template-columns:1fr;gap:12px}#illustration svg,.phase-frame{max-width:400px;margin:auto}}
 </style>
 <main>
 <a href="index.html">← NeuroUnbox</a> <a id="home" href="swallowing.html"> / Swallowing</a>
@@ -43,5 +60,6 @@ nav button:disabled{opacity:.5;cursor:default}
 </details></footer>
 </main>
 <script src="swallow-model.js"></script>
+<script src="swallow-atlas.js"></script>
 <script src="swallowing.js"></script>
 </html>

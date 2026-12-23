@@ -222,3 +222,10 @@ Sources: [CPG](https://doi.org/10.1002/9781119599692.ch5),
 [stroke](https://pubmed.ncbi.nlm.nih.gov/33318164/),
 [Parkinson disease](https://doi.org/10.1007/s00455-022-10459-9)
 and [assessment](https://pubmed.ncbi.nlm.nih.gov/37579785/).
+
+The [illustrated atlas](docs/swallowing.html?game=atlas) uses an AI-generated
+[four-phase plate](docs/swallow-phases.png) to illustrate bolus location, not
+exact tissue geometry or timing. See [Matsuo and Palmer](https://pmc.ncbi.nlm.nih.gov/articles/PMC2597750/).
+Two interactive diagrams simplify the [central network](https://doi.org/10.1007/s00455-023-10613-x)
+and medullary circuit. Intermediate relays, including trigeminal sensory relays,
+are omitted. Illustrations and labels await independent anatomy review.

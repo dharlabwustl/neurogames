@@ -73,7 +73,8 @@ function atlas() {
   ]
   app.innerHTML = '<h2>Study atlas</h2><div>'+entries.map(([q,a,why])=>
     '<article><small>'+q+'</small><h2>'+a+'</h2>'+why+'</article>').join('')+'</div>'
-  searchable('Search e.g. larynx, stroke, FEES',app.lastElementChild)
+  const search = searchable("Search e.g. larynx, stroke, FEES",app.lastElementChild)
+  mountSwallowAtlas(search)
 }
 function play() {
   const trace = mode==='trace'

@@ -41,3 +41,24 @@ test('navigation skips freely but only finishes after all items are answered',()
   items.push({done:false})
   assert.equal(model.nextIndex(items,2),3)
 })
+
+import atlas from '../docs/swallow-atlas.js'
+import {readFileSync} from 'node:fs'
+
+test('illustration quadrants follow the meal and diagrams use distinct visible ports',()=>{
+  assert.deepEqual(atlas.phasePlates.map(p=>p[0]),routes.find(r=>r.id==='meal').path)
+  const png = readFileSync('docs/swallow-phases.png')
+  assert.equal(png.readUInt32BE(16),png.readUInt32BE(20))
+  assert.match(readFileSync('docs/offline.js','utf8'),/swallow-phases\.png/)
+  for(const {nodes,start,edges} of atlas.swallowMaps) {
+    assert.ok(nodes[start])
+    const ports = new Set()
+    for(const [from,to,path] of edges) {
+      assert.ok(nodes[from] && nodes[to])
+      const coords = path.match(/-?\d+/g)
+      ports.add(coords.slice(0,2).join())
+      ports.add(coords.slice(-2).join())
+    }
+    assert.equal(ports.size,edges.length*2)
+  }
+})

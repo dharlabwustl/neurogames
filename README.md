@@ -234,3 +234,19 @@ are omitted. Illustrations and labels await independent anatomy review.
 chart. The branches show selected functional influences and overlapping events,
 not a serial reflex arc. Oral sensory feedback begins before oral transit ends.
 The chart uses the swallowing references above and awaits clinical review.
+
+## Olfactory pathway
+
+[Essentials](docs/olfactory.html?view=essentials) condenses the pathway into seven boxes, separating the first bulb relay from later thalamic connections.
+
+[Unbox the smell of coffee](docs/olfactory.html) follows orthonasal and retronasal
+input, receptor transduction, CN I, bulb coding, centrifugal control, striae and
+cortical networks. [Clinical localisation](docs/olfactory.html?view=clinical)
+uses separate reasoning prompts, not deficits inferred from connectivity.
+The two-stria scheme simplifies overlapping projections; glomerular convergence
+is a mammalian teaching model. Test norms vary. Independent clinical review pending.
+Sources: [Benarroch](https://pubmed.ncbi.nlm.nih.gov/20855854/),
+[McLaren and Kawaja](https://doi.org/10.3233/JAD-231377),
+[odour perception](https://pmc.ncbi.nlm.nih.gov/articles/PMC3722866/),
+[assessment](https://pmc.ncbi.nlm.nih.gov/articles/PMC7909939/) and
+[neurodegeneration](https://doi.org/10.1007/s11882-018-0796-4).

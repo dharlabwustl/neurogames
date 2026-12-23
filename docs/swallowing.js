@@ -2,6 +2,7 @@ const {names,routes,decks,grade} = swallowing
 const app = document.querySelector('#app')
 const mode = new URLSearchParams(location.search).get('game')
 const activities = {
+  flow:['Unbox a swallow','Follow one bite from mouth to stomach. Open the flowchart one box at a time.'],
   rounds:['Unboxing flashcards','Think through 40 questions with an attending. Predict, explain the mechanism and apply it to a new finding.'],
   atlas:['Study atlas','Search the circuit, phases, mechanisms and clinical patterns.'],
   trace:['Trace the swallow','Build a sequence from memory, from bolus transport to neural loops.'],
@@ -63,7 +64,7 @@ function menu() {
     }
     const size = decks[id]?.cards.length || (id==='trace' ? routes.length : allCards.length)
     const count = Object.keys(read(id)).length
-    const progress = id==='atlas' ? 'REFERENCE' : count + ' / ' + size + (id==='review' ? ' known' : ' solved')
+    const progress = id==='flow' ? 'INTERACTIVE FLOWCHART' : id==='atlas' ? 'REFERENCE' : count + ' / ' + size + (id==='review' ? ' known' : ' solved')
     list.insertAdjacentHTML('beforeend','<a href="?game='+id+'"><small>'+progress+'</small><strong>'+title+'</strong><span>'+detail+'</span></a>')
   }
   searchable('Find a game or atlas',list)
@@ -217,6 +218,7 @@ function play() {
   start(pending.length ? pending : cards)
 }
 if(!Object.hasOwn(activities,mode)) menu()
+else if(mode==='flow') mountSwallowFlow(app)
 else if(mode==='rounds') unbox()
 else if(mode==='atlas') atlas()
 else play()

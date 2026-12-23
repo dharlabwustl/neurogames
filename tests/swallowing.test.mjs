@@ -84,3 +84,16 @@ test('teaching chapters have distinct recall, mechanism and transfer prompts',()
   }
   assert.equal(ids.size,40)
 })
+
+import flow from '../docs/swallow-flow.js'
+
+test('swallow flow joins sensory and descending inputs and separates parallel jobs',()=>{
+  const nodes = new Map(flow.map(node=>[node.id,node]))
+  assert.equal(nodes.size,flow.length)
+  for(const node of flow) {
+    assert.ok(node.question.endsWith('?') && node.title && node.answer)
+    for(const target of node.targets) assert.ok(nodes.get(target).row>node.row)
+  }
+  assert.deepEqual(flow.filter(n=>n.targets.includes('dorsal')).map(n=>n.id),['drive','sense'])
+  assert.deepEqual(nodes.get('ventral').targets,['airway','push'])
+})

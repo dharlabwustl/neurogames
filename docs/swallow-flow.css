@@ -1,0 +1,36 @@
+.flow-tools {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  position:sticky;
+  top:0;
+  z-index:2;
+  padding:10px 0;
+  background:#081522;
+}
+.flow-tools span {color:#ffda99}
+.flow-tools button {flex:none}
+#swallow-chart {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:36px 18px;
+  position:relative;
+  margin:12px auto;
+  max-width:760px;
+}
+#swallow-chart svg {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.flow-edge {fill:none;stroke:#719bad;stroke-width:2;marker-end:url(#flow-tip)}
+.flow-edge.direct {stroke:#ffda99;stroke-width:4}
+#swallow-chart button {align-self:start;min-height:58px;scroll-margin-top:110px;overflow-wrap:anywhere}
+#swallow-chart button[aria-expanded=true] {text-align:left;padding:14px;background:#102438}
+#swallow-chart strong {display:block;margin:4px 0;font-size:1.1em}
+#swallow-chart button.connected {box-shadow:inset 0 0 0 2px #ffda99}
+#swallow-chart button:hover {border-color:#86ead4}
+@media(max-width:600px){
+  #swallow-chart {gap:30px 10px}
+  #swallow-chart button[aria-expanded=true] {padding:9px}
+  .flow-tools {font-size:14px}
+}
+#swallow-chart + nav {position:sticky;bottom:0;background:#081522;padding:8px 0}
+#swallow-chart button {scroll-margin-bottom:65px}

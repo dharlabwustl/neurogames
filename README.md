@@ -230,16 +230,6 @@ Two interactive diagrams simplify the [central network](https://doi.org/10.1007/
 and medullary circuit. Intermediate relays, including trigeminal sensory relays,
 are omitted. Illustrations and labels await independent anatomy review.
 
-[Unboxing flashcards](docs/swallowing.html?game=rounds) teach 40 concepts in
-eight ordered chapters. Predict the answer, reveal the mechanism, then reason
-through a related question before checking the explanation. Previous and Next
-preserve open layers; selecting a deck starts a fresh pass. Ratings and last
-card are local and separate from the original 32-card deck. Rates are illustrative,
-not cutoffs; cases are not diagnostic rules. See the sources above, the
-[neurogenic dysphagia guideline](https://pmc.ncbi.nlm.nih.gov/articles/PMC8094546/)
-and [ASHA adult assessment](https://www.asha.org/practice-portal/clinical-topics/adult-dysphagia/).
-Independent clinical review pending.
-
 [Unbox a swallow](docs/swallowing.html?game=flow) is a single 11-box reveal
 chart. The branches show selected functional influences and overlapping events,
 not a serial reflex arc. Oral sensory feedback begins before oral transit ends.

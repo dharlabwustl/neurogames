@@ -63,28 +63,6 @@ test('illustration quadrants follow the meal and diagrams use distinct visible p
   }
 })
 
-import teachingRounds from '../docs/swallow-rounds.js'
-
-test('teaching chapters have distinct recall, mechanism and transfer prompts',()=>{
-  assert.equal(teachingRounds.length,8)
-  const ids = new Set()
-  for(const [chapter,rows] of teachingRounds) {
-    assert.ok(chapter)
-    assert.equal(rows.length,5)
-    for(const row of rows) {
-      assert.equal(row.length,6)
-      assert.ok(row.every(value=>value.trim()))
-      const [id,prompt,answer,reason,transfer,resolution] = row
-      assert.equal(ids.has(id),false)
-      ids.add(id)
-      assert.match(prompt,/\?$/)
-      assert.match(transfer,/\?$/)
-      assert.equal(new Set([prompt,answer,reason,transfer,resolution]).size,5)
-    }
-  }
-  assert.equal(ids.size,40)
-})
-
 import flow from '../docs/swallow-flow.js'
 
 test('swallow flow joins sensory and descending inputs and separates parallel jobs',()=>{

@@ -3,7 +3,6 @@ const app = document.querySelector('#app')
 const mode = new URLSearchParams(location.search).get('game')
 const activities = {
   flow:['Unbox a swallow','Follow one bite from mouth to stomach. Open the flowchart one box at a time.'],
-  rounds:['Unboxing flashcards','Think through 40 questions with an attending. Predict, explain the mechanism and apply it to a new finding.'],
   atlas:['Study atlas','Search the circuit, phases, mechanisms and clinical patterns.'],
   trace:['Trace the swallow','Build a sequence from memory, from bolus transport to neural loops.'],
   circuit:[decks.circuit.title,'Match sensory inputs, motor outputs and medullary roles.'],
@@ -57,11 +56,6 @@ function menu() {
   app.innerHTML = '<p>Cortex initiates and adapts the swallow. Sensory input tunes it. A medullary central pattern generator coordinates the motor sequence.</p><div id="menu"></div>'
   const list = app.lastElementChild
   for(const [id,[title,detail]] of Object.entries(activities)) {
-    if(id==='rounds') {
-      const known = Object.values(read(id)).filter(value=>value==='known').length
-      list.insertAdjacentHTML('beforeend','<a href="?game=rounds"><small>'+known+' / '+teachingRounds.flatMap(group=>group[1]).length+' known</small><strong>'+title+'</strong><span>'+detail+'</span></a>')
-      continue
-    }
     const size = decks[id]?.cards.length || (id==='trace' ? routes.length : allCards.length)
     const count = Object.keys(read(id)).length
     const progress = id==='flow' ? 'INTERACTIVE FLOWCHART' : id==='atlas' ? 'REFERENCE' : count + ' / ' + size + (id==='review' ? ' known' : ' solved')
@@ -219,124 +213,5 @@ function play() {
 }
 if(!Object.hasOwn(activities,mode)) menu()
 else if(mode==='flow') mountSwallowFlow(app)
-else if(mode==='rounds') unbox()
 else if(mode==='atlas') atlas()
 else play()
-
-function unbox() {
-  const cards = teachingRounds.flatMap(([chapter,rows])=>
-    rows.map(([id,prompt,answer,reason,transfer,resolution])=>
-      ({chapter,id,prompt,answer,reason,transfer,resolution})))
-  const ratings = read(mode)
-  const stages = new Map()
-  let deck = cards
-  let index = Math.max(0,cards.findIndex(c=>c.id===read('round-position').id))
-  app.innerHTML = `
-    <h2>Unboxing flashcards</h2>
-    <details id="chooser"><summary>Choose a chapter or review saved cards</summary>
-      <div class="toolbar"><button id="all">All cards</button><button id="again"></button></div>
-      <div id="chapters"></div>
-    </details>
-    <section id="lesson">
-      <small id="position"></small>
-      <progress aria-label="Position in deck"></progress>
-      <h2 tabindex="-1"></h2>
-      <div id="layers-round" aria-live="polite"></div>
-      <button class="primary" id="reveal"></button>
-      <div id="rate" hidden><p>Could you explain both answers without a cue?</p>
-        <button id="later">Review again</button> <button id="known">I can explain it</button>
-      </div>
-      <nav aria-label="Flashcard navigation"><button id="prev">Previous</button>
-        <a href="?game=atlas">Study atlas</a><button id="next">Next</button></nav>
-    </section>`
-  const get = id=>document.getElementById(id)
-  const heading = get('lesson').querySelector('h2')
-  const progress = get('lesson').querySelector('progress')
-  const chapters = get('chapters')
-  const reviewCards = ()=>cards.filter(card=>ratings[card.id]==='again')
-  function counts() {
-    const n = reviewCards().length
-    get('again').textContent = 'Review again · '+n
-    get('again').disabled = !n
-    teachingRounds.forEach(([,rows],i)=>{
-      const known = rows.filter(([id])=>ratings[id]==='known').length
-      chapters.children[i].querySelector('small').textContent = known+' / '+rows.length+' known'
-    })
-  }
-  function choose(selection) {
-    deck = selection
-    stages.clear()
-    get('chooser').open = false
-    go(0)
-  }
-  teachingRounds.forEach(([chapter],i)=>{
-    const button = document.createElement('button')
-    button.innerHTML = (i+1)+' · '+chapter+'<small></small>'
-    button.onclick = ()=>choose(cards.filter(c=>c.chapter===chapter))
-    chapters.append(button)
-  })
-  get('all').onclick = ()=>choose(cards)
-  get('again').onclick = ()=>choose(reviewCards())
-  counts()
-  searchable('Search chapters',chapters)
-  function go(i) {
-    index = i
-    save('round-position',{id:deck[index].id})
-    render()
-    heading.focus()
-  }
-  function render() {
-    const card = deck[index]
-    const stage = stages.get(card.id) || 0
-    get('position').textContent = (index+1)+' of '+deck.length+' · '+card.chapter
-    progress.max = deck.length
-    progress.value = index+1
-    heading.textContent = card.prompt
-    const layers = [
-      ['The answer',card.answer],
-      ['Why it happens',card.reason],
-      ['Apply it',card.transfer],
-      ['Clinical reasoning',card.resolution]
-    ]
-    get('layers-round').innerHTML = stage ? layers.slice(0,[0,1,3,4][stage])
-      .map(([title,text])=>'<article><small>'+title+'</small><p>'+text+'</p></article>').join('') :
-      '<p>Say your prediction aloud. What finding or mechanism supports it?</p>'
-    get('reveal').hidden = stage===3
-    get('reveal').textContent = ['Reveal answer','Unbox the mechanism','Check your reasoning'][stage] || ''
-    get('rate').hidden = stage!==3
-    get('known').setAttribute('aria-pressed',ratings[card.id]==='known')
-    get('later').setAttribute('aria-pressed',ratings[card.id]==='again')
-    get('prev').disabled = index===0
-    get('next').disabled = index===deck.length-1
-    if(stage===3 && ratings[card.id]) {
-      get('reveal').hidden = false
-      get('reveal').textContent = 'Try again'
-    }
-  }
-  get('reveal').onclick = ()=>{
-    const id = deck[index].id
-    const stage = ((stages.get(id)||0)+1)%4
-    stages.set(id,stage)
-    render()
-    if(stage===3 && get('reveal').hidden) get('later').focus()
-    else get('reveal').scrollIntoView({block:'nearest'})
-  }
-  function rate(value) {
-    ratings[deck[index].id] = value
-    save(mode,ratings)
-    counts()
-    if(index+1<deck.length) go(index+1)
-    else {
-      render()
-      get('chooser').open = true
-      get('chooser').querySelector('summary').focus()
-    }
-  }
-  get('known').onclick = ()=>rate('known')
-  get('later').onclick = ()=>{
-    rate('again')
-  }
-  get('prev').onclick = ()=>go(index-1)
-  get('next').onclick = ()=>go(index+1)
-  render()
-}

@@ -201,3 +201,24 @@ not standalone diagnoses. Clinical and illustration review pending.
 
 ### Sensory map conventions
 The study maps use stable colours across views; quiz colours are shuffled. The ring finger is split longitudinally, with [median digital supply](https://teachmeanatomy.info/upper-limb/nerves/median%20nerve/) extending to the radial fingertips. The superficial radial margin is variable. The posterior leg includes adjacent dorsal ramus territories (superior and middle cluneal nerves); [inferior cluneal branches](https://pubmed.ncbi.nlm.nih.gov/28236130/) are grouped with posterior femoral cutaneous in Neurology. The schematic [dermatome fields](https://www.kenhub.com/en/library/anatomy/dermatomes) are not isolated root tests; S4 points toward the perianal field. Boundaries and overlap vary. Independent clinical review pending.
+
+## Swallowing
+
+[Swallowing](docs/swallowing.html) includes six ordered sequences, neural control,
+phase and mechanics drills, nine fictional localisation cases, a searchable atlas
+and 32 self-rated cards. Solved items and known cards are stored by activity in
+this browser. Unfinished sequences last for the open page. Review again puts a
+card at the end of the queue.
+Previous and Next preserve choices and feedback within the open round. Next
+returns to skipped items before the round can finish.
+
+[Functional routes](docs/swallow-model.js) simplify parallel pathways, not direct
+synapses. Four phases describe a typical single swallow; phases and sensory fields
+overlap, and trigger location varies. Cases are authored best fits, not inferred
+deficits, diagnostic criteria or feeding guidance. Independent clinical review pending.
+Sources: [CPG](https://doi.org/10.1002/9781119599692.ch5),
+[central networks](https://doi.org/10.1007/s00455-023-10613-x),
+[mechanics](https://doi.org/10.1186/s13054-019-2400-2),
+[stroke](https://pubmed.ncbi.nlm.nih.gov/33318164/),
+[Parkinson disease](https://doi.org/10.1007/s00455-022-10459-9)
+and [assessment](https://pubmed.ncbi.nlm.nih.gov/37579785/).

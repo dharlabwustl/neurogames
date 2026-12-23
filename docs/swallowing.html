@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swallowing · NeuroUnbox</title>
+<link rel="stylesheet" href="sensory-map.css">
+<style>
+main{max-width:960px}
+h1{font-weight:normal;font-size:clamp(36px,6vw,58px)}
+h2{font-size:clamp(20px,3vw,26px);margin:.6em 0}
+p,span{color:#bed3e5}
+small,strong{color:#86ead4}
+input[type=search]{font:inherit;max-width:none;width:100%;padding:12px;background:#081522;color:white;border:1px solid #456782;border-radius:10px;margin:10px 0}
+#menu,#choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#menu a,article,section{display:block;border:1px solid #294861;background:#102438;padding:18px;border-radius:14px;text-decoration:none}
+#menu a:hover{border-color:#86ead4}
+#menu strong,#menu span{display:block;margin:4px 0}
+#menu strong{font-size:20px}
+#menu small{color:#b5cbe0}
+article,section{margin:12px 0}
+#choices button{text-align:left}
+#choices button[aria-pressed=true]{border-color:#ffce82;background:#3c3540}
+#trail{color:#ffda99}
+#feedback{line-height:1.6}
+#actions{margin-top:16px}
+nav{justify-content:space-between;border-top:1px solid #365570;padding-top:12px}
+nav button:disabled{opacity:.5;cursor:default}
+@media(max-width:600px){#menu,#choices{grid-template-columns:1fr}article,section{padding:13px}}
+</style>
+<main>
+<a href="index.html">← NeuroUnbox</a> <a id="home" href="swallowing.html"> / Swallowing</a>
+<h1>Swallowing</h1>
+<div id="app"></div>
+<footer>Adult teaching model · Independent clinical review pending. Cases illustrate patterns, not diagnoses or feeding recommendations.
+<details><summary>Scope and references</summary>
+<p>Routes show selected functional influences, not individual synapses. Sensory fields overlap, timing varies with the bolus and the four phases can overlap. Cases are fictional and graded independently of routes.</p>
+<a href="https://doi.org/10.1002/9781119599692.ch5">Brainstem physiology</a> ·
+<a href="https://doi.org/10.1007/s00455-023-10613-x">Central control and recovery</a> ·
+<a href="https://doi.org/10.1186/s13054-019-2400-2">Swallow mechanics</a> ·
+<a href="https://pubmed.ncbi.nlm.nih.gov/33318164/">Stroke patterns</a> ·
+<a href="https://doi.org/10.1007/s00455-022-10459-9">Parkinson disease</a> ·
+<a href="https://pubmed.ncbi.nlm.nih.gov/37579785/">Clinical assessment</a>
+</details></footer>
+</main>
+<script src="swallow-model.js"></script>
+<script src="swallowing.js"></script>
+</html>

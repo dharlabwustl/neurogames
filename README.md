@@ -278,3 +278,13 @@ Sources: [retinal streams](https://pubmed.ncbi.nlm.nih.gov/33832683/),
 [visual anatomy](https://pubmed.ncbi.nlm.nih.gov/23733119/),
 [feedback](https://doi.org/10.1002/cne.24423) and
 [visual loss](https://pmc.ncbi.nlm.nih.gov/articles/PMC10564074/).
+
+[Visual acuity: trace it from memory](docs/acuity-lab.html) is a separate
+neurology lesson linked below the original acuity explanation. It follows a
+point just off fixation in either hemifield, not a whole letter assigned to one
+hemisphere. The diagram is schematic, not a calibrated optotype. The nine-step
+drill follows the principal geniculostriate route; orienting and pupillary
+branches are real but outside that route. Independent clinical review pending.
+Sources: [Webvision](https://www.ncbi.nlm.nih.gov/books/NBK11509/),
+[Clinical Methods](https://www.ncbi.nlm.nih.gov/books/NBK220/) and
+[homonymous hemianopia](https://pmc.ncbi.nlm.nih.gov/articles/PMC4181645/).

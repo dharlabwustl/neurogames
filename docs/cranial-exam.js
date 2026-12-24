@@ -103,9 +103,17 @@ function mountExam() {
     link.href = 'cranial-pathway.html?id='+row.id
     link.textContent = 'Explore '+row.name+' →'
     button.after(link)
+    const lesson = document.createElement("a")
+    if(row.id==="acuity") {
+      lesson.href = "acuity-lab.html"
+      lesson.textContent = "Visual acuity · Trace it from memory →"
+      lesson.className = "lesson-link"
+      link.after(lesson)
+    }
     function render() {
       const expanded = open.has(row.id)
       link.hidden = !expanded
+      lesson.hidden = !expanded
       button.setAttribute('aria-expanded',expanded)
       button.textContent = expanded ? row.pathway : 'Reveal pathway'
       if(expanded) button.insertAdjacentHTML('beforeend','<small>Hide pathway</small>')

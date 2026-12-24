@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visual acuity · Trace it from memory · NeuroUnbox</title>
+<link rel="stylesheet" href="sensory-map.css">
+<script defer src="mobile.js"></script>
+<style>
+main{max-width:960px}
+p,footer{color:#bed3e5}
+h1{margin-bottom:6px}
+h2{font-size:1.35rem;line-height:1.3;margin:.5em 0}
+small,strong{color:#86ead4}
+section,aside{padding:18px;border:1px solid #34516b;border-radius:16px;background:#102438;min-width:0}
+#lesson{display:grid;grid-template-columns: .9fr 1.1fr;gap:14px;margin:16px 0;align-items:start}
+#diagram svg{display:block;width:100%;max-width:370px;margin:auto}
+#diagram text{fill:#eaf5ff;text-anchor:middle;font:14px system-ui}
+#diagram .label{font-size:12px;fill:#aac6da}
+#diagram .lit{fill:#ffcf7a;font-weight:bold}
+#diagram .letter{font:700 62px monospace}
+#diagram .route{stroke:#ffcf7a;stroke-width:3;fill:none}
+nav{gap:8px}
+#pager{justify-content:space-between;border-top:1px solid #34516b;padding-top:14px;margin:18px 0 0}
+button[aria-pressed=true]{background:#86ead4;color:#081522}
+button:disabled{opacity:.5;cursor:default}
+#bank{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
+#trail,#result{color:#ffda99;line-height:1.6}
+#explain{border-left:3px solid #86ead4;padding-left:13px;margin-top:16px}
+#explain p{margin:6px 0}
+#side{justify-content:center}
+#cue{font-size:.94rem}
+@media(max-width:680px){#lesson{display:flex;flex-direction:column}#lesson>*{width:100%}aside,section{padding:13px}#diagram svg{max-height:300px}}
+</style>
+<main>
+<a href="cranial-exam.html#acuity">← Cranial nerve examinations</a>
+<h1>Visual acuity</h1>
+<small>TRACE IT FROM MEMORY</small>
+<nav aria-label="Learning level"><button id="basic">Essentials</button><button id="advanced">Advanced</button></nav>
+<div id="lesson">
+<aside>
+<div id="diagram"></div>
+<nav id="side" aria-label="Detail to follow"><button>Left detail</button><button>Right detail</button></nav>
+<div id="cue"></div>
+</aside>
+<section>
+<small id="count"></small>
+<h2 tabindex="-1" id="question"></h2>
+<button class="primary" id="reveal" aria-controls="explain">Reveal answer</button>
+<div id="explain" aria-live="polite"></div>
+<nav id="pager"><button id="prev">Previous</button><button id="next">Next</button></nav>
+</section>
+</div>
+<section>
+<small>RECALL DRILL</small>
+<h2>Rebuild the route</h2>
+<p>Start at the photoreceptor and stop at primary visual cortex. Choose the structures in order. Two belong to other circuits.</p>
+<div id="trail" aria-live="polite"></div>
+<div id="bank"></div>
+<nav><button id="check" class="primary">Check</button><button id="undo">Undo</button><button id="reset">Shuffle &amp; restart</button><button id="answer">Show route</button></nav>
+<div role="status" id="result"></div>
+</section>
+<footer>Teaching schematic, not a visual acuity test. Routes show selected projections, not every synapse. Clinical examples require independent review.
+<p><a href="https://www.ncbi.nlm.nih.gov/books/NBK11509/">Webvision · Visual acuity</a> ·
+<a href="https://www.ncbi.nlm.nih.gov/books/NBK553189/">Visual pathway anatomy</a> ·
+<a href="https://www.ncbi.nlm.nih.gov/books/NBK220/">Clinical Methods · Visual fields</a> ·
+<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4181645/">Homonymous hemianopia</a> ·
+<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10564074/">Approach to vision loss</a></p></footer>
+</main>
+<script src="acuity-lab.js"></script>
+</html>

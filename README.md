@@ -367,3 +367,16 @@ V1–V2 projection is not an exclusive serial human colour pathway. See
 [LGN anatomy](https://www.ncbi.nlm.nih.gov/books/NBK541137/) and
 [primate colour domains](https://pmc.ncbi.nlm.nih.gov/articles/PMC2657473/).
 This is not a colour test. Independent clinical and anatomy review pending.
+
+### Confrontation fields · free build
+
+[Confrontation fields](docs/fields-build.html) uses patient coordinates.
+Essentials traces an upper-right target through the right eye. Detailed builds
+cover retinal bundles, binocular chiasmal sorting, retinotopic LGN sectors
+and a separately authored bedside comparison, not diagnoses inferred from edges.
+The diagrams omit intermediate synapses and variable fibre trajectories.
+Congruity and compression patterns are clues, not absolute rules. See
+[visual pathway anatomy](https://pmc.ncbi.nlm.nih.gov/articles/PMC8053434/),
+[chiasmal and retrochiasmal lesions](https://pmc.ncbi.nlm.nih.gov/articles/PMC10564022/)
+and [confrontation accuracy](https://pubmed.ncbi.nlm.nih.gov/20385890/).
+Independent clinical and anatomy review pending.

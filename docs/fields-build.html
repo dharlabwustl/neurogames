@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Build confrontation fields · NeuroUnbox</title>
+<link rel="stylesheet" href="sensory-map.css">
+<link rel="stylesheet" href="mobile.css">
+<script defer src="mobile.js"></script>
+<link rel="stylesheet" href="pathway-build.css">
+<header><a href="cranial-exam.html#fields">← Cranial nerve examinations</a><small>CONFRONTATION FIELDS · FREE BUILD</small><span id="status"></span></header>
+<h1>Build the visual field map</h1>
+<div id="rounds" role="group" aria-label="Choose a build"></div>
+<p id="task"></p>
+<nav id="tools">
+<button id="box">□ Box</button><button class="quick" id="link">↗ Connect</button>
+<button id="move">Move / swap</button><button id="erase">Erase</button>
+<button id="undo">↶ Undo</button><button id="reset">New puzzle</button>
+<button id="check" class="quick">Check build</button><button id="reveal" class="quick">Show answer</button>
+</nav>
+<div id="msg" role="status"></div>
+<main>
+<div id="scroll"><div id="grid"></div></div>
+<aside><small id="total"></small>
+<input type="search" id="search" placeholder="Search unused names" aria-label="Search unused names" aria-controls="bank">
+<div id="bank"></div></aside>
+</main>
+<details><summary>Connections · inspect or remove by name</summary><div id="lines"></div></details>
+<nav><button id="previous">← Previous</button><button id="next">Next →</button></nav>
+<details><summary>Bedside reasoning · Is the target really missing?</summary>
+<p><strong>Check fixation first.</strong> Use the patient’s left and right. Compare the eyes separately while the patient looks at your nose. Looking towards a moving finger brings it closer to fixation and can hide a defect. Motion-sensitive pathways including MT/V5 help detect movement. If speech is limited, consider a nonverbal response such as copying the number of fingers.</p>
+<p><strong>Compare single and paired targets.</strong> Missing the same hemifield in both eyes even with one target suggests homonymous loss. Seeing each side alone but missing one during simultaneous presentation suggests extinction. Right parietal injury can impair attention to the left. Field loss and extinction can coexist.</p>
+<p><strong>Know the limits.</strong> Finger confrontation misses many defects. A small red target may reveal asymmetry, but a normal bedside screen does not exclude visual field loss. Formal perimetry can clarify a suspected defect.</p>
+</details>
+<details><summary>Localisation · Read the two meridians</summary>
+<p><strong>Horizontal boundary.</strong> Retinal nerve fibre bundles above and below the temporal raphe stay largely separate. A monocular nasal step, arcuate scotoma or altitudinal loss suggests retinal or optic nerve disease. Across both eyes, a matching quadrant defect can instead reflect a radiation or calcarine lesion.</p>
+<p><strong>Vertical boundary.</strong> Loss of both temporal fields points to crossing nasal fibres. Compression from below may affect the upper temporal fields first; compression from above may affect the lower fields first. Central loss in one eye with a superior temporal defect in the other suggests the optic nerve–chiasm junction. This pattern does not require assuming a forward loop of crossing fibres (Wilbrand’s knee).</p>
+<p><strong>Behind the chiasm.</strong> Homonymous defects tend to look more alike in the two eyes farther posteriorly, but congruity is not a precise locator. A tract lesion may cause a relative afferent pupillary defect in the eye opposite the lesion and later band atrophy. Geniculate lesions can cause sector-shaped loss. Pupillary fibres leave before the geniculate relay.</p>
+<p><strong>Occipital exceptions.</strong> Preserved occipital pole tissue can spare fixation in a hemianopia. A small pole lesion can instead cause central homonymous loss. The far temporal crescent is seen by one eye only and maps to the opposite anterior calcarine cortex. Bilateral occipital injury can abolish conscious vision despite preserved light reflexes.</p>
+</details>
+<footer>Arrows show selected anatomical routes or explicitly labelled clinical comparisons, not necessarily synapses. Position does not affect grading. Independent clinical review pending.
+<p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8053434/">Visual pathway anatomy</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10564022/">Chiasmal and retrochiasmal lesions</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/20385890/">Confrontation accuracy</a></p></footer>
+<script src="brachial-arrows.js"></script>
+<script src="pathway-model.js"></script>
+<script src="fields-build.js"></script>
+<script src="acuity-board.js"></script>
+</html>

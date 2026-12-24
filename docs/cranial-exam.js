@@ -99,7 +99,7 @@ function mountExam() {
       '<td><button type="button"></button></td><td>'+refs+'</td>'
     const button = tr.querySelector('button')
     tr.id = row.id
-    const destinations = ["acuity","colour"].includes(row.id) ? [
+    const destinations = ["acuity","colour","fields"].includes(row.id) ? [
       [row.id+"-build.html",row.name+" · Build the pathway →"]
     ] : [
       ["cranial-pathway.html?id="+row.id,"Explore "+row.name+" →"],

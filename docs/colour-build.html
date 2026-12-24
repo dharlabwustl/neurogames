@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Build colour vision · NeuroUnbox</title>
+<link rel="stylesheet" href="sensory-map.css">
+<link rel="stylesheet" href="mobile.css">
+<script defer src="mobile.js"></script>
+<link rel="stylesheet" href="pathway-build.css">
+<header><a href="cranial-exam.html#colour">← Cranial nerve examinations</a><small>COLOUR VISION · FREE BUILD</small><span id="status"></span></header>
+<h1>Build the colour vision pathway</h1>
+<div id="rounds" role="group" aria-label="Choose a build"></div>
+<p id="task"></p>
+<nav id="tools">
+<button id="box">□ Box</button><button class="quick" id="link">↗ Connect</button>
+<button id="move">Move / swap</button><button id="erase">Erase</button>
+<button id="undo">↶ Undo</button><button id="reset">New puzzle</button>
+<button id="check" class="quick">Check build</button><button id="reveal" class="quick">Show answer</button>
+</nav>
+<div id="msg" role="status"></div>
+<main>
+<div id="scroll"><div id="grid"></div></div>
+<aside><small id="total"></small>
+<input type="search" id="search" placeholder="Search unused names" aria-label="Search unused names" aria-controls="bank">
+<div id="bank"></div></aside>
+</main>
+<details><summary>Connections · inspect or remove by name</summary><div id="lines"></div></details>
+<nav><button id="previous">← Previous</button><button id="next">Next →</button></nav>
+<details><summary>At the bedside · What does a missed figure mean?</summary>
+<p><strong>Check the viewing conditions.</strong> Use the illumination specified for the plates and check that the demonstration figure is visible. Blur, dim light and lens changes can confound the result. Lens yellowing and macular pigment preferentially filter short wavelengths.</p>
+<p><strong>Compare the eyes.</strong> Test each eye separately. Lifelong, symmetric red–green difficulty suggests an inherited difference in L or M opsins, whose genes lie at Xq28. A new washed-out red in one eye can accompany optic neuropathy even when acuity is preserved. The plate alone cannot establish the cause.</p>
+<p><strong>Separate seeing from reporting.</strong> Compare colour matching with naming, and tracing with reading. Difficulty taking in the whole pattern, neglect or trouble reading digits can cause failure without primary colour loss. Bilateral ventral occipitotemporal injury can cause cerebral achromatopsia; unilateral injury can affect the opposite hemifield.</p>
+</details>
+<footer>Arrows show selected steps, bundle relationships or functional contributions, not necessarily synapses. Position does not affect your score. Independent anatomy review pending.
+<p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2657473/">Colour processing in V1 and V2</a> · <a href="https://www.ncbi.nlm.nih.gov/books/NBK541137/">LGN anatomy</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/33832683/">Retinal streams</a></p></footer>
+<script src="brachial-arrows.js"></script>
+<script src="pathway-model.js"></script>
+<script src="colour-build.js"></script>
+<script src="acuity-board.js"></script>
+</html>

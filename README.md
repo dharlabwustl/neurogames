@@ -354,3 +354,16 @@ not a synapse. Eye-specific layers refer to the primate LGN; koniocellular
 targets vary. See [LGN anatomy](https://www.ncbi.nlm.nih.gov/books/NBK541137/),
 [retinal streams](https://pubmed.ncbi.nlm.nih.gov/33832683/) and the references
 in the advanced acuity lesson. Independent anatomy review pending.
+
+### Colour vision · free build
+
+[Colour vision](docs/colour-build.html) shares the acuity board controls.
+Essentials follows the main Ishihara route. Four builds unpack retinal
+centre–surround processing, three parallel primate streams, chiasmal sorting
+and the distinction between matching, naming and reading. The S-ON example
+does not model S-OFF variants. Stream labels describe biases, and the selected
+V1–V2 projection is not an exclusive serial human colour pathway. See
+[retinal circuits](https://pubmed.ncbi.nlm.nih.gov/33832683/),
+[LGN anatomy](https://www.ncbi.nlm.nih.gov/books/NBK541137/) and
+[primate colour domains](https://pmc.ncbi.nlm.nih.gov/articles/PMC2657473/).
+This is not a colour test. Independent clinical and anatomy review pending.

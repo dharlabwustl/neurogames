@@ -6,38 +6,7 @@
 <link rel="stylesheet" href="sensory-map.css">
 <link rel="stylesheet" href="mobile.css">
 <script defer src="mobile.js"></script>
-<style>
-body{margin:14px auto;max-width:1340px;padding:0 14px}
-h1{font-size:clamp(26px,4vw,36px);margin:6px 0}
-header,#rounds,#bank,#lines{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-header{justify-content:space-between}
-small,#status{color:#86ead4;font-weight:bold}
-#rounds{margin:10px 0}
-button{font-size:14px}
-button[aria-pressed=true],#check{background:#86ead4;color:#081522}
-#reveal{border-color:#ffcf77;color:#ffcf77}
-#task,footer,details{color:#bdd3e5;font-size:14px}
-#msg{min-height:28px;color:#ffda99}
-main{display:grid;grid-template-columns:minmax(0,1fr) 257px;gap:12px;padding:0;max-width:none;margin:10px 0}
-#scroll{overflow:auto;border:1px solid #304963;border-radius:14px}
-#grid{position:relative;min-width:960px;height:540px;background:radial-gradient(#254059 1px,transparent 1px) 0 0/14px 14px}
-#grid svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-#grid path{pointer-events:stroke;cursor:pointer;stroke-width:2.6;fill:none}
-#grid path:hover{stroke-width:5}
-#grid .no{stroke-dasharray:5 4}
-.node{position:absolute;transform:translate(-50%,-50%);width:14%;height:56px;padding:2px;font:bold 12px/1.1 system-ui;background:#173753;overflow-wrap:anywhere}
-.node.empty{width:36px;height:36px;border:1px dashed #50708b;border-radius:50%;background:#0c1d2c;color:#91abc4}
-.node.sel,#bank .sel{background:#ffdc95;color:#081522}
-.node.missing{border:2px solid #ffa983}
-aside{max-height:540px;overflow:auto;background:#11253a;padding:12px;border-radius:14px}
-#search{position:sticky;top:0;width:100%;font:16px system-ui;border:1px solid #6086a5;background:#081522;color:inherit;padding:9px;border-radius:8px;margin:8px 0}
-#bank button,#lines button{font-size:13px;text-align:left;padding:6px;min-height:34px}
-.study aside,.study #tools button:not(#reveal){display:none}
-.study main{grid-template-columns:1fr}
-.study #grid path{pointer-events:none}
-footer{margin:14px 0}
-@media(max-width:1024px){main{display:block}}
-</style>
+<link rel="stylesheet" href="pathway-build.css">
 <header><a href="cranial-exam.html#acuity">← Cranial nerve examinations</a><small>VISUAL ACUITY · FREE BUILD</small><span id="status"></span></header>
 <h1>Build the visual pathway</h1>
 <div id="rounds" role="group" aria-label="Choose a build"></div>
@@ -60,6 +29,7 @@ footer{margin:14px 0}
 <footer>Arrows show selected steps, bundle relationships or functional contributions, not necessarily synapses. Position does not affect your score. Independent anatomy review pending.
 <p><a href="cranial-pathway.html?id=acuity&level=advanced">Review the advanced lesson</a> · <a href="https://www.ncbi.nlm.nih.gov/books/NBK541137/">LGN anatomy</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/33832683/">Retinal streams</a></p></footer>
 <script src="brachial-arrows.js"></script>
+<script src="pathway-model.js"></script>
 <script src="acuity-build.js"></script>
 <script src="acuity-board.js"></script>
 </html>

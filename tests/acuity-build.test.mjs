@@ -1,9 +1,10 @@
+import colour from '../docs/colour-build.js'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import build from '../docs/acuity-build.js'
 const {boards,gradeBuild}=build
 
-for(const model of boards){
+for(const model of [...boards,...colour.boards]){
   test(model.title+' · labels, placement and directional grading',()=>{
     const ids=Object.values(model.layout)
     assert.equal(new Set(ids).size,ids.length)
@@ -38,4 +39,17 @@ test('Essentials is a single route from cornea to V1 with two distractors',()=>{
   const route='cornea lens cone bipolar ganglion nerve chiasm tract lgn radiations v1'.split(' ')
   assert.deepEqual([...core.arrows],route.slice(1).map((id,i)=>route[i]+':'+id))
   assert.ok(core.task.includes('Use '+route.length+' names'))
+})
+
+test('colour builds separate red–green, S-ON and luminance routes from naming',()=>{
+  const [core,retina,streams,fields,report]=colour.boards
+  assert.equal(core.title,'Essentials')
+  assert.ok(core.arrows.has('tract:p')&&core.arrows.has('ventral:figure'))
+  assert.ok(retina.arrows.has('horizontal:bipolar'))
+  for(const key of ['midgetG:p','p:beta','blueG:k','k:blob','parasol:m','m:alpha']){
+    assert.ok(streams.arrows.has(key),key)
+  }
+  assert.ok(fields.arrows.has('rnPath:ltc')&&fields.arrows.has('lnPath:rtc'))
+  for(const next of ['match','word','group'])assert.ok(report.arrows.has('hue:'+next))
+  assert.ok(!report.arrows.has('name:shape'))
 })

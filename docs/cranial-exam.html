@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cranial nerve examinations · NeuroUnbox</title>
+<link rel="stylesheet" href="sensory-map.css">
+<script defer src="mobile.js"></script>
+<script defer src="cranial-exam.js"></script>
+<style>
+main{max-width:1100px}
+p,footer{color:#bed3e5}
+.toolbar{position:sticky;top:0;background:#081522;padding:10px 0;z-index:1}
+input[type=search]{flex:1;min-width:160px;max-width:none;background:#102438;color:white;border:1px solid #456782;border-radius:10px;padding:11px;font:inherit}
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+th,td{padding:14px 10px;text-align:left;border-bottom:1px solid #294861;overflow-wrap:anywhere}
+thead{color:#86ead4;background:#102438}
+thead th:first-child{width:37%}
+thead th:last-child{width:12%}
+tbody th{font-weight:400}
+tbody th b{color:#86ead4;display:block;margin-bottom:4px}
+td button{width:100%;color:#bcd9ec}
+td button[aria-expanded=true]{text-align:left;line-height:1.55;color:white;background:#102438;border-color:#579f97}
+td button small{display:block;margin-top:6px;color:#86ead4}
+td a{display:inline-block;padding:8px 5px}
+td a[hidden]{display:none}
+tr{scroll-margin-top:135px}
+button:disabled{opacity:.5;cursor:default}
+button,input{scroll-margin-top:130px}
+footer li{margin:8px 0}
+@media(max-width:650px){
+  thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  table,tbody,th,td{display:block}
+  tbody tr:not([hidden]){display:block;padding:10px 0;border-bottom:1px solid #365570}
+  th,td{border:0;padding:5px 0}
+  td:last-child{font-size:14px}
+  td:last-child:before{content:"References "}
+  .toolbar input[type=search]{flex-basis:100%}
+}
+</style>
+<main>
+<a href="index.html">← NeuroUnbox</a>
+<h1>Cranial nerve examinations</h1>
+<p>Read the examiner’s prompt. Trace the circuit from memory, then select the pathway cell to reveal or hide it. Open the link beneath a revealed answer for Essentials and Advanced.</p>
+<div class="toolbar">
+  <input type="search" aria-label="Search manoeuvres" placeholder="Find a manoeuvre, e.g. pupil, shrug, cough">
+  <span role="status"></span>
+  <button id="reset" disabled>Hide all</button>
+</div>
+<table aria-label="Examination manoeuvres and hidden pathways">
+<thead><tr><th scope="col">Instruction or manoeuvre</th><th scope="col">Pathway tested</th><th scope="col">References</th></tr></thead>
+<tbody></tbody>
+</table>
+<p id="empty" hidden>No matching manoeuvres. Try another term or clear the search.</p>
+<footer>
+Educational circuits, not a procedure guide or a protocol for determining death. Specialised reflexes and swallow screens require trained clinicians and appropriate safety checks. Independent clinical review pending.
+<h2>References</h2>
+<ol id="sources"></ol>
+</footer>
+</main>
+</html>

@@ -255,3 +255,26 @@ Sources: [Benarroch](https://pubmed.ncbi.nlm.nih.gov/20855854/),
 [odour perception](https://pmc.ncbi.nlm.nih.gov/articles/PMC3722866/),
 [assessment](https://pmc.ncbi.nlm.nih.gov/articles/PMC7909939/) and
 [neurodegeneration](https://doi.org/10.1007/s11882-018-0796-4).
+
+## Cranial nerve examinations
+
+The [examination table](docs/cranial-exam.html) pairs 33 prompts with independently
+hidden circuits. Search uses only visible manoeuvre names and instructions.
+Filtering retains revealed answers; Hide all resets even filtered rows.
+Arrows summarise selected pathways, not exclusive nerve tests. Trunk levels,
+reflex expression and supranuclear contributions vary. The sternocleidomastoid
+rotates the face away from its supplying XI. Coma reflexes are anatomy examples,
+not death determination or bedside procedure instructions. Independent clinical
+review pending. See [Merck](https://www.merckmanuals.com/professional/neurologic-disorders/neurologic-examination/how-to-assess-the-cranial-nerves),
+[brainstem circuits](https://doi.org/10.1186/s13054-019-2718-9),
+[Clinical Methods](https://www.ncbi.nlm.nih.gov/books/NBK387/) and the row references.
+
+Each revealed cell links to its own Essentials and Advanced views.
+[Visual acuity](docs/cranial-pathway.html?id=acuity) has two guided charts and
+eight localisation prompts. The arrows order study topics, not exclusive synapses;
+letter acuity emphasises but does not isolate parvocellular function. Other rows
+pair a circuit summary with a follow-up question. Clinical review pending.
+Sources: [retinal streams](https://pubmed.ncbi.nlm.nih.gov/33832683/),
+[visual anatomy](https://pubmed.ncbi.nlm.nih.gov/23733119/),
+[feedback](https://doi.org/10.1002/cne.24423) and
+[visual loss](https://pmc.ncbi.nlm.nih.gov/articles/PMC10564074/).

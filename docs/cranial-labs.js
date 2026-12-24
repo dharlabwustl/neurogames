@@ -51,7 +51,7 @@ lab('fundus','Follow ganglion cell axons through the structures inspected at the
  ['Months after optic nerve injury, the disc is pale and OCT shows a thin nerve fibre layer.','Optic atrophy','Loss of retinal ganglion cell axons','Persistent field or colour deficit','Pallor is a structural consequence of axonal loss, not a diagnosis of its original cause.'])
 
 lab('light','Light enters the left eye. Trace constriction of the right pupil.',[
-  'Collect light input|Left retina|Retinal ganglion cell output supplies both vision and the light reflex.',
+  'Collect light input|Left retina|Yes. Retinal ganglion cells send a light signal into the optic nerve. The reflex can use that signal without waiting for visual cortex to identify the light.',
   'Carry the stimulus|Left optic nerve|Afferent failure here reduces the signal to both pupils.',
   'Distribute retinal input|Chiasm and optic tracts|Partial crossing distributes fibres from the illuminated eye.',
   'Leave the perceptual route|Pretectal nuclei|Bilateral projections account for the consensual response.',

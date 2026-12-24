@@ -323,3 +323,19 @@ See the row sources plus Clinical Methods on [eye movements](https://www.ncbi.nl
 [vestibular reflexes](https://www.ncbi.nlm.nih.gov/books/NBK10987/) and
 [vestibulocochlear anatomy](https://www.ncbi.nlm.nih.gov/books/NBK537359/).
 Independent anatomy and clinical review pending.
+
+### Trace labs · prediction maps
+
+The 32 companion labs use authored questions, a memory cue and a separate
+prediction exercise. For light, swinging light, blink and gag, vary stimulus
+side independently of the modelled impairment. The arcs assume paired output
+and otherwise intact connections; real gag responses vary. The swinging-light
+model compares relative drive, not pupil diameter or a complete afferent block.
+Other labs contrast two selected signals, tasks or lesion patterns. The numbered
+sketches separate landmarks for readability, not anatomical scale, tract position
+or complete bilateral projections. Only explicitly named sides encode laterality.
+The original route drill is independent of the comparison exercises.
+
+See the chapter sources above and the [Merck Manual cranial nerve examination](https://www.merckmanuals.com/professional/neurologic-disorders/neurologic-examination/how-to-assess-the-cranial-nerves).
+The predictions, illustrations and clinical examples require independent specialist
+review before clinical teaching use. They are not instructions for performing tests.

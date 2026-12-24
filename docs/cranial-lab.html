@@ -18,10 +18,17 @@ button:disabled{opacity:.5;cursor:default}
 button{overflow-wrap:anywhere}
 #lesson{display:grid;grid-template-columns:.9fr 1.1fr;gap:14px;align-items:start}
 #lesson section{position:sticky;top:12px}
-#diagram{display:grid;justify-items:center}
-#diagram button{width:100%;font-size:14px;min-height:38px}
+
+#diagram{display:flex;flex-wrap:wrap;gap:5px;margin:12px 0}
+#diagram button{padding:5px 9px;min-width:36px;font-size:14px}
 #diagram button[aria-current]{border:2px solid #ffce82}
-#diagram svg{height:17px;width:35px}
+#diagram button[data-open=true]{color:#86ead4}
+#drawing svg,#predictionImage svg{display:block;width:100%;max-width:380px;margin:auto}
+#route{line-height:1.7;color:#86ead4}
+#target{display:grid;grid-template-columns:1fr 1.5fr;gap:16px;align-items:center}
+#predictions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px}
+#predictionScore{white-space:pre-line;color:#ffda99}
+@media(max-width:720px){#target{grid-template-columns:1fr}}
 .pager{justify-content:space-between;border-top:1px solid #34516b;padding-top:14px;margin:18px 0 0}
 #explain,#reason{border-left:3px solid #86ead4;padding-left:13px;margin-top:16px}
 #explain p{margin:6px 0}
@@ -50,8 +57,12 @@ footer a{display:inline-block;margin:8px 14px 0 0}
 <div id="essential">
 <p id="task"></p>
 <div id="lesson">
-<aside><small>PATHWAY MAP</small><div id="diagram"></div>
-<p>Choose a step to revisit it. Gold marks the current step.</p><button id="hide">Hide all</button></aside>
+<aside><small>TRACE THE SIGNAL</small>
+<div id="drawing"></div>
+<nav id="switches" aria-label="Pathway to trace"></nav>
+<div id="route"></div>
+<div id="diagram"></div>
+<p>Choose a number to revisit a step. Gold marks the current step. The sketch shows selected landmarks; only named sides indicate laterality.</p><button id="hide">Hide all</button></aside>
 <section>
 <small id="count"></small><h2 id="question" tabindex="-1"></h2>
 <button class="primary" id="reveal" aria-controls="explain">Reveal answer</button>
@@ -70,6 +81,18 @@ footer a{display:inline-block;margin:8px 14px 0 0}
 </div>
 <div id="challenge" hidden>
 <section>
+<small>ADVANCED · PREDICT THE RESPONSE</small>
+<div id="target"><div id="predictionImage"></div><div>
+<h2 id="targetTitle"></h2>
+<p>Change one condition. Predict each result, then compare the two routes. Each attempt is saved while you switch.</p>
+<nav id="condition" aria-label="Test condition"></nav>
+<nav id="fault" aria-label="Modelled impairment"></nav>
+</div></div>
+<div id="predictions"></div>
+<nav><button class="primary" id="mark">Check predictions</button><button id="retry">Try again</button><button id="both">Compare both</button></nav>
+<div id="predictionScore" role="status"></div>
+</section>
+<section>
 <small>ADVANCED · LOCALISE AND EXPLAIN</small>
 <h2>Which finding changes the localisation?</h2>
 <nav aria-label="Compare cases"><button id="first">Case A</button><button id="second">Case B</button></nav>
@@ -81,9 +104,10 @@ footer a{display:inline-block;margin:8px 14px 0 0}
 <nav class="pager"><button id="earlier">Previous</button><button id="later">Next</button></nav>
 </section>
 <section>
-<small>CLINICAL REASONING</small><h2 id="followup"></h2>
+<small id="roundCount">CLINICAL REASONING</small><h2 id="followup"></h2>
 <button id="why" aria-controls="reason" aria-expanded="false">Reveal answer</button>
 <div id="reason" hidden></div>
+<nav class="pager"><button id="priorCard">Previous</button><button id="nextCard">Next</button></nav>
 </section>
 </div>
 <a id="explore">Review the examination pathway →</a>
@@ -94,5 +118,8 @@ footer a{display:inline-block;margin:8px 14px 0 0}
 <script src="cranial-exam.js"></script>
 <script src="cranial-pathway.js"></script>
 <script src="cranial-labs.js"></script>
+<script src="cranial-teaching.js"></script>
+<script src="cranial-contrasts.js"></script>
+<script src="cranial-maps.js"></script>
 <script src="cranial-lab.js"></script>
 </html>

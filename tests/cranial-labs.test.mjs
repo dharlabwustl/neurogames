@@ -36,3 +36,44 @@ for(const [id,lab] of Object.entries(labs)) {
     assert.deepEqual(grading.gradeStations(a,b.slice(1,4)),Array(3).fill('Reconsider'))
   })
 }
+
+import teaching from '../docs/cranial-teaching.js'
+import contrasts from '../docs/cranial-contrasts.js'
+import maps from '../docs/cranial-maps.js'
+
+test('each step has a question, each lesson a memory cue and two prediction routes',()=>{
+  for(const [id,lesson] of Object.entries(labs)){
+    const prompts=teaching[id].split('|')
+    assert.ok(prompts.pop().length>10)
+    assert.equal(prompts.length,lesson.steps.length,id)
+    assert.ok(prompts.every(q=>q.endsWith('?')),id)
+    if(maps.reflexes[id])continue
+    const {conditions,rows}=contrasts[id]
+    assert.equal(conditions.length,2)
+    assert.ok(rows.length>=5)
+    for(const [label,a,b,why] of rows){
+      assert.ok(label&&a&&b&&why,id)
+      assert.notEqual(a,b)
+    }
+  }
+})
+test('a failed afferent follows the stimulus, a failed efferent follows the observed side',()=>{
+  for(const id of ['light','blink','gag']){
+    for(const side of [0,1]){
+      const intact=maps.reflexModel(id,side,0)
+      assert.deepEqual(intact.results,[intact.action,intact.action])
+      assert.deepEqual(maps.reflexModel(id,side,side+1).results,['No response','No response'])
+      assert.deepEqual(maps.reflexModel(id,1-side,side+1).results,intact.results)
+      for(const stimulus of [0,1]){
+        const model=maps.reflexModel(id,stimulus,side+3)
+        assert.equal(model.results[side],'No response')
+        assert.equal(model.results[1-side],intact.action)
+        assert.equal(model.rows.length,7)
+      }
+    }
+  }
+})
+test('relative input asymmetry reduces constriction rather than abolishing it',()=>{
+  assert.deepEqual(maps.reflexModel('swing',1,2).results,['Less constriction','Less constriction'])
+  assert.deepEqual(maps.reflexModel('swing',0,2).results,['Constricts','Constricts'])
+})

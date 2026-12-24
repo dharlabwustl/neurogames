@@ -71,41 +71,66 @@ function mountCranialLab() {
   get('basic').onclick=()=>level(false)
   get('advanced').onclick=()=>level(true)
 
-  const opened=new Set()
-  let current=0
-  const map=steps.map((step,i)=>{
-    if(i) get('diagram').insertAdjacentHTML('beforeend','<svg viewBox="0 0 35 17" aria-hidden="true"><path d="M17 0 Q22 7 17 15 M12 9L17 15L23 11" stroke="#86ead4" stroke-width="2" fill="none"/></svg>')
+  mountPrediction(id,get,shuffled)
+  const questions=teaching[id].split('|')
+  const memory=questions.pop()
+  const reflex=reflexes[id]
+  const initial=id==='swing'?1:0
+  const modes=reflex?['Stimulate left','Stimulate right']:['Main route',...contrasts[id].conditions]
+  const progress=modes.map(()=>({current:0,opened:new Set()}))
+  let mode=reflex?initial:0
+  const mirror=text=>text.replace(/\b(left|right)\b/gi,s=>({Left:'Right',Right:'Left',left:'right',right:'left'})[s])
+  modes.forEach((label,index)=>{
     const b=document.createElement('button')
-    b.onclick=()=>showStep(i,true)
-    get('diagram').append(b)
-    return b
+    b.textContent=label
+    b.onclick=()=>{mode=index;showStep(progress[mode].current)}
+    get('switches').append(b)
   })
-  function showStep(i,focus=false) {
-    current=i
-    const [cue,name,explanation]=steps[i]
+  function showStep(i,focus=false){
+    const state=progress[mode]
+    state.current=i
+    const {opened}=state
+    const swap=reflex&&mode!==initial
+    const compare=!reflex&&mode>0
+    const route=compare?contrasts[id].rows.map(row=>[row[0],row[mode],row[3]]):
+      swap?steps.map(step=>step.map(mirror)):steps
+    const [cue,name,explanation]=route[i]
     const visible=opened.has(i)
-    get('count').textContent='Must know · '+(i+1)+' / '+steps.length
-    get('question').textContent=cue+' — which structure or event belongs here?'
-    get('explain').innerHTML=visible?'<strong>'+name+'</strong><p>'+explanation+'</p>':''
+    const total=route.length
+    get('task').textContent=compare?'Follow the comparison: '+modes[mode]+'.':swap?mirror(task):task
+    get('count').textContent=(compare?'Compare':'Must know')+' · '+(i+1)+' / '+total
+    get('question').textContent=compare?modes[mode]+' · '+cue+'?':swap?mirror(questions[i]):questions[i]
+    get('explain').innerHTML=visible?'<strong>'+name+'</strong><p>'+explanation+'</p><small>'+(compare?'Contrast: '+modes[3-mode]+' → '+contrasts[id].rows[i][3-mode]:memory)+'</small>':''
     get('reveal').textContent=visible?'Hide answer':'Reveal answer'
     get('reveal').setAttribute('aria-expanded',visible)
     get('prev').disabled=i===0
-    get('next').disabled=i===steps.length-1
-    map.forEach((b,j)=>{
-      b.textContent=opened.has(j)?(j+1)+' · '+steps[j][1]:'Step '+(j+1)+' · ?'
-      if(j===i) b.setAttribute('aria-current','step')
-      else b.removeAttribute('aria-current')
+    get('next').disabled=i===total-1
+    Array.from(get('switches').children).forEach((b,j)=>b.setAttribute('aria-pressed',mode===j))
+    let stage=0
+    while(stage<=i&&opened.has(stage))stage++
+    get('drawing').innerHTML=reflex?reflexDrawing(id,mode,0,stage,total):(!compare&&projection(id,opened,i,steps))||stimulusSketch(id,compare?mode-1:0,stage===total)
+    get('route').textContent=route.map((r,j)=>opened.has(j)?r[1]:'…').join(' → ')
+    get('diagram').replaceChildren()
+    route.forEach((r,j)=>{
+      const b=document.createElement('button')
+      b.textContent=(j+1)+(opened.has(j)?' ✓':'')
+      b.dataset.open=opened.has(j)
+      b.setAttribute('aria-label','Step '+(j+1)+(opened.has(j)?': '+r[1]:''))
+      if(j===i)b.setAttribute('aria-current','step')
+      b.onclick=()=>showStep(j,true)
+      get('diagram').append(b)
     })
-    if(focus) get('question').focus()
+    if(focus)get('question').focus()
   }
   get('reveal').onclick=()=>{
-    if(opened.has(current)) opened.delete(current)
+    const {current,opened}=progress[mode]
+    if(opened.has(current))opened.delete(current)
     else opened.add(current)
     showStep(current)
   }
-  get('prev').onclick=()=>showStep(current-1,true)
-  get('next').onclick=()=>showStep(current+1,true)
-  get('hide').onclick=()=>{opened.clear();showStep(0,true)}
+  get('prev').onclick=()=>showStep(progress[mode].current-1,true)
+  get('next').onclick=()=>showStep(progress[mode].current+1,true)
+  get('hide').onclick=()=>{progress[mode].opened.clear();showStep(0,true)}
   showStep(0)
 
   const names=steps.map(step=>step[1])
@@ -182,8 +207,37 @@ function mountCranialLab() {
     get('score').textContent=cases.map((c,i)=>'Case '+(i?'B':'A')+': '+c.slice(1,4).join(' · ')+'\n'+c[4]).join('\n\n')
   }
   paint()
-  get('followup').textContent=deeper[id][0]
-  get('reason').innerHTML='<p>'+deeper[id][1]+'</p><strong>Connect it to the examination</strong><p>'+row.pathway+'</p>'
+  const cards=[deeper[id]]
+  if(id==='light'||id==='swing')cards.push(...pupilRounds)
+  else if(reflexes[id]){
+    const [,organ,input,output]=reflexes[id]
+    cards.push(
+      ['Both sides respond to right stimulation only. Why not blame both motor nerves?',
+        'One stimulus already activated both outputs. The failed condition points to left '+input+' input in this simplified arc.'],
+      ['What if only the right '+organ+' responds, regardless of stimulus side?',
+        'Each input can recruit the right response. Consider the left '+output+' pathway or its effector. A missing response alone is not a diagnosis.'])
+  }else{
+    const {conditions,rows}=contrasts[id]
+    for(const [label,a,b,why] of rows)cards.push([
+      label+' · What changes when you switch from “'+conditions[0]+'” to “'+conditions[1]+'”?',
+      a+' → '+b+'. '+why])
+  }
+  for(const [observation,fit,site,finding,why] of cases)cards.push([observation+' What would you predict next?',fit+' · '+site+'. '+finding+'. '+why])
+  let card=0
+  function showCard(index){
+    card=index
+    get('roundCount').textContent='CLINICAL REASONING · '+(index+1)+' / '+cards.length
+    get('followup').textContent=cards[index][0]
+    get('reason').innerHTML='<p>'+cards[index][1]+'</p>'+(index===0?'<strong>Connect it to the examination</strong><p>'+row.pathway+'</p>':'')
+    get('reason').hidden=true
+    get('why').textContent='Reveal answer'
+    get('why').setAttribute('aria-expanded','false')
+    get('priorCard').disabled=index===0
+    get('nextCard').disabled=index===cards.length-1
+  }
+  get('priorCard').onclick=()=>showCard(card-1)
+  get('nextCard').onclick=()=>showCard(card+1)
+  showCard(0)
   get('why').onclick=()=>{
     const open=get('reason').hidden
     get('reason').hidden=!open

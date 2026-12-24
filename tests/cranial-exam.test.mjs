@@ -35,3 +35,26 @@ test('every linked examination has advanced content and acuity has two ordered p
   }
   assert.equal(pathways.acuityClues.length,8)
 })
+
+import assignments from '../docs/acuity-assignment.js'
+test('five routes grade order, omissions, distractors and extra steps',()=>{
+  const {acuityRoutes,gradeAcuity}=assignments
+  assert.equal(acuityRoutes.length,5)
+  for(const item of acuityRoutes) {
+    const [,route,extras]=item
+    assert.equal(new Set([...route,...extras]).size,route.length+2)
+    assert.ok(gradeAcuity(item,route,false).correct)
+    for(const attempt of [[...route].reverse(),route.slice(1),route.slice(0,-1),[extras[0]],[...route,extras[1]]])
+      assert.equal(gradeAcuity(item,attempt,false).correct,false)
+  }
+})
+test('advanced cases require both site and explanation',()=>{
+  const {acuityCases,gradeAcuity}=assignments
+  assert.equal(acuityCases.length,10)
+  for(const item of acuityCases) {
+    const [,sites,reasons]=item
+    for(const site of [...sites,undefined]) for(const reason of [...reasons,undefined]) {
+      assert.equal(gradeAcuity(item,[site,reason],true).correct,site===sites[0] && reason===reasons[0])
+    }
+  }
+})

@@ -17,6 +17,15 @@ summary{margin:0}
 dd{margin:4px 0 15px}
 button:disabled{opacity:.5}
 footer a{display:inline-block;margin-right:14px;padding:6px 0}
+#practice-switch,.attempt nav{justify-content:flex-start}
+#practice-switch button[aria-pressed=true],.attempt button[aria-pressed=true]{background:#86ead4;color:#081522}
+.attempt fieldset{border:0;padding:0;margin:16px 0;min-width:0}
+.attempt legend{color:#86ead4;font-weight:600}
+.attempt button{text-align:left;overflow-wrap:anywhere}
+.attempt .feedback,.attempt .sequence{color:#ffda99;white-space:pre-line}
+.attempt .paging{justify-content:space-between;border-top:1px solid #34516b;padding-top:12px}
+.attempt h2{font-size:1.2rem}
+.attempt [hidden]{display:none}
 </style>
 <main>
 <a id="back" href="cranial-exam.html">← Cranial nerve examinations</a>
@@ -29,5 +38,6 @@ footer a{display:inline-block;margin-right:14px;padding:6px 0}
 </main>
 <script src="cranial-exam.js"></script>
 <script src="reveal-flow.js"></script>
+<script src="acuity-assignment.js"></script>
 <script src="cranial-pathway.js"></script>
 </html>

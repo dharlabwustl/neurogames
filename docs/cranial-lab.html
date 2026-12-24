@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trace it from memory · NeuroUnbox</title>
+<link rel="stylesheet" href="sensory-map.css">
+<script defer src="mobile.js"></script>
+<style>
+main{max-width:960px}
+h1{margin-bottom:6px}
+p,footer{color:#bed3e5}
+small,strong{color:#86ead4}
+h2{font-size:1.35rem;line-height:1.35;margin:.55em 0}
+section,aside{padding:18px;border:1px solid #34516b;border-radius:16px;background:#102438;min-width:0;margin:14px 0}
+[hidden]{display:none!important}
+button[aria-pressed=true]{background:#86ead4;color:#081522}
+button:disabled{opacity:.5;cursor:default}
+button{overflow-wrap:anywhere}
+#lesson{display:grid;grid-template-columns:.9fr 1.1fr;gap:14px;align-items:start}
+#lesson section{position:sticky;top:12px}
+#diagram{display:grid;justify-items:center}
+#diagram button{width:100%;font-size:14px;min-height:38px}
+#diagram button[aria-current]{border:2px solid #ffce82}
+#diagram svg{height:17px;width:35px}
+.pager{justify-content:space-between;border-top:1px solid #34516b;padding-top:14px;margin:18px 0 0}
+#explain,#reason{border-left:3px solid #86ead4;padding-left:13px;margin-top:16px}
+#explain p{margin:6px 0}
+#trail,#result,#score{color:#ffda99;line-height:1.6;white-space:pre-line}
+#bank{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
+#stations{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.station{padding:12px;background:#081522;border-radius:10px}
+.station button{display:block;width:100%;text-align:left;font-size:14px;margin-top:8px}
+.station p{font-size:14px;margin:8px 0}
+footer a{display:inline-block;margin:8px 14px 0 0}
+@media(max-width:720px){
+ #lesson,#stations{grid-template-columns:1fr;gap:8px}
+ #lesson section{position:static;grid-row:1;margin-bottom:0}
+ aside,section{padding:13px}
+ #lesson aside{margin-top:0}
+ #bank button{font-size:14px;padding:8px}
+}
+</style>
+<main>
+<a id="back" href="cranial-exam.html">← Cranial nerve examinations</a>
+<h1>Trace it from memory</h1>
+<div id="lab" hidden>
+<small>TRACE IT FROM MEMORY</small>
+<p id="prompt"></p>
+<nav aria-label="Learning level"><button id="basic" aria-pressed="true">Essentials</button><button id="advanced" aria-pressed="false">Advanced</button></nav>
+<div id="essential">
+<p id="task"></p>
+<div id="lesson">
+<aside><small>PATHWAY MAP</small><div id="diagram"></div>
+<p>Choose a step to revisit it. Gold marks the current step.</p><button id="hide">Hide all</button></aside>
+<section>
+<small id="count"></small><h2 id="question" tabindex="-1"></h2>
+<button class="primary" id="reveal" aria-controls="explain">Reveal answer</button>
+<div id="explain" aria-live="polite"></div>
+<nav class="pager"><button id="prev">Previous</button><button id="next">Next</button></nav>
+</section>
+</div>
+<section>
+<small>RECALL DRILL</small>
+<h2>Rebuild the route</h2>
+<p id="drill"></p>
+<div id="trail" aria-live="polite"></div><div id="bank"></div>
+<nav><button class="primary" id="check">Check</button><button id="undo">Undo</button><button id="reset">Shuffle &amp; restart</button><button id="answer">Show route</button></nav>
+<div role="status" id="result"></div>
+</section>
+</div>
+<div id="challenge" hidden>
+<section>
+<small>ADVANCED · LOCALISE AND EXPLAIN</small>
+<h2>Which finding changes the localisation?</h2>
+<nav aria-label="Compare cases"><button id="first">Case A</button><button id="second">Case B</button></nav>
+<h2 id="scenario" tabindex="-1"></h2>
+<p>Choose the best fit at each station. Use the same choices for the contrasting case.</p>
+<div id="stations"></div>
+<nav><button class="primary" id="grade">Check map</button><button id="clear">Try again</button><button id="compare">Compare both cases</button></nav>
+<div id="score" role="status"></div>
+<nav class="pager"><button id="earlier">Previous</button><button id="later">Next</button></nav>
+</section>
+<section>
+<small>CLINICAL REASONING</small><h2 id="followup"></h2>
+<button id="why" aria-controls="reason" aria-expanded="false">Reveal answer</button>
+<div id="reason" hidden></div>
+</section>
+</div>
+<a id="explore">Review the examination pathway →</a>
+</div>
+<footer>Selected teaching routes, not complete wiring diagrams. Cases are comparisons, not diagnostic rules or procedure instructions. Independent clinical review pending.
+<div id="references"></div></footer>
+</main>
+<script src="cranial-exam.js"></script>
+<script src="cranial-pathway.js"></script>
+<script src="cranial-labs.js"></script>
+<script src="cranial-lab.js"></script>
+</html>

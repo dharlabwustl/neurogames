@@ -104,12 +104,10 @@ function mountExam() {
     link.textContent = 'Explore '+row.name+' →'
     button.after(link)
     const lesson = document.createElement("a")
-    if(row.id==="acuity") {
-      lesson.href = "acuity-lab.html"
-      lesson.textContent = "Visual acuity · Trace it from memory →"
-      lesson.className = "lesson-link"
-      link.after(lesson)
-    }
+    lesson.href = row.id==="acuity" ? "acuity-lab.html" : "cranial-lab.html?id="+row.id
+    lesson.textContent = row.name+" · Trace it from memory →"
+    lesson.className = "lesson-link"
+    link.after(lesson)
     function render() {
       const expanded = open.has(row.id)
       link.hidden = !expanded

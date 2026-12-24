@@ -134,6 +134,7 @@ function mountPathway() {
       panel.insertAdjacentHTML('beforeend','<h2>Where could acuity be lost?</h2><p>Select a finding to compare possible sites.</p>'+
         acuityClues.map(([finding,site])=>'<details><summary>'+finding+'</summary><p>'+site+'</p></details>').join(''))
     }
+    mountAcuityAssignment(panel,level)
     sources.push(['Retinal streams','https://pubmed.ncbi.nlm.nih.gov/33832683/'],
       ['Visual anatomy','https://pubmed.ncbi.nlm.nih.gov/23733119/'],
       ['Fields and OCT','https://pubmed.ncbi.nlm.nih.gov/34488042/'],
@@ -154,4 +155,4 @@ function mountPathway() {
   document.querySelector('#references').innerHTML = sources.map(([label,url])=>'<a href="'+url+'">'+label+'</a>').join('')
 }
 if(typeof module!=='undefined') module.exports = {acuityFlow,acuityClues,deeper}
-else mountPathway()
+else if(document.getElementById('detail')) mountPathway()

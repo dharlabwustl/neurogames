@@ -295,3 +295,31 @@ LGN layer pairs are alternatives, not serial synapses. The final prediction
 assumes whole-tract loss, not a deficit inferred from a single fibre.
 See [LGN anatomy](https://www.ncbi.nlm.nih.gov/books/NBK541137/) and
 [Meyer loop](https://pmc.ncbi.nlm.nih.gov/articles/PMC7089649/).
+
+The original visual acuity page pairs its Study view with an Assignment:
+[five ordered routes](docs/cranial-pathway.html?id=acuity&mode=assignment)
+and [ten two-part cases](docs/cranial-pathway.html?id=acuity&level=advanced&mode=assignment).
+Cases ask for the best site and mechanism among the options, not a definitive
+diagnosis. Attempts persist between questions and Study on the current page.
+Sources and clinical review status are the same as for the original chapter.
+
+## Cranial nerve memory labs
+
+Reveal a row in the [examination table](docs/cranial-exam.html), then choose
+**Trace it from memory**. The original acuity lab is unchanged. The other 32
+[guided labs](docs/cranial-lab.html?id=blink) each follow one named branch or
+structural sequence. Essentials includes stepwise recall and two distractors.
+Advanced compares two authored examples with separate answers at three stations.
+Navigation retains work while the page is open. These comparisons are not
+diagnoses inferred from connectivity. Fibre crossings and cortical contributions
+are selected teaching patterns; individual boundaries and innervation vary.
+The fundus exercise follows anatomy rather than a reflex; balance samples one
+sensory contribution. No coma procedure or feeding protocol is implied.
+
+See the row sources plus Clinical Methods on [eye movements](https://www.ncbi.nlm.nih.gov/books/NBK406/),
+[trigeminal](https://www.ncbi.nlm.nih.gov/books/NBK384/),
+[facial and taste](https://www.ncbi.nlm.nih.gov/books/NBK385/),
+[IX and X](https://www.ncbi.nlm.nih.gov/books/NBK386/),
+[vestibular reflexes](https://www.ncbi.nlm.nih.gov/books/NBK10987/) and
+[vestibulocochlear anatomy](https://www.ncbi.nlm.nih.gov/books/NBK537359/).
+Independent anatomy and clinical review pending.

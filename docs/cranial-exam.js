@@ -99,26 +99,23 @@ function mountExam() {
       '<td><button type="button"></button></td><td>'+refs+'</td>'
     const button = tr.querySelector('button')
     tr.id = row.id
-    const link = document.createElement('a')
-    link.href = 'cranial-pathway.html?id='+row.id
-    link.textContent = 'Explore '+row.name+' →'
-    button.after(link)
-    const lesson = document.createElement("a")
-    lesson.href = row.id==="acuity" ? "acuity-lab.html" : "cranial-lab.html?id="+row.id
-    lesson.textContent = row.name+" · Trace it from memory →"
-    lesson.className = "lesson-link"
-    link.after(lesson)
-    const build = row.id==="acuity" ? document.createElement("a") : null
-    if(build){
-      build.href="acuity-build.html"
-      build.textContent="Visual acuity · Build the pathway →"
-      lesson.after(build)
-    }
+    const destinations = row.id==="acuity" ? [
+      ["acuity-build.html","Visual acuity · Build the pathway →"]
+    ] : [
+      ["cranial-pathway.html?id="+row.id,"Explore "+row.name+" →"],
+      ["cranial-lab.html?id="+row.id,row.name+" · Trace it from memory →"]
+    ]
+    const links = destinations.map(([href,text],i)=>{
+      const link = document.createElement("a")
+      link.href = href
+      link.textContent = text
+      if(i) link.className = "lesson-link"
+      button.parentElement.append(link)
+      return link
+    })
     function render() {
       const expanded = open.has(row.id)
-      link.hidden = !expanded
-      lesson.hidden = !expanded
-      if(build) build.hidden = !expanded
+      for(const link of links) link.hidden = !expanded
       button.setAttribute('aria-expanded',expanded)
       button.textContent = expanded ? row.pathway : 'Reveal pathway'
       if(expanded) button.insertAdjacentHTML('beforeend','<small>Hide pathway</small>')

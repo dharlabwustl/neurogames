@@ -30,12 +30,39 @@ button:disabled{opacity:.5;cursor:default}
 #side{justify-content:center}
 #cue{font-size:.94rem}
 @media(max-width:680px){#lesson{display:flex;flex-direction:column}#lesson>*{width:100%}aside,section{padding:13px}#diagram svg{max-height:300px}}
+[hidden]{display:none!important}
+#lesson.clinical{display:block}
+#mapping{margin:16px 0}
+#mapping h2{margin-top:4px}
+#target{display:grid;grid-template-columns:150px 1fr;gap:20px;align-items:center}
+#target svg{width:100%}
+#stations{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.station{padding:12px;background:#081522;border-radius:10px}
+.station p{margin:6px 0 0;font-size:14px}
+.station button{font-size:14px;padding:7px 10px}
+.station button[aria-pressed=true]{outline:2px solid #ffce82}
+#score{color:#ffda99}
+@media(max-width:650px){#stations,#target{grid-template-columns:1fr}#target svg{width:115px;margin:auto}#target{gap:0}}
 </style>
 <main>
 <a href="cranial-exam.html#acuity">← Cranial nerve examinations</a>
 <h1>Visual acuity</h1>
 <small>TRACE IT FROM MEMORY</small>
 <nav aria-label="Learning level"><button id="basic">Essentials</button><button id="advanced">Advanced</button></nav>
+<section id="mapping" hidden>
+<small>ADVANCED · RETINOTOPY</small>
+<h2>Trace one signal through the fine-detail channel</h2>
+<div id="target"><div id="field"></div><div>
+<strong id="scenario"></strong>
+<p>Patient’s view. Follow the gold point through one eye. Choose one answer at each station, then check your map.</p>
+<nav id="eye" aria-label="Eye tested"><button>Left eye</button><button>Right eye</button></nav>
+<nav id="quadrant" aria-label="Visual field quadrant"><button>Upper left</button><button>Upper right</button><button>Lower left</button><button>Lower right</button></nav>
+</div></div>
+<div id="stations"></div>
+<nav><button class="primary" id="grade">Check map</button><button id="clear">Try again</button><button id="compare">Compare both eyes</button></nav>
+<div role="status" id="score"></div>
+</section>
+<h2 id="clinical" hidden>Apply it · Clinical reasoning</h2>
 <div id="lesson">
 <aside>
 <div id="diagram"></div>
@@ -60,6 +87,7 @@ button:disabled{opacity:.5;cursor:default}
 <div role="status" id="result"></div>
 </section>
 <footer>Teaching schematic, not a visual acuity test. Routes show selected projections, not every synapse. Clinical examples require independent review.
+<a href="https://www.ncbi.nlm.nih.gov/books/NBK541137/">LGN layers</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7089649/">Meyer loop</a>
 <p><a href="https://www.ncbi.nlm.nih.gov/books/NBK11509/">Webvision · Visual acuity</a> ·
 <a href="https://www.ncbi.nlm.nih.gov/books/NBK553189/">Visual pathway anatomy</a> ·
 <a href="https://www.ncbi.nlm.nih.gov/books/NBK220/">Clinical Methods · Visual fields</a> ·

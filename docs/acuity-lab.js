@@ -121,8 +121,103 @@ function drawTrace(side,depth) {
   return '<svg viewBox="0 0 320 '+height+'" role="img" aria-label="Patient’s view. Follow the highlighted detail '+side+' of fixation.">'+body+'</svg>'
 }
 
+function retinotopy(eye,field,upper) {
+  const crossed = eye===field
+  const {hemisphere} = traceDetail(field)
+  const vertical = upper?'Inferior':'Superior'
+  const horizontal = crossed?'nasal':'temporal'
+  const layers = crossed?'4 and 6':'3 and 5'
+  return [
+    ['Retinal quadrant', ['Superior nasal','Superior temporal','Inferior nasal','Inferior temporal'],
+      vertical+' '+horizontal,'Reverse both axes. The '+field+' field falls on the '+hemisphere+' half of each retina, which is '+horizontal+' in the '+eye+' eye.'],
+    ['Chiasm', ['Crosses','Stays ipsilateral'],crossed?'Crosses':'Stays ipsilateral',
+      'Nasal retinal axons cross. Temporal retinal axons do not. Follow the retina, not the name of the field.'],
+    ['Optic tract', ['Left','Right'],hemisphere==='left'?'Left':'Right',
+      'Both eyes send the '+field+' visual field to the '+hemisphere+' tract.'],
+    ['Parvocellular LGN layers for this eye', ['1 and 2','3 and 5','4 and 6'],layers,
+      'The '+eye+' eye is '+(crossed?'contralateral (1, 4, 6)':'ipsilateral (2, 3, 5)')+' to this lateral geniculate nucleus. Exclude magnocellular layers 1 and 2. These are parallel target layers, not successive stops.'],
+    ['Optic radiation', ['Temporal · Meyer loop','Parietal'],upper?'Temporal · Meyer loop':'Parietal',
+      'The '+(upper?'upper field maps to inferior retina and the temporal sweep.':'lower field maps to superior retina and the parietal route.')],
+    ['Calcarine bank in V1', ['Upper · cuneus','Lower · lingual gyrus'],upper?'Lower · lingual gyrus':'Upper · cuneus',
+      'The vertical map remains inverted. The '+(upper?'upper':'lower')+' field reaches the '+(upper?'lower':'upper')+' bank in the '+hemisphere+' hemisphere.'],
+    ['Principal V1 input layer', ['4Cα','4Cβ','2–3'],'4Cβ',
+      'Parvocellular projections mainly reach 4Cβ. Magnocellular projections mainly reach 4Cα. The bank encodes location; the layer distinguishes input streams.'],
+    ['Prediction: complete loss of this optic tract', ['One eye blind','Left field in both eyes','Right field in both eyes'],
+      (field==='left'?'Left':'Right')+' field in both eyes','A whole tract carries both quadrants from the opposite hemifield of both eyes. A smaller radiation lesion may spare one quadrant.']
+  ]
+}
+
+function mountMapping(el) {
+  let eye='right', quadrant=1
+  const attempts=new Map()
+  function show() {
+    const upper=quadrant<2
+    const field=quadrant%2?'right':'left'
+    const key=eye+quadrant
+    const rows=retinotopy(eye,field,upper)
+    if(!attempts.has(key)) attempts.set(key,[])
+    const answers=attempts.get(key)
+    el('score').textContent=''
+    el('scenario').textContent=eye.toUpperCase()+' EYE · '+(upper?'Upper ':'Lower ')+field+' visual field'
+    el('field').innerHTML=`<svg viewBox="0 0 160 160" role="img" aria-label="${el('scenario').textContent}">
+      <circle cx="80" cy="80" r="72" fill="#081522" stroke="#7092ae"/>
+      <path d="M8 80H152 M80 8V152" stroke="#7092ae" stroke-dasharray="4 4"/>
+      <path d="M74 80h12 M80 74v12" stroke="white" stroke-width="2"/>
+      <circle cx="${field==='left'?51:109}" cy="${upper?51:109}" r="7" fill="#ffce82"/></svg>`
+    for(const [i,b] of Array.from(el('eye').children).entries()) {
+      const side=i?'right':'left'
+      b.setAttribute('aria-pressed',eye===side)
+      b.onclick=()=>{eye=side;show()}
+    }
+    for(const [i,b] of Array.from(el('quadrant').children).entries()) {
+      b.setAttribute('aria-pressed',quadrant===i)
+      b.onclick=()=>{quadrant=i;show()}
+    }
+    el('stations').replaceChildren()
+    const notes=rows.map(([label,options],i)=>{
+      const block=document.createElement('div')
+      block.className='station'
+      block.innerHTML='<strong>'+(i+1)+' · '+label+'</strong><nav></nav><p></p>'
+      const group=block.querySelector('nav')
+      group.setAttribute('aria-label',label)
+      for(const option of options) {
+        const button=document.createElement('button')
+        button.textContent=option
+        button.setAttribute('aria-pressed',answers[i]===option)
+        button.onclick=()=>{
+          answers[i]=option
+          for(const b of group.children) b.setAttribute('aria-pressed',b===button)
+          block.querySelector('p').textContent=''
+          el('score').textContent=''
+        }
+        group.append(button)
+      }
+      el('stations').append(block)
+      return block.querySelector('p')
+    })
+    el('grade').onclick=()=>{
+      let correct=0
+      rows.forEach(([, ,expected,why],i)=>{
+        const ok=answers[i]===expected
+        if(ok) correct++
+        notes[i].textContent=!answers[i]?'Choose an answer.':(ok?'Correct. ':'Reconsider. ')+why
+      })
+      el('score').textContent=correct+' / '+rows.length+' correct. '+(correct===rows.length?'Switch eyes without changing the point. Which three anatomical answers change?':'Review the feedback at each station.')
+    }
+    el('clear').onclick=()=>{attempts.delete(key);show()}
+    el('compare').onclick=()=>{
+      const other=eye==='left'?'right':'left'
+      const alternate=retinotopy(other,field,upper)
+      el('score').textContent='Same point, different eye. '+rows.slice(0,4).map(([label,,answer],i)=>
+        label+': '+eye+' eye — '+answer+'; '+other+' eye — '+alternate[i][2]+'.').join(' ')+
+        ' The tract, radiation and cortical destination stay the same.'
+    }
+  }
+  show()
+}
 function mountLab() {
   const el = id=>document.getElementById(id)
+  mountMapping(el)
   let side='right', level=0
   const positions=[0,0], revealed=new Set()
   function render() {
@@ -145,7 +240,12 @@ function mountLab() {
     el('next').disabled=i===cards.length-1
     el('basic').setAttribute('aria-pressed',level===0)
     el('advanced').setAttribute('aria-pressed',level===1)
-    const depth=level ? (open?7:0) : i+Number(open)
+    el("mapping").hidden=!level
+    el("clinical").hidden=!level
+    el("lesson").classList.toggle("clinical",Boolean(level))
+    el("diagram").parentElement.hidden=Boolean(level)
+    el("bank").parentElement.hidden=Boolean(level)
+    const depth=i+Number(open)
     el('diagram').innerHTML=drawTrace(side,depth)
     el('cue').textContent='Patient’s view. Fixation is at the centre of E. Follow the gold dot, not the whole letter.'+
       (depth>=4?' Dashed = crossed fibres; solid = uncrossed.':'')
@@ -190,5 +290,5 @@ function mountLab() {
   el('answer').onclick=()=>{el('result').textContent='Reference: '+route.map(step=>step[0]).join(' → ')}
   reset()
 }
-if(typeof module!=='undefined') module.exports={traceDetail,lessons,assess,route,drawTrace}
+if(typeof module!=='undefined') module.exports={traceDetail,lessons,assess,route,drawTrace,retinotopy}
 else mountLab()

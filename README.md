@@ -288,3 +288,10 @@ branches are real but outside that route. Independent clinical review pending.
 Sources: [Webvision](https://www.ncbi.nlm.nih.gov/books/NBK11509/),
 [Clinical Methods](https://www.ncbi.nlm.nih.gov/books/NBK220/) and
 [homonymous hemianopia](https://pmc.ncbi.nlm.nih.gov/articles/PMC4181645/).
+
+Advanced in the acuity lab uses a separate retinotopy exercise. Select one eye
+and one of four field quadrants to trace a representative parvocellular input.
+LGN layer pairs are alternatives, not serial synapses. The final prediction
+assumes whole-tract loss, not a deficit inferred from a single fibre.
+See [LGN anatomy](https://www.ncbi.nlm.nih.gov/books/NBK541137/) and
+[Meyer loop](https://pmc.ncbi.nlm.nih.gov/articles/PMC7089649/).

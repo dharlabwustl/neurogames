@@ -20,3 +20,17 @@ test('recall drill distinguishes incomplete, reversed, off-route and complete an
   assert.match(lab.assess(correct),/^Correct\./)
   assert.match(lab.assess([...correct,10]),/step 10/)
 })
+
+test('advanced: changing eyes changes retinal half, crossing and P layers only',()=>{
+  for(const field of ['left','right']) for(const upper of [true,false]) {
+    const crossed=lab.retinotopy(field,field,upper)
+    const same=lab.retinotopy(field==='right'?'left':'right',field,upper)
+    assert.deepEqual(crossed.flatMap((row,i)=>row[2]!==same[i][2]?[i]:[]),[0,1,3])
+    assert.equal(crossed[3][2],'4 and 6')
+    assert.equal(same[3][2],'3 and 5')
+    assert.equal(crossed[2][2],field==='right'?'Left':'Right')
+    assert.equal(crossed[4][2],upper?'Temporal · Meyer loop':'Parietal')
+    assert.equal(crossed[5][2],upper?'Lower · lingual gyrus':'Upper · cuneus')
+    for(const [,options,expected] of [...crossed,...same]) assert.ok(options.includes(expected))
+  }
+})

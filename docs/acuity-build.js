@@ -13,6 +13,18 @@ function board(title,task,rows,paths,extras,lesson){
 }
 
 const boards=[
+  board('Essentials',
+    'How does a tiny letter reach visual cortex? Build one route from the cornea to the occipital pole. Use 11 names and leave two out. Skip side branches and the steps for naming the letter.',
+    [
+      ['cornea','Cornea',6],['lens','Lens',7],['cone','Foveal cones',8],
+      ['bipolar','Bipolar cells',9],['ganglion','Retinal ganglion cells',10],
+      ['nerve','Optic nerve (II)',16],['chiasm','Optic chiasm',15],
+      ['tract','Optic tract',14],['lgn','Lateral geniculate nucleus',13],
+      ['radiations','Optic radiations',12],['v1','Primary visual cortex at occipital pole',18]
+    ],
+    ['cornea lens cone bipolar ganglion nerve chiasm tract lgn radiations v1'],
+    [['pretectum','Pretectal nuclei'],['ciliary','Ciliary ganglion']],
+    'The cornea and lens focus the letter. Foveal cones sample its edges, and bipolar cells relay the signal to ganglion cells. Their axons form the optic nerve. At the chiasm, nasal fibres cross. Each tract now carries the opposite visual field. The lateral geniculate nucleus relays the signal through the optic radiations to visual cortex.'),
   board('From light to a letter',
     'Build the optical path from the tear film, then follow the fine-detail signal to recognition. Add three parallel retinal targets along the way for reflexes, orienting and biological timing.',
     [

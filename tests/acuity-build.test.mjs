@@ -24,9 +24,18 @@ for(const model of boards){
   })
 }
 test('macular paths preserve hemifields, eye-specific LGN layers and near-response branches',()=>{
-  const [,eyes,streams,near]=boards
+  const [,,eyes,streams,near]=boards
   for(const key of ['rnPath:leftTract','ltPath:leftTract','lnPath:rightTract','rtPath:rightTract'])assert.ok(eyes.arrows.has(key))
   for(const key of ['pc:beta','pi:beta','mc:alpha','mi:alpha'])assert.ok(streams.arrows.has(key))
   assert.ok(near.arrows.has('short:iris')&&near.arrows.has('short:muscle'))
   assert.ok(!near.arrows.has('cg:rectus'))
+})
+
+test('Essentials is a single route from cornea to V1 with two distractors',()=>{
+  const [core]=boards
+  assert.equal(core.title,'Essentials')
+  assert.equal(Object.keys(core.distractors).length,2)
+  const route='cornea lens cone bipolar ganglion nerve chiasm tract lgn radiations v1'.split(' ')
+  assert.deepEqual([...core.arrows],route.slice(1).map((id,i)=>route[i]+':'+id))
+  assert.ok(core.task.includes('Use '+route.length+' names'))
 })

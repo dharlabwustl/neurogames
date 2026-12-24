@@ -342,7 +342,9 @@ review before clinical teaching use. They are not instructions for performing te
 
 ### Visual acuity · free build
 
-The third link in the visual acuity cell opens [four free builds](docs/acuity-build.html).
+The third link in the visual acuity cell opens [Essentials and four detailed builds](docs/acuity-build.html).
+Essentials follows one simplified route from cornea to primary visual cortex,
+omitting intervening optical media, parallel outputs and recognition networks.
 They use the saved acuity lesson and assignment: a simplified optical and
 ventral route with parallel retinal targets, bilateral macular hemifields,
 representative geniculate streams, and the near triad. Arrows indicate ordered

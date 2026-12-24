@@ -182,7 +182,7 @@ function paint(message){
   })
 }
 for(const mode in hints)get(mode).onclick=()=>tool(mode)
-boards.forEach((b,i)=>get('rounds').append(button((i+1)+' · '+b.title,()=>select(i))))
+boards.forEach((b,i)=>get('rounds').append(button(i ? i+' · '+b.title : b.title,()=>select(i))))
 get('previous').onclick=()=>select(index-1)
 get('next').onclick=()=>select(index+1)
 get('search').oninput=tray

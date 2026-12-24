@@ -380,3 +380,28 @@ Congruity and compression patterns are clues, not absolute rules. See
 [chiasmal and retrochiasmal lesions](https://pmc.ncbi.nlm.nih.gov/articles/PMC10564022/)
 and [confrontation accuracy](https://pubmed.ncbi.nlm.nih.gov/20385890/).
 Independent clinical and anatomy review pending.
+
+### Olfaction · free build
+
+[Smell](docs/smell-build.html) follows one nostril to cortex, then explores
+ciliary signalling, glomerular coding and centrifugal modulation, selected
+strial projections, and smell versus taste and trigeminal irritation.
+Receptor groups are a simplified mammalian model. The striae have overlapping
+targets; the selected commissural route is not an obligatory crossing.
+See [transduction](https://www.ncbi.nlm.nih.gov/books/NBK11039/),
+[central pathways](https://doi.org/10.3233/JAD-231377) and
+[clinical assessment](https://pmc.ncbi.nlm.nih.gov/articles/PMC7909939/).
+Independent anatomy and clinical review pending.
+
+### Pupillary light reflex · free build
+
+[Light reflex](docs/light-build.html) starts with left illumination and both
+pupils. The four-neuron convention starts at retinal ganglion cells. Timing
+biases overlap. The posterior commissure represents a selected crossed route;
+not every axon crosses twice. Clinical comparisons are authored independently
+of graph connectivity. Pupil sparing cannot exclude aneurysm.
+See [retinal inputs](https://pmc.ncbi.nlm.nih.gov/articles/PMC5872002/),
+[pretectal circuits](https://pmc.ncbi.nlm.nih.gov/articles/PMC8869431/),
+[Edinger–Westphal neurons](https://pmc.ncbi.nlm.nih.gov/articles/PMC6957570/)
+and [third nerve palsy](https://pmc.ncbi.nlm.nih.gov/articles/PMC8727561/).
+Independent anatomy and clinical review pending.

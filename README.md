@@ -339,3 +339,16 @@ The original route drill is independent of the comparison exercises.
 See the chapter sources above and the [Merck Manual cranial nerve examination](https://www.merckmanuals.com/professional/neurologic-disorders/neurologic-examination/how-to-assess-the-cranial-nerves).
 The predictions, illustrations and clinical examples require independent specialist
 review before clinical teaching use. They are not instructions for performing tests.
+
+### Visual acuity · free build
+
+The third link in the visual acuity cell opens [four free builds](docs/acuity-build.html).
+They use the saved acuity lesson and assignment: a simplified optical and
+ventral route with parallel retinal targets, bilateral macular hemifields,
+representative geniculate streams, and the near triad. Arrows indicate ordered
+relationships; a branch from a bundle does not imply that every axon reaches
+that target. The chiasm marks the region of the retinohypothalamic departure,
+not a synapse. Eye-specific layers refer to the primate LGN; koniocellular
+targets vary. See [LGN anatomy](https://www.ncbi.nlm.nih.gov/books/NBK541137/),
+[retinal streams](https://pubmed.ncbi.nlm.nih.gov/33832683/) and the references
+in the advanced acuity lesson. Independent anatomy review pending.

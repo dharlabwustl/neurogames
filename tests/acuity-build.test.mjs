@@ -1,0 +1,32 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import build from '../docs/acuity-build.js'
+const {boards,gradeBuild}=build
+
+for(const model of boards){
+  test(model.title+' · labels, placement and directional grading',()=>{
+    const ids=Object.values(model.layout)
+    assert.equal(new Set(ids).size,ids.length)
+    assert.equal(new Set(Object.values(model.labels)).size,Object.keys(model.labels).length)
+    assert.equal(ids.length+Object.keys(model.distractors).length,Object.keys(model.labels).length)
+    assert.deepEqual(new Set([...model.arrows].flatMap(k=>k.split(':'))),new Set(ids))
+    const cells=ids.slice().reverse()
+    const edges=[...model.arrows].map(k=>k.split(':').map(id=>cells.indexOf(id)))
+    assert.ok(gradeBuild(model,cells,edges).complete)
+    assert.equal(gradeBuild(model,cells,[]).complete,false)
+    const reversed=edges.map(([a,b])=>[b,a])
+    assert.match(gradeBuild(model,cells,reversed).hint,/reversed/)
+    assert.equal(gradeBuild(model,cells,edges.slice(1)).missing.length,1)
+    const wrong=cells.slice()
+    wrong[0]=Object.keys(model.distractors)[0]
+    assert.match(gradeBuild(model,wrong,edges).hint,/outside/)
+    assert.ok(gradeBuild(model,cells,edges).complete)
+  })
+}
+test('macular paths preserve hemifields, eye-specific LGN layers and near-response branches',()=>{
+  const [,eyes,streams,near]=boards
+  for(const key of ['rnPath:leftTract','ltPath:leftTract','lnPath:rightTract','rtPath:rightTract'])assert.ok(eyes.arrows.has(key))
+  for(const key of ['pc:beta','pi:beta','mc:alpha','mi:alpha'])assert.ok(streams.arrows.has(key))
+  assert.ok(near.arrows.has('short:iris')&&near.arrows.has('short:muscle'))
+  assert.ok(!near.arrows.has('cg:rectus'))
+})

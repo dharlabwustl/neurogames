@@ -108,10 +108,17 @@ function mountExam() {
     lesson.textContent = row.name+" · Trace it from memory →"
     lesson.className = "lesson-link"
     link.after(lesson)
+    const build = row.id==="acuity" ? document.createElement("a") : null
+    if(build){
+      build.href="acuity-build.html"
+      build.textContent="Visual acuity · Build the pathway →"
+      lesson.after(build)
+    }
     function render() {
       const expanded = open.has(row.id)
       link.hidden = !expanded
       lesson.hidden = !expanded
+      if(build) build.hidden = !expanded
       button.setAttribute('aria-expanded',expanded)
       button.textContent = expanded ? row.pathway : 'Reveal pathway'
       if(expanded) button.insertAdjacentHTML('beforeend','<small>Hide pathway</small>')

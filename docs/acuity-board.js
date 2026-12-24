@@ -21,6 +21,8 @@ function fresh(model){
 }
 const attempts=boards.map(fresh)
 let index=0, model=boards[0], state=attempts[0], study=false
+let level=typeof levelRanges!=='undefined'?'essentials':null
+const visibleIndexes=()=>level?(levelRanges[level]||[]):boards.map((_,i)=>i)
 function select(i){
   index=i
   model=boards[i]
@@ -28,8 +30,9 @@ function select(i){
   study=false
   get('search').value=''
   get('task').textContent=model.task
-  get('previous').disabled=i===0
-  get('next').disabled=i===boards.length-1
+  const visible=visibleIndexes()
+  get('previous').disabled=i===visible[0]
+  get('next').disabled=i===visible[visible.length-1]
   Array.from(get('rounds').children).forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
   paint()
 }
@@ -183,6 +186,18 @@ function paint(message){
 }
 for(const mode in hints)get(mode).onclick=()=>tool(mode)
 boards.forEach((b,i)=>get('rounds').append(button(i ? i+' · '+b.title : b.title,()=>select(i))))
+if(level){
+  const levelButtons=get('levels').querySelectorAll('button')
+  function setLevel(name){
+    level=name
+    levelButtons.forEach(b=>b.setAttribute('aria-pressed',b.dataset.level===name))
+    const visible=visibleIndexes()
+    Array.from(get('rounds').children).forEach((b,i)=>b.hidden=!visible.includes(i))
+    select(visible[0])
+  }
+  levelButtons.forEach(b=>b.onclick=()=>setLevel(b.dataset.level))
+  setLevel(level)
+}
 get('previous').onclick=()=>select(index-1)
 get('next').onclick=()=>select(index+1)
 get('search').oninput=tray
@@ -197,4 +212,4 @@ get('reset').onclick=()=>{
 }
 get('reveal').onclick=()=>{study=!study;paint()}
 highlightArrows(get('grid'),'.node',b=>b.dataset.slot)
-select(0)
+if(!level)select(0)

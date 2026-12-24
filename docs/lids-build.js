@@ -1,4 +1,5 @@
 const {board,gradeBuild}=typeof module!=='undefined'?require('./pathway-model.js'):PathwayModel
+const levelRanges={essentials:[0,1],advanced:[2,3,4]}
 const boards=[
   board('Lighting · localize by pupil size','Compare the same pupils in dark and bright conditions. Connect the lighting pattern to the abnormal muscle and likely syndrome.',[
     ['dark','Anisocoria greater in darkness',0],['small','Small pupil is abnormal',1],['dilator','Sympathetic iris dilator failure',2],['horner','Horner syndrome',3],

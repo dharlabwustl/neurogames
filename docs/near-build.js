@@ -1,4 +1,5 @@
 const {board,gradeBuild}=typeof module!=='undefined'?require('./pathway-model.js'):PathwayModel
+const levelRanges={essentials:[0,1],advanced:[2,3,4]}
 
 const boards=[
   board('Near triad · shared trigger',

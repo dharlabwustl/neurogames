@@ -252,6 +252,11 @@ convergence versus INO and Adie/presbyopia modifiers. The near response is a
 teaching model of a cortically triggered, midbrain-executed synkinesis; it is not
 a standalone diagnostic algorithm.
 
+[Pupils and eyelids · autonomic localisation](docs/lids-build.html) is a
+five-round directed build covering dark-versus-bright anisocoria, the uncrossed
+three-neuron sympathetic chain, Horner lesion levels, pupil/lid muscles and
+compressive versus pupil-sparing CN III palsy.
+
 The swallowing chart also offers [Essentials](docs/swallowing.html?game=flow&view=essentials)
 and [Clinical localisation](docs/swallowing.html?game=flow&view=clinical).
 Clinical arrows group reasoning prompts, not obligatory sequences or diagnostic rules.

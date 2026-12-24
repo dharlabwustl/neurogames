@@ -43,6 +43,25 @@ nav button:disabled{opacity:.5;cursor:default}
 #illustration path.link{stroke:#7595ad;stroke-width:2;fill:none}
 #illustration path.direct{stroke:#ffd185;stroke-width:3}
 #illustration p{margin:9px 0}
+#illustration .nuclei-map{background:#081522;border:1px solid #294861;border-radius:12px;min-height:420px}
+#illustration .nuclei-map .brain{fill:#1b3b54;stroke:#86ead4;stroke-width:2}
+#illustration .nuclei-map .brainstem{fill:#234b61;stroke:#86ead4;stroke-width:2}
+#illustration .nuclei-map .pons{fill:#345d70;stroke:#9bd6d2;stroke-width:1.5}
+#illustration .nuclei-map .medulla{fill:#2b5268;stroke:#9bd6d2;stroke-width:1.5}
+#illustration .anatomy-label{fill:#bed3e5;font:14px system-ui;text-anchor:middle}
+#illustration .nucleus-link{fill:none;stroke:#7595ad;stroke-width:1.7;marker-end:url(#nucleus-tip)}
+#illustration .nucleus-dot{cursor:pointer;outline:none}
+#illustration .nucleus-dot circle{fill:#ffda99;stroke:#081522;stroke-width:2}
+#illustration .nucleus-dot .core{fill:#ff7d79;stroke:none}
+#illustration .nucleus-box{cursor:pointer;outline:none}
+#illustration .nucleus-box rect{fill:#16364e;stroke:#57738a}
+#illustration .nucleus-box text{fill:white;font:13px system-ui}
+#illustration .nucleus-box .region{fill:#86ead4;font-size:11px}
+#illustration .nucleus-box.active rect,#illustration .nucleus-dot.active circle{stroke:#ffd185;stroke-width:3;fill:#30435a}
+#illustration .nucleus-dot.active .core{fill:#ffda99}
+.nucleus-detail{padding:12px 0 4px;border-bottom:1px solid #294861}
+.nucleus-detail h2{margin:.25em 0}
+.atlas-note{font-size:14px}
 @media(max-width:700px){#illustration{grid-template-columns:1fr;gap:12px}#illustration svg,.phase-frame{max-width:400px;margin:auto}}
 </style>
 <main>

@@ -60,6 +60,27 @@ const swallowMaps = [
   }
 ]
 
+// Schematic locations for the named brainstem nuclei encountered in this module.
+// Coordinates are teaching landmarks, not a histological cross-section.
+const nucleiLocations = [
+  ['trigeminal','Trigeminal motor nucleus (V)', 'Pons', 172, 104, 365, 40,
+    'Motor V lies in the pons and drives mastication. The oral sensory input shown elsewhere reaches several trigeminal relays.'],
+  ['facial','Facial motor nucleus (VII)', 'Pons', 205, 126, 365, 112,
+    'The facial motor nucleus lies in the caudal pons and supplies the lips and cheeks that help contain the bolus.'],
+  ['nts','Nucleus tractus solitarius (NTS)', 'Dorsal medulla', 145, 245, 365, 184,
+    'The NTS is the key sensory relay around which the dorsal swallowing group is organised.'],
+  ['dorsal','Dorsal swallowing group', 'Dorsal medulla', 112, 268, 365, 256,
+    'A functional group in and around the NTS that integrates sensory and descending input. It is not a single sharply bounded nucleus.'],
+  ['dmx','Dorsal motor nucleus of X', 'Dorsal medulla', 178, 274, 365, 328,
+    'Preganglionic vagal neurons contribute to autonomic control, including distal esophageal smooth muscle through enteric circuits.'],
+  ['hypoglossal','Hypoglossal nucleus (XII)', 'Dorsal medulla', 220, 292, 365, 400,
+    'The XII nucleus drives intrinsic and most extrinsic tongue muscles used during oral propulsion.'],
+  ['ambiguus','Nucleus ambiguus (IX/X)', 'Ventrolateral medulla', 135, 330, 365, 472,
+    'Branchial motor neurons associated with IX and X contribute to pharyngeal and laryngeal motor output.'],
+  ['ventral','Ventral swallowing group', 'Ventrolateral medulla', 202, 350, 365, 544,
+    'A premotor functional group near nucleus ambiguus that distributes the pattern to several motor pools.']
+]
+
 function mountSwallowAtlas(search) {
   const gallery = document.createElement('div')
   gallery.innerHTML = '<nav id="plates" aria-label="Atlas illustrations"></nav><section id="illustration"></section><h2>Reference notes</h2>'
@@ -143,16 +164,45 @@ function mountSwallowAtlas(search) {
     })
     highlight(start)
   }
-  ;['Four phases',...swallowMaps.map(m=>m.title)].forEach((title,i)=>{
+  function nuclei() {
+    const marker = '<marker id="nucleus-tip" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#7595ad" d="M0 0L10 5L0 10Z"/></marker>'
+    const links = nucleiLocations.map(([,,,x,y,,boxY])=>'<path class="nucleus-link" d="M'+x+' '+y+' C280 '+y+' 310 '+boxY+' 350 '+boxY+'"/>').join('')
+    const dots = nucleiLocations.map(([id,,,x,y])=>'<g class="nucleus-dot" data-nucleus="'+id+'" transform="translate('+x+' '+y+')"><circle r="9"/><circle class="core" r="4"/></g>').join('')
+    const boxes = nucleiLocations.map(([id,name,region,,,,,description],i)=>
+      '<g class="nucleus-box" data-nucleus="'+id+'" role="button" tabindex="0" aria-label="'+name+', '+region+'" transform="translate(350 '+(i*72+30)+')"><rect width="260" height="54" rx="10"/><text x="12" y="22">'+name+'</text><text class="region" x="12" y="41">'+region+'</text></g>'
+    ).join('')
+    panel.innerHTML = '<svg class="nuclei-map" viewBox="0 0 630 620" aria-label="Real sagittal anatomy illustration showing swallowing nuclei"><defs>'+marker+'</defs>'+
+      '<image href="swallow-nuclei.png" x="0" y="62" width="350" height="374" preserveAspectRatio="xMidYMid meet"/>'+links+dots+boxes+'</svg>'+
+      '<div class="nucleus-detail" aria-live="polite"><small>SWALLOWING NUCLEI</small><h2>Select a location</h2><p>Focus or tap a dot or name box to connect the location to its description.</p></div>'+
+      '<p class="atlas-note"><strong>How to read this:</strong> The colored dots are approximate landmarks in a simplified sagittal view. The dorsal and ventral swallowing groups are functional regions, not single nuclei.</p>'
+    const byId = id => nucleiLocations.find(row=>row[0]===id)
+    const items = panel.querySelectorAll('[data-nucleus]')
+    function highlight(id) {
+      const row = byId(id)
+      panel.querySelectorAll('[data-nucleus]').forEach(item=>item.classList.toggle('active',item.dataset.nucleus===id))
+      panel.querySelector('.nucleus-detail').innerHTML = '<small>SWALLOWING NUCLEI</small><h2>'+row[1]+'</h2><p><strong>'+row[2]+'</strong></p><p>'+row[7]+'</p>'
+    }
+    items.forEach(item=>{
+      item.onclick = ()=>highlight(item.dataset.nucleus)
+      item.onfocus = ()=>highlight(item.dataset.nucleus)
+      item.onkeydown = event=>{
+        if(event.key==='Enter'||event.key===' ') { event.preventDefault(); highlight(item.dataset.nucleus) }
+      }
+    })
+    highlight('nts')
+  }
+  ;['Four phases',...swallowMaps.map(m=>m.title),'Nuclei locations'].forEach((title,i)=>{
     const button = document.createElement('button')
     button.textContent = title
     button.onclick = ()=>{
       select(tabs.children,i)
       if(i===0) phases()
-      else circuit(swallowMaps[i-1])
+      else if(i===1) circuit(swallowMaps[0])
+      else if(i===2) circuit(swallowMaps[1])
+      else nuclei()
     }
     tabs.append(button)
   })
   tabs.firstChild.click()
 }
-if(typeof module!=='undefined') module.exports = {phasePlates,swallowMaps}
+if(typeof module!=='undefined') module.exports = {phasePlates,swallowMaps,nucleiLocations}

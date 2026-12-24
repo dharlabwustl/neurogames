@@ -228,12 +228,29 @@ The [illustrated atlas](docs/swallowing.html?game=atlas) uses an AI-generated
 exact tissue geometry or timing. See [Matsuo and Palmer](https://pmc.ncbi.nlm.nih.gov/articles/PMC2597750/).
 Two interactive diagrams simplify the [central network](https://doi.org/10.1007/s00455-023-10613-x)
 and medullary circuit. Intermediate relays, including trigeminal sensory relays,
-are omitted. Illustrations and labels await independent anatomy review.
+are omitted. The atlas also includes a **Nuclei locations** view connecting
+approximate pons and medulla landmarks to the named trigeminal, facial, solitary,
+dorsal motor vagal, hypoglossal and ambiguus nuclei. The dorsal and ventral
+swallowing groups are functional regions rather than single nuclei. The drawing
+is a teaching schematic, not a cross-section; sources are the brainstem and
+central-network references above. Illustrations and labels await independent
+anatomy review.
 
 [Unbox a swallow](docs/swallowing.html?game=flow) is the original 11-box anatomy reveal
 chart. The branches show selected functional influences and overlapping events,
 not a serial reflex arc. Oral sensory feedback begins before oral transit ends.
 The chart uses the swallowing references above and awaits clinical review.
+
+[Swinging flashlight · RAPD](docs/swing-build.html) is a five-round directed build:
+shared afferent drive, interpreting the swing, lesion localisation, the 53:47
+crossing bias and reverse RAPD with a fixed pupil. It compares total input from
+the illuminated eye; it does not infer a deficit from graph reachability.
+
+[Near response · near triad](docs/near-build.html) is a five-round directed build:
+the cortical trigger, light–near dissociation, accommodation mechanics,
+convergence versus INO and Adie/presbyopia modifiers. The near response is a
+teaching model of a cortically triggered, midbrain-executed synkinesis; it is not
+a standalone diagnostic algorithm.
 
 The swallowing chart also offers [Essentials](docs/swallowing.html?game=flow&view=essentials)
 and [Clinical localisation](docs/swallowing.html?game=flow&view=clinical).

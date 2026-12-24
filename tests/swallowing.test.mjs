@@ -50,6 +50,7 @@ test('illustration quadrants follow the meal and diagrams use distinct visible p
   const png = readFileSync('docs/swallow-phases.png')
   assert.equal(png.readUInt32BE(16),png.readUInt32BE(20))
   assert.match(readFileSync('docs/offline.js','utf8'),/swallow-phases\.png/)
+  assert.match(readFileSync('docs/offline.js','utf8'),/swallow-nuclei\.png/)
   for(const {nodes,start,edges} of atlas.swallowMaps) {
     assert.ok(nodes[start])
     const ports = new Set()
@@ -60,6 +61,17 @@ test('illustration quadrants follow the meal and diagrams use distinct visible p
       ports.add(coords.slice(-2).join())
     }
     assert.equal(ports.size,edges.length*2)
+  }
+})
+
+test('nuclei atlas exposes named locations with connected teaching boxes',()=>{
+  assert.equal(atlas.nucleiLocations.length,8)
+  const ids = atlas.nucleiLocations.map(([id])=>id)
+  assert.equal(new Set(ids).size,ids.length)
+  for(const [,name,region,x,y,boxX,boxY,description] of atlas.nucleiLocations) {
+    assert.ok(name && region && description)
+    assert.ok(Number.isFinite(x) && Number.isFinite(y))
+    assert.ok(Number.isFinite(boxX) && Number.isFinite(boxY))
   }
 })
 

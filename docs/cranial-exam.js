@@ -82,6 +82,7 @@ function matchesExam(row,query) {
   return (row.name+' '+row.prompt).toLowerCase().includes(query.trim().toLowerCase())
 }
 
+const dedicatedBuilders=["smell","acuity","colour","fields","light","swing","near","lids","pursuit","oblique"]
 function mountExam() {
   const body = document.querySelector('tbody')
   const search = document.querySelector('input')
@@ -99,9 +100,10 @@ function mountExam() {
       '<td><button type="button"></button></td><td>'+refs+'</td>'
     const button = tr.querySelector('button')
     tr.id = row.id
-    const destinations = ["smell","acuity","colour","fields","light","swing","near","lids","pursuit","oblique"].includes(row.id) ? [
+    const destinations = dedicatedBuilders.includes(row.id) ? [
       [row.id==='swing'?'swing-build.html':row.id==='near'?'near-build.html':row.id==='lids'?'lids-build.html':row.id==='pursuit'?'pursuit-build.html':row.id==='oblique'?'trochlear-build.html':row.id+"-build.html",row.name+" · Build the pathway →"]
     ] : [
+      ["cranial-build.html?id="+row.id,row.name+" · Build the pathway →"],
       ["cranial-pathway.html?id="+row.id,"Explore "+row.name+" →"],
       ["cranial-lab.html?id="+row.id,row.name+" · Trace it from memory →"]
     ]
@@ -151,5 +153,5 @@ function mountExam() {
   update()
 }
 
-if(typeof module!=='undefined') module.exports = {examRows,examSources,matchesExam}
+if(typeof module!=='undefined') module.exports = {examRows,examSources,matchesExam,dedicatedBuilders}
 else if(document.querySelector('tbody')) mountExam()

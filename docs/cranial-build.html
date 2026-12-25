@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cranial nerve builder · NeuroUnbox</title>
+<link rel="stylesheet" href="sensory-map.css">
+<link rel="stylesheet" href="mobile.css">
+<script defer src="mobile.js"></script>
+<link rel="stylesheet" href="pathway-build.css">
+<header><a href="cranial-exam.html">← Cranial nerve examinations</a><small>CRANIAL NERVES · ESSENTIALS</small><span id="status"></span></header>
+<h1>Build the pathway</h1>
+<nav id="levels" aria-label="Learning level"><button data-level="essentials" aria-pressed="true">Essentials</button></nav>
+<div id="rounds" role="group" aria-label="Choose a build"></div>
+<p id="task"></p>
+<nav id="tools">
+<button id="box">□ Box</button><button class="quick" id="link">↗ Connect</button>
+<button id="move">Move / swap</button><button id="erase">Erase</button>
+<button id="undo">↶ Undo</button><button id="reset">New puzzle</button>
+<button id="check" class="quick">Check build</button><button id="reveal" class="quick">Show answer</button>
+</nav>
+<div id="msg" role="status"></div>
+<main>
+<div id="scroll"><div id="grid"></div></div><aside><small id="total"></small>
+<input type="search" id="search" placeholder="Search unused names" aria-label="Search unused names" aria-controls="bank"><div id="bank"></div></aside>
+</main>
+<details><summary>Connections · inspect or remove by name</summary><div id="lines"></div></details>
+<nav><button id="previous">← Previous</button><button id="next">Next →</button></nav>
+<footer>Selected teaching pathways, not diagnostic rules. Clinical content pending review.
+<p id="sources"></p></footer>
+<script src="pathway-model.js"></script>
+<script src="brachial-arrows.js"></script>
+<script src="cranial-exam.js"></script>
+<script src="cranial-labs.js"></script>
+<script src="cranial-build.js"></script>
+<script src="acuity-board.js"></script>
+</html>

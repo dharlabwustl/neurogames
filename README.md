@@ -5,7 +5,12 @@ An interactive neuroanatomy workbook for residents. Start with the brachial plex
 
 ## Resident Essentials
 
-The ten dedicated cranial exam builders show 15 core exercises. Detailed
+Ten dedicated cranial exam builders show 15 core exercises. The remaining
+23 rows use [a shared builder](docs/cranial-build.html?id=saccades) with
+one anatomy puzzle and one paired localization exercise per row. The
+selected branches extend the existing trace labs and use the exam table’s
+row-specific references. For HINTS see [GRACE-3](https://www.saem.org/publications/grace/grace-3).
+Detailed
 boards remain in source. Arrows indicate selected anatomical routes or,
 in cases, the sequence of observations and inferences, not necessarily
 single synapses. The flashlight case models left optic neuritis with

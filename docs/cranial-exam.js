@@ -100,13 +100,12 @@ function mountExam() {
       '<td><button type="button"></button></td><td>'+refs+'</td>'
     const button = tr.querySelector('button')
     tr.id = row.id
-    const destinations = dedicatedBuilders.includes(row.id) ? [
-      [row.id==='swing'?'swing-build.html':row.id==='near'?'near-build.html':row.id==='lids'?'lids-build.html':row.id==='pursuit'?'pursuit-build.html':row.id==='oblique'?'trochlear-build.html':row.id+"-build.html",row.name+" · Build the pathway →"]
-    ] : [
-      ["cranial-build.html?id="+row.id,row.name+" · Build the pathway →"],
-      ["cranial-pathway.html?id="+row.id,"Explore "+row.name+" →"],
-      ["cranial-lab.html?id="+row.id,row.name+" · Trace it from memory →"]
-    ]
+    const destinations = [[
+      dedicatedBuilders.includes(row.id)
+        ? (row.id==='swing'?'swing-build.html':row.id==='near'?'near-build.html':row.id==='lids'?'lids-build.html':row.id==='pursuit'?'pursuit-build.html':row.id==='oblique'?'trochlear-build.html':row.id+"-build.html")
+        : "cranial-build.html?id="+row.id,
+      row.name+" · Build the pathway →"
+    ]]
     const links = destinations.map(([href,text],i)=>{
       const link = document.createElement("a")
       link.href = href

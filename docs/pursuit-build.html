@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Build smooth pursuit · NeuroUnbox</title>
+<link rel="stylesheet" href="sensory-map.css"><link rel="stylesheet" href="mobile.css"><script defer src="mobile.js"></script><link rel="stylesheet" href="pathway-build.css">
+<header><a href="cranial-exam.html#pursuit">← Cranial nerve examinations</a><small>SMOOTH PURSUIT · CORTICO-PONTO-CEREBELLO-VESTIBULAR LOOP</small><span id="status"></span></header>
+<h1>Build smooth pursuit</h1>
+<nav id="levels" aria-label="Learning level"><button data-level="essentials" aria-pressed="true">Essentials</button><button data-level="advanced" aria-pressed="false">Advanced</button></nav>
+<div id="rounds" role="group" aria-label="Choose a build"></div><p id="task"></p>
+<nav id="tools"><button id="box">□ Box</button><button class="quick" id="link">↗ Connect</button><button id="move">Move / swap</button><button id="erase">Erase</button><button id="undo">↶ Undo</button><button id="reset">New puzzle</button><button id="check" class="quick">Check build</button><button id="reveal" class="quick">Show answer</button></nav>
+<div id="msg" role="status"></div><main><div id="scroll"><div id="grid"></div></div><aside><small id="total"></small><input type="search" id="search" placeholder="Search unused names" aria-label="Search unused names" aria-controls="bank"><div id="bank"></div></aside></main>
+<details><summary>Connections · inspect or remove by name</summary><div id="lines"></div></details><nav><button id="previous">← Previous</button><button id="next">Next →</button></nav>
+<section class="study-notes"><h2>How to read pursuit</h2><p>Smooth pursuit matches eye velocity to a slowly moving target so the image stays on the fovea. It needs foveal vision, attention and motion processing through V1, MT/MST and pursuit regions of the FEF, SEF and posterior parietal cortex.</p><p>The loop uses pontine relays, the flocculus/paraflocculus and posterior vermis, vestibular nuclei and the MLF to reach III, IV and VI. Each hemisphere drives ipsilateral pursuit because the circuit crosses twice; pursuit bypasses PPRF burst neurons used for saccades.</p><p>The H pattern samples both supranuclear tracking quality and nuclear/infranuclear muscle actions. Check VOR suppression and OKN slow phases alongside pursuit.</p></section>
+<footer>Selected teaching models, not a diagnostic algorithm. Pursuit findings require clinical context.<p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4049901/">Smooth pursuit review</a> · <a href="https://www.ncbi.nlm.nih.gov/books/NBK546623/">Eye movements</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8725776/">Cranial nerve examination</a></p></footer>
+<script src="pathway-model.js"></script><script src="brachial-arrows.js"></script><script src="pursuit-build.js"></script><script src="acuity-board.js"></script>
+<style>#levels{display:flex;gap:6px;margin:10px 0}#levels button[aria-pressed=true]{background:#86ead4;color:#081522}</style>
+</html>

@@ -257,6 +257,11 @@ five-round directed build covering dark-versus-bright anisocoria, the uncrossed
 three-neuron sympathetic chain, Horner lesion levels, pupil/lid muscles and
 compressive versus pupil-sparing CN III palsy.
 
+[Smooth pursuit](docs/pursuit-build.html) is a five-round directed build covering
+the cortico-ponto-cerebello-vestibular loop, H-pattern interpretation, the two
+crossings that produce ipsilateral pursuit, VOR suppression and the III/IV/VI
+final common pathway.
+
 The swallowing chart also offers [Essentials](docs/swallowing.html?game=flow&view=essentials)
 and [Clinical localisation](docs/swallowing.html?game=flow&view=clinical).
 Clinical arrows group reasoning prompts, not obligatory sequences or diagnostic rules.

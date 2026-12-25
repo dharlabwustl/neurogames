@@ -13,6 +13,7 @@ const files = [
   'swing-build.html','swing-build.js',
   'near-build.html','near-build.js',
   'lids-build.html','lids-build.js',
+  'pursuit-build.html','pursuit-build.js',
   'acuity-lab.html', 'acuity-lab.js',
   'cranial-pathway.html', 'cranial-pathway.js',
   'cranial-exam.html', 'cranial-exam.js',

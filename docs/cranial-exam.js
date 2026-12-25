@@ -99,8 +99,8 @@ function mountExam() {
       '<td><button type="button"></button></td><td>'+refs+'</td>'
     const button = tr.querySelector('button')
     tr.id = row.id
-    const destinations = ["smell","acuity","colour","fields","light","swing","near","lids"].includes(row.id) ? [
-      [row.id==='swing'?'swing-build.html':row.id==='near'?'near-build.html':row.id==='lids'?'lids-build.html':row.id+"-build.html",row.name+" · Build the pathway →"]
+    const destinations = ["smell","acuity","colour","fields","light","swing","near","lids","pursuit"].includes(row.id) ? [
+      [row.id==='swing'?'swing-build.html':row.id==='near'?'near-build.html':row.id==='lids'?'lids-build.html':row.id==='pursuit'?'pursuit-build.html':row.id+"-build.html",row.name+" · Build the pathway →"]
     ] : [
       ["cranial-pathway.html?id="+row.id,"Explore "+row.name+" →"],
       ["cranial-lab.html?id="+row.id,row.name+" · Trace it from memory →"]

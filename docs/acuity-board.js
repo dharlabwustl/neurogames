@@ -22,7 +22,7 @@ function fresh(model){
 const attempts=boards.map(fresh)
 let index=0, model=boards[0], state=attempts[0], study=false
 let level=typeof levelRanges!=='undefined'?'essentials':null
-const visibleIndexes=()=>level?(levelRanges[level]||[]):boards.map((_,i)=>i)
+const visibleIndexes=()=>level?levelRanges[level]:[0]
 function select(i){
   index=i
   model=boards[i]
@@ -212,4 +212,7 @@ get('reset').onclick=()=>{
 }
 get('reveal').onclick=()=>{study=!study;paint()}
 highlightArrows(get('grid'),'.node',b=>b.dataset.slot)
-if(!level)select(0)
+if(!level){
+  Array.from(get('rounds').children).forEach((b,i)=>b.hidden=i!==0)
+  select(0)
+}

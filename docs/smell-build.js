@@ -2,17 +2,27 @@ const {board,gradeBuild}=typeof module!=='undefined'?require('./pathway-model.js
 
 const boards=[
   board('Essentials',
-    'Coffee enters the left nostril. Follow the main same-side route to primary olfactory cortex, then take the direct route to the network that helps identify the smell. Leave out optional relays and feedback.',
+    "Check nasal patency and test one nostril at a time with coffee. Trace odor detection to recognition, then build a separate route for the sting of ammonia.",
     [
-      ['coffee','Coffee aroma · left nostril',6],['neuron','Bipolar neuron in left olfactory epithelium',7],
-      ['fila','Olfactory fila (CN I)',8],['plate','Cribriform plate',9],
-      ['glomeruli','Left bulb glomeruli',10],['output','Mitral and tufted cells',16],
-      ['tract','Left olfactory tract',15],['lateral','Lateral olfactory stria',14],
-      ['piriform','Left piriform cortex',13],['ofc','Orbitofrontal cortex',12]
+      ["odor","Coffee odor",0],
+      ["cilia","Olfactory receptor cilia",1],
+      ["receptor","Bipolar olfactory neurons",2],
+      ["fila","Olfactory filaments",3],
+      ["plate","Cribriform plate",4],
+      ["bulb","Olfactory bulb glomeruli",5],
+      ["mitral","Mitral and tufted cells",11],
+      ["tract","Olfactory tract",10],
+      ["lateral","Lateral olfactory stria",9],
+      ["piriform","Piriform cortex",8],
+      ["ofc","Orbitofrontal cortex",7],
+      ["identify","Recognize coffee",6],
+      ["irritant","Ammonia irritation",18],
+      ["five","Trigeminal sensory endings",19],
+      ["sting","Nasal burning",20]
     ],
-    ['coffee neuron fila plate glomeruli output tract lateral piriform ofc'],
-    [['thalamus','Mediodorsal thalamus'],['right','Right olfactory bulb'],['trigeminal','Trigeminal ganglion']],
-    'The first neuron is in the nose. Its axon crosses bone, not the midline. The first central synapse is in the bulb. Piriform cortex receives bulb output without an obligatory thalamic relay. A later route through the mediodorsal thalamus also reaches orbitofrontal cortex.'),
+    ["odor cilia receptor fila plate bulb mitral tract lateral piriform ofc identify","irritant five sting"],
+    [["other0","Medial lemniscus"],["other1","Optic chiasm"]],
+    "Burning does not establish intact smell. Head trauma can shear filaments at the cribriform plate. Primary olfactory cortex needs no initial thalamic relay; later recognition uses a wider network."),
   board('From molecule to spike',
     'Start at an odorant receptor on a sensory cilium. Follow the second messenger to the first open channel. Split the incoming current into its immediate depolarising effect and a calcium-dependent amplification branch. Rejoin them at the generator potential.',
     [

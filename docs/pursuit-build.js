@@ -1,12 +1,43 @@
 const {board,gradeBuild}=typeof module!=='undefined'?require('./pathway-model.js'):PathwayModel
 const levelRanges={essentials:[0,1],advanced:[2,3,4]}
 const boards=[
- board('Loop · match target velocity','Build the main smooth-pursuit loop from motion detection to the ocular motor nuclei.',[
-  ['fovea','Foveal image / retinal slip',0],['ii','CN II → LGN → V1',1],['mt','MT/MST motion processing',2],['fef','FEF pursuit area, SEF and parietal cortex',3],['dlpn','DLPN and rostral NRTP',6],['floc','Flocculus / paraflocculus',7],['vermis','Posterior vermis VI–VII and uvula',8],['vest','Vestibular nuclei',9],['mlf','MLF and gaze circuits',12],['iii','III nucleus',13],['iv','IV nucleus',14],['vi','VI nucleus',15]
- ],['fovea ii mt fef dlpn floc vermis vest mlf iii','vest mlf iv','vest mlf vi'],[['pprf','PPRF burst neurons'],['lgn','LGN alone'],['saccade','Contralateral saccade command']],'Pursuit is a velocity-matching loop. The cerebellum and vestibular relay help stabilize the slow movement while the final common pathway reaches III, IV and VI.'),
- board('H pattern · two tests','Separate smooth tracking quality from range of movement and muscle action.',[
-  ['target','Slow moving target',0],['tracking','Smooth pursuit quality',1],['catchup','Catch-up saccades indicate supranuclear impairment',2],['range','Range of movement',6],['ductions','Monocular ductions',7],['versions','Binocular versions',8],['muscles','Final muscle actions',9],['lr','Abduction · lateral rectus · VI',12],['mr','Adduction · medial rectus · III/MLF',13],['sr','Up and out · superior rectus · III',14],['ir','Down and out · inferior rectus · III',15],['io','Up and in · inferior oblique · III',16],['so','Down and in · superior oblique · IV',17]
- ],['target tracking catchup','target range ductions versions muscles','muscles lr','muscles mr','muscles sr','muscles ir','muscles io','muscles so'],[['horiz','Horizontal pursuit only'],['single','One isolated nerve proves the whole H pattern'],['near','Near response']],'The H pattern does not test one nerve at a time: each gaze position emphasizes a muscle, while pursuit quality tests a supranuclear velocity loop.'),
+  board('Tracking a slow target',
+    "Follow a moving fingertip without moving the head. Build the main horizontal pursuit circuit from image motion to conjugate gaze.",
+    [
+      ["slip","Retinal image slip",0],
+      ["gen","Lateral geniculate nucleus",1],
+      ["v","Primary visual cortex",2],
+      ["mt","Motion areas MT and MST",3],
+      ["frontal","Frontal pursuit area",4],
+      ["pons","Pontine pursuit relays",10],
+      ["floc","Flocculus and paraflocculus",9],
+      ["vest","Vestibular nuclei",8],
+      ["six","Abducens nucleus",7],
+      ["lr","Ipsilateral lateral rectus",6],
+      ["mlf","Crossed interneurons in medial longitudinal fasciculus",13],
+      ["three","Opposite oculomotor nucleus",14],
+      ["mr","Contralateral medial rectus",15]
+    ],
+    ["slip gen v mt frontal pons floc vest six lr","mt pons","six mlf three mr"],
+    [["other0","Olivary pretectal nucleus"],["other1","Ciliary ganglion"]],
+    "The cortex and cerebellum adjust eye velocity. The abducens nucleus coordinates both eyes. Slow the target and check attention and fixation before calling pursuit abnormal."),
+  board('H pattern · quality versus range',
+    "Compare two patients: one tracks in jumps but reaches every position; the other cannot abduct the right eye even on a quick gaze shift. Link each finding to the next examination step.",
+    [
+      ["jumps","Catch-up saccades",0],
+      ["full","Full gaze range",1],
+      ["gain","Reduced pursuit gain",2],
+      ["confound","Check vision, alertness and drugs",3],
+      ["cereb","Assess cerebellar signs",4],
+      ["limit","Right abduction limited",12],
+      ["fast","Same deficit on saccades",13],
+      ["left","Left adduction preserved",14],
+      ["isolated","Isolated right abduction deficit",15],
+      ["six","Examine right sixth nerve and orbit",16]
+    ],
+    ["jumps full gain confound cereb","limit fast left isolated six"],
+    [["other0","Complete right gaze palsy"],["other1","Isolated left optic tract lesion"]],
+    "Jerky pursuit is nonspecific. Preserved fellow-eye adduction argues against a complete abducens nuclear lesion. Restriction and neuromuscular weakness can mimic sixth nerve palsy."),
  board('Two crossings · ipsilateral pursuit','Trace why a hemisphere drives pursuit to the same side, unlike the contralateral FEF command for saccades.',[
   ['left','Left MT/MST and FEF',0],['leftDlpn','Left DLPN relay',1],['cross1','Pontocerebellar fibres cross',2],['rightFloc','Right flocculus / paraflocculus',3],['rightVest','Right vestibular nucleus',4],['cross2','Vestibular projection crosses again',5],['leftGaze','Left gaze circuits',6],['leftPursuit','Leftward pursuit',7],
   ['fef','FEF saccade command',12],['contra','Contralateral saccade',13],['pprf','PPRF burst neurons',14]

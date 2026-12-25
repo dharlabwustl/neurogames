@@ -1,16 +1,46 @@
 const {board,gradeBuild}=typeof module!=='undefined'?require('./pathway-model.js'):PathwayModel
 const levelRanges={essentials:[0,1],advanced:[2,3,4]}
 const boards=[
-  board('Lighting · localize by pupil size','Compare the same pupils in dark and bright conditions. Connect the lighting pattern to the abnormal muscle and likely syndrome.',[
-    ['dark','Anisocoria greater in darkness',0],['small','Small pupil is abnormal',1],['dilator','Sympathetic iris dilator failure',2],['horner','Horner syndrome',3],
-    ['bright','Anisocoria greater in bright light',6],['large','Large pupil is abnormal',7],['sphincter','Parasympathetic sphincter failure',8],['iii','CN III, Adie or pharmacologic cause',9],
-    ['ptosis','Compare ptosis with pupil size',12],['mild','Mild 1–2 mm ptosis',13],['complete','Complete ptosis',14]
-  ],['dark small dilator horner','bright large sphincter iii','ptosis mild','ptosis complete'],[['equal','Equal pupils in both conditions'],['iris','Iris-only injury'],['near','Near response']], 'Lighting separates sympathetic dilation from parasympathetic constriction. Ptosis is mild when Müller muscle is involved and can be complete when levator function is lost.'),
-  board('Sympathetic chain · three neurons','Build the uncrossed oculosympathetic chain from hypothalamus to the iris dilator and Müller muscle.',[
-    ['hypo','Posterolateral hypothalamus',0],['central','Same-side hypothalamospinal descent',1],['brainstem','Dorsolateral midbrain, pons and medulla',2],['cord','C8–T2 intermediolateral column',3],
-    ['root','T1 ventral root and white ramus',6],['lung','Across lung apex and first rib',7],['trunk','Cervical sympathetic trunk',8],['scg','Superior cervical ganglion',9],
-    ['ica','ICA adventitia through carotid canal',12],['cavernous','Cavernous sinus near CN VI',13],['v1','V1 / nasociliary route',14],['long','Long ciliary nerves',15],['dilator','Iris dilator',16],['muller','Müller muscles',17]
-  ],['hypo central brainstem cord root lung trunk scg ica cavernous v1 long dilator','ica cavernous v1 long muller'],[['cross','Crossed sympathetic pathway'],['ew','Edinger–Westphal nucleus'],['external','External carotid sudomotor fibres']], 'The sympathetic chain stays on the same side. Sudomotor fibres leave earlier with the external carotid, so distal postganglionic lesions can spare facial sweating.'),
+  board('Anisocoria · which pupil is abnormal?',
+    "Compare pupil sizes in bright and dim light. Build two patterns of autonomic failure and pair each with its associated lid finding.",
+    [
+      ["dark","Difference greater in dark",0],
+      ["small","Small pupil abnormal",1],
+      ["dilation","Impaired dilation",2],
+      ["sym","Sympathetic failure",3],
+      ["horner","Horner syndrome",4],
+      ["mild","Mild upper lid ptosis",5],
+      ["light","Difference greater in light",12],
+      ["large","Large pupil abnormal",13],
+      ["constrict","Impaired constriction",14],
+      ["motor","Marked ptosis and eye down and out",15],
+      ["third","Pupil-involving third nerve palsy",16],
+      ["urgent","Urgent aneurysm evaluation",17]
+    ],
+    ["dark small dilation sym horner mild","light large constrict motor third urgent"],
+    [["other0","Isolated fourth nerve palsy"],["other1","Relative afferent pupillary defect"]],
+    "Read arrows as clinical reasoning. A large poorly reactive pupil alone can reflect drugs or a tonic pupil. New third nerve palsy needs urgent assessment even if the pupil is spared."),
+  board('Horner · trace the affected side',
+    "Left miosis and slight ptosis follow sudden left neck pain. Trace the normal left sympathetic supply, ending at both muscles.",
+    [
+      ["hypoth","Posterolateral hypothalamus",0],
+      ["stem","Lateral brainstem",1],
+      ["cord","Ciliospinal centre C8–T2",2],
+      ["root","Upper thoracic ventral roots",3],
+      ["apex","Lung apex",4],
+      ["chain","Cervical sympathetic chain",5],
+      ["gang","Superior cervical ganglion",11],
+      ["carotid","Internal carotid plexus",10],
+      ["sinus","Cavernous sinus",9],
+      ["nasal","Nasociliary nerve",8],
+      ["long","Long ciliary nerves",7],
+      ["iris","Iris dilator",6],
+      ["orbital","Orbital sympathetic fibres",15],
+      ["lid","Superior tarsal muscle",16]
+    ],
+    ["hypoth stem cord root apex chain gang carotid sinus nasal long iris","sinus orbital lid"],
+    [["other0","Ciliary ganglion synapse"],["other1","Levator palpebrae"]],
+    "The chain stays ipsilateral. Acute painful Horner syndrome requires urgent assessment for carotid dissection. Brainstem signs suggest a central lesion; hand weakness with shoulder pain suggests the lung apex."),
   board('Localize Horner lesions','Connect the lesion site to its clinical pattern and anhidrosis distribution.',[
     ['centralLesion','Hypothalamic or brainstem lesion',0],['wallenberg','Lateral medullary syndrome',1],['whole','Whole same-side body anhidrosis',2],
     ['cordLesion','Cervical cord lesion or syrinx',6],['cilio','Ciliospinal centre disrupted',7],['faceArm','Face and arm anhidrosis',8],

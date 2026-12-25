@@ -2,17 +2,23 @@ const {board,gradeBuild}=typeof module!=='undefined'?require('./pathway-model.js
 
 const boards=[
   board('Essentials',
-    'The patient covers the left eye and looks at your nose. Your finger moves above and to the patient’s right. Start with that part of the visual field and trace the signal through the open eye to primary visual cortex.',
+    "A target is above and to the patient’s right. Trace each eye separately until the fibres join, then follow the shared route to cortex.",
     [
-      ['target','Upper right visual field',6],['retina','Right inferonasal retina',7],
-      ['nerve','Right optic nerve',8],['cross','Cross at the optic chiasm',9],
-      ['tract','Left optic tract',10],['lgn','Left lateral geniculate nucleus',16],
-      ['loop','Left temporal radiation · Meyer loop',15],['v1','Left lower calcarine bank · lingual gyrus',14]
+      ["target","Upper right visual field",1],
+      ["rn","Right inferior nasal retina",6],
+      ["right","Right optic nerve",7],
+      ["cross","Crosses at chiasm",8],
+      ["lt","Left inferior temporal retina",12],
+      ["left","Left optic nerve",13],
+      ["stay","Stays left at chiasm",14],
+      ["tract","Left optic tract",9],
+      ["lgn","Left lateral geniculate nucleus",10],
+      ["loop","Left temporal Meyer loop",11],
+      ["cortex","Left lower calcarine bank",17]
     ],
-    ['target retina nerve cross tract lgn loop v1'],
-    [['wrongRetina','Right superonasal retina'],['stay','Stay ipsilateral at the chiasm'],
-     ['parietal','Left parietal radiation'],['upper','Left upper calcarine bank · cuneus']],
-    'Reverse both axes: upper becomes inferior, and the right eye’s temporal field lands on nasal retina. Nasal fibres cross. The left hemisphere therefore receives the right field. Remember: upper world, lower retina, temporal loop, lower bank.'),
+    ["target rn right cross tract lgn loop cortex","target lt left stay tract"],
+    [["other0","Right optic tract"],["other1","Left parietal radiations"],["other2","Left upper calcarine bank"]],
+    "A left temporal radiation lesion can remove the upper right quadrant in both eyes. Monocular loss suggests a lesion before the chiasm; bitemporal loss suggests the chiasm. Compare both eyes before assigning a side."),
   board('Retina and optic disc',
     'Use the right eye only. Build four routes from fixation, a far temporal target and two nasal targets to the optic disc. For the nasal targets, choose points above and below the horizontal meridian outside the macula. Join the bundles at the disc and continue into the nerve.',
     [

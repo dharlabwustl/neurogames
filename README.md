@@ -3,6 +3,16 @@
 [https://dharlabwustl.github.io/neurogames/](https://dharlabwustl.github.io/neurogames/)
 An interactive neuroanatomy workbook for residents. Start with the brachial plexus. The learner reconstructs the graph from memory, checks a prediction, then revises errors.
 
+## Resident Essentials
+
+The ten dedicated cranial exam builders show 15 core exercises. Detailed
+boards remain in source. Arrows indicate selected anatomical routes or,
+in cases, the sequence of observations and inferences, not necessarily
+single synapses. The flashlight case models left optic neuritis with
+intact motor responses; symmetric afferent loss is a separate scenario.
+See the individual page references and the [bedside examination guide](https://pmc.ncbi.nlm.nih.gov/articles/PMC6126320/).
+Clinical examples await faculty review and are not diagnostic algorithms.
+
 ## Run locally
 
 From this directory, run `python3 -m http.server 8000 --bind 127.0.0.1 --directory docs` and open http://127.0.0.1:8000/. For a quick offline preview, open docs/index.html directly. Run `node --test` with Node 20 or newer for baseline checks. No npm install or API key is needed.
@@ -262,6 +272,10 @@ the cortico-ponto-cerebello-vestibular loop, H-pattern interpretation, the two
 crossings that produce ipsilateral pursuit, VOR suppression and the III/IV/VI
 final common pathway.
 
+[Depression in adduction · CN IV](docs/trochlear-build.html) is a five-round
+directed build covering the crossed trochlear pathway, superior-oblique actions,
+head tilt, the Parks–Bielschowsky three-step test and skew/localization mimics.
+
 The swallowing chart also offers [Essentials](docs/swallowing.html?game=flow&view=essentials)
 and [Clinical localisation](docs/swallowing.html?game=flow&view=clinical).
 Clinical arrows group reasoning prompts, not obligatory sequences or diagnostic rules.
@@ -398,7 +412,7 @@ This is not a colour test. Independent clinical and anatomy review pending.
 ### Confrontation fields · free build
 
 [Confrontation fields](docs/fields-build.html) uses patient coordinates.
-Essentials traces an upper-right target through the right eye. Detailed builds
+Essentials traces an upper-right target through both eyes. Detailed builds
 cover retinal bundles, binocular chiasmal sorting, retinotopic LGN sectors
 and a separately authored bedside comparison, not diagnoses inferred from edges.
 The diagrams omit intermediate synapses and variable fibre trajectories.

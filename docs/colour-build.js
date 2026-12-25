@@ -2,19 +2,24 @@ const {board,gradeBuild}=typeof module!=='undefined'?require('./pathway-model.js
 
 const boards=[
   board('Essentials',
-    'What lets a number stand out among coloured dots? Start with the two cone types compared by the red–green system. Build one route to recognising the figure, without the optical media or spoken response.',
+    "Test each eye separately in even lighting. Trace the main red–green contrast signal that lets a patient see a figure on an Ishihara plate.",
     [
-      ['cones','L and M cones',6],['bipolar','Midget bipolar cells',7],
-      ['ganglion','Midget ganglion cells',8],['bundle','Papillomacular bundle',9],
-      ['nerve','Optic nerve (II)',10],['chiasm','Optic chiasm',11],
-      ['tract','Optic tract',17],['p','Parvocellular LGN',16],
-      ['rad','Macular optic radiations',15],['v1','Primary visual cortex (V1)',14],
-      ['v2','Visual area V2',13],['ventral','V4 and ventral visual networks',12],
-      ['figure','Recognise the figure',18]
+      ["plate","Coloured dots",0],
+      ["cones","Long- and medium-wave cones",1],
+      ["bipolar","Midget bipolar cells",2],
+      ["ganglion","Opponent ganglion cells",3],
+      ["nerve","Optic nerve",4],
+      ["chiasm","Optic chiasm",5],
+      ["tract","Optic tract",11],
+      ["p","Parvocellular geniculate layers",10],
+      ["radiation","Optic radiations",9],
+      ["cortex","Primary visual cortex",8],
+      ["ventral","Ventral occipital colour areas",7],
+      ["figure","Figure stands out from dots",6]
     ],
-    ['cones bipolar ganglion bundle nerve chiasm tract p rad v1 v2 ventral figure'],
-    [['parasol','Parasol ganglion cells'],['pretectum','Pretectal nuclei'],['k','Koniocellular LGN']],
-    'One cone cannot distinguish wavelength from brightness. Retinal circuits compare L and M signals. The fine-detail pathway carries that contrast to cortex, where groups of dots become a figure. Ishihara mainly screens red–green discrimination; a normal result does not exclude blue–yellow loss.'),
+    ["plate cones bipolar ganglion nerve chiasm tract p radiation cortex ventral figure"],
+    [["other0","Olivary pretectal nucleus"],["other1","Ciliary ganglion"]],
+    "New unilateral red desaturation out of proportion to acuity loss raises concern for optic neuropathy. Compare eyes and look for an afferent defect. Congenital red–green deficiency is usually bilateral; plate errors alone do not localize."),
   board('From light to contrast',
     'Trace light from the tear film through the eye. At the macula, build a simplified centre–surround comparison. Bring the centre input and the outer retinal surround together at the midget bipolar stage, then follow the signal out of the eye.',
     [

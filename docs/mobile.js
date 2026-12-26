@@ -90,10 +90,14 @@
       recognition.lang=document.documentElement.lang||'en-US'
       recognition.interimResults=false
       recognition.maxAlternatives=3
+      let heardResult=false
+      let recognitionError=''
       voiceButton.disabled=true
       voiceButton.textContent='Listening…'
-      voiceMessage('Say the name of a box.')
+      voiceMessage('Listening. Say the full name of a box, then pause.')
+      recognition.onstart=()=>voiceMessage('Listening. Say the full name of a box, then pause.')
       recognition.onresult=event=>{
+        heardResult=true
         const alternatives=[...event.results[0]].map(result=>result.transcript)
         const buttons=[...bank.querySelectorAll('button')]
         const items=buttons.map(button=>({name:button.textContent.trim(),button}))
@@ -124,12 +128,30 @@
         if(placed)animateVoicePlacement(source,targetRect,match.item.name,placed)
         voiceMessage('Placed “'+match.item.name+'”.')
       }
-      recognition.onerror=event=>voiceMessage(event.error==='not-allowed'?'Microphone permission was denied.':'Voice input was not understood.')
+      recognition.onerror=event=>{
+        recognitionError=event.error||'unknown'
+        const messages={
+          'not-allowed':'Microphone permission was denied. Allow the microphone and try again.',
+          'service-not-allowed':'The browser speech service is unavailable. Check your connection or use Chrome/Edge.',
+          'no-speech':'No speech was detected. Tap Speak and say the full box name.',
+          'audio-capture':'No microphone was found. Connect or enable a microphone and try again.',
+          'network':'The speech service could not be reached. Check your connection and try again.',
+          'language-not-supported':'English speech recognition is not supported by this browser.',
+          'aborted':'Voice input was cancelled. Tap Speak to try again.'
+        }
+        voiceMessage(messages[recognitionError]||'Voice input failed ('+recognitionError+'). Tap Speak to try again.')
+      }
       recognition.onend=()=>{
+        if(!heardResult&&!recognitionError)voiceMessage('No speech was detected. Tap Speak and say the full box name.')
         voiceButton.disabled=false
         voiceButton.textContent='🎙 Speak'
       }
-      recognition.start()
+      try{recognition.start()}
+      catch(error){
+        voiceButton.disabled=false
+        voiceButton.textContent='🎙 Speak'
+        voiceMessage('Voice input could not start. Tap Speak to try again.')
+      }
     }
   }
   function showNames(open) {

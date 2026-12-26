@@ -117,6 +117,46 @@
       if(placed)animateVoicePlacement(source,targetRect,match.item.name,placed)
       voiceMessage('Placed “'+match.item.name+'”.')
     }
+    const numberWords={zero:0,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,
+      eleven:11,twelve:12,thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,
+      nineteen:19,twenty:20,twentyone:21,twentytwo:22,twentythree:23,twentyfour:24,twentyfive:25,
+      twentysix:26,twentyseven:27,twentyeight:28,twentynine:29,thirty:30,thirtyone:31,
+      thirtytwo:32,thirtythree:33,thirtyfour:34,thirtyfive:35,thirtysix:36}
+    function resolveVoiceBox(reference){
+      const query=VoiceInput?.normalizeVoiceText(reference)||''
+      const number=query.match(/(?:box|number|position|node)?\s*(\d{1,2})$/)
+      const spokenNumber=query.replace(/^(?:box|number|position|node)\s+/,'').replace(/\s+/g,'')
+      const index=number?Number(number[1])-1:numberWords[spokenNumber]-1
+      if(Number.isInteger(index)&&index>=0){
+        const button=document.getElementById(String(index))
+        if(button&&!button.classList.contains('empty'))return button
+      }
+      const placed=[...grid.querySelectorAll('.node:not(.empty)')]
+      return VoiceInput?.findVoiceMatch(reference,placed.map(button=>({name:button.textContent.trim(),button})))?.item.button||null
+    }
+    function connectVoiceTranscript(spoken){
+      const command=VoiceInput?.parseVoiceConnection(spoken)
+      if(!command)return false
+      const from=resolveVoiceBox(command.from)
+      const to=resolveVoiceBox(command.to)
+      if(!from||!to){
+        voiceMessage('I heard a connection command, but could not find both placed boxes.')
+        return true
+      }
+      if(from===to){
+        voiceMessage('Choose two different boxes for a connection.')
+        return true
+      }
+      const fromId=from.id
+      const toId=to.id
+      const fromName=from.textContent.trim()
+      const toName=to.textContent.trim()
+      find('#link')?.click()
+      document.getElementById(fromId)?.click()
+      document.getElementById(toId)?.click()
+      voiceMessage('Connected “'+fromName+'” to “'+toName+'”.')
+      return true
+    }
     function startRecognition(){
       if(!listening)return
       try{recognition.start()}
@@ -172,7 +212,7 @@
           setTimeout(startRecognition,120)
           return
         }
-        if(transcript)placeVoiceTranscript(transcript)
+        if(transcript&&!connectVoiceTranscript(transcript))placeVoiceTranscript(transcript)
         else voiceMessage('No name was heard. Tap Speak and try again.')
         resetVoiceButton()
       }
@@ -208,7 +248,7 @@
     })
   }
   const voiceScript=document.createElement('script')
-  voiceScript.src='voice-input.js'
+  voiceScript.src='voice-input.js?v=2'
   voiceScript.onload=addVoiceControl
   document.head.append(voiceScript)
   const more = action('More',()=>{

@@ -22,6 +22,15 @@ function findVoiceMatch(spoken,items){
   return best&&best.score>=55?best:null
 }
 
-const VoiceInput={normalizeVoiceText,findVoiceMatch}
+function parseVoiceConnection(spoken){
+  const query=normalizeVoiceText(spoken)
+  const command=query.match(/^(?:please\s+)?(?:connect|link|join|draw)\s+(.+)$/)
+  if(!command)return null
+  const parts=command[1].split(/\s+(?:to|with|and|then)\s+/)
+  if(parts.length!==2||!parts[0]||!parts[1])return null
+  return {from:parts[0],to:parts[1]}
+}
+
+const VoiceInput={normalizeVoiceText,findVoiceMatch,parseVoiceConnection}
 if(typeof module!=='undefined')module.exports=VoiceInput
 else globalThis.VoiceInput=VoiceInput

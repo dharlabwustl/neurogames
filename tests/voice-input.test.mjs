@@ -22,3 +22,13 @@ test('voice matching accepts a spoken substring',()=>{
 test('voice matching rejects unrelated speech',()=>{
   assert.equal(voice.findVoiceMatch('banana',items),null)
 })
+
+test('voice matching parses directed connection commands',()=>{
+  assert.deepEqual(voice.parseVoiceConnection('connect left facial nucleus to left facial nerve'),{
+    from:'left facial nucleus',to:'left facial nerve'
+  })
+  assert.deepEqual(voice.parseVoiceConnection('link box one with box two'),{
+    from:'box one',to:'box two'
+  })
+  assert.equal(voice.parseVoiceConnection('left facial nucleus'),null)
+})

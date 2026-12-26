@@ -12,9 +12,9 @@ aside .name-search{position:sticky;top:0;z-index:1;background:#102639}
   .phone-tools>button[aria-controls]{order:-3}
   .phone-tools .phone-more{order:3;margin-left:auto}
   .phone-tools .phone-toggle,.phone-tools .phone-full{order:2}
-  .phone-tools:not(.expanded) :is(.phone-full,.phone-toggle,#move,#erase,#box,#reset){display:none}
-  body:not(.study) .phone-tools:not(.expanded) nav:has(#link) button:not(#link,[onclick="check()"]){display:none}
-  .phone-tools:not(.expanded) #tools button:not(.quick){display:none}
+  .phone-tools:not(.expanded) :is(.phone-full,.phone-toggle,#move,#erase,#undo,#reset){display:none}
+  body:not(.study) .phone-tools:not(.expanded) nav:has(#link) button:not(#link,#box,#check,#reveal){display:none}
+  .phone-tools:not(.expanded) #tools button:not(.quick):not(#box){display:none}
   .phone-tools:not(.expanded) nav:has(#answer) #undo{display:none}
   .phone-tools:not(.expanded) nav:has(#next:not([hidden])) #answer{display:none}
   .phone-tools:not(.expanded) nav:has(#answer) #check:disabled{display:none}

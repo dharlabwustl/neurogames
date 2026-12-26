@@ -8,6 +8,9 @@ button{font-size:14px}
 button[aria-pressed=true],#check{background:#86ead4;color:#081522}
 #reveal{border-color:#ffcf77;color:#ffcf77}
 #task,footer,details{color:#bdd3e5;font-size:14px}
+#field-visual{margin:10px 0 14px;max-width:310px;color:#bdd3e5}
+#field-visual svg{display:block;width:100%;height:auto;border:1px solid #304963;border-radius:14px;background:#0c1d2c}
+#field-visual figcaption{font-size:13px;margin-top:6px}
 #msg{min-height:28px;color:#ffda99}
 main{display:grid;grid-template-columns:minmax(0,1fr) 257px;gap:12px;padding:0;max-width:none;margin:10px 0}
 #scroll{overflow:auto;border:1px solid #304963;border-radius:14px}

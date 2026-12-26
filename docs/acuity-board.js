@@ -30,6 +30,7 @@ function select(i){
   study=false
   get('search').value=''
   get('task').textContent=model.task
+  if(typeof renderFieldVisual==='function')renderFieldVisual(model)
   const visible=visibleIndexes()
   get('previous').disabled=i===visible[0]
   get('next').disabled=i===visible[visible.length-1]

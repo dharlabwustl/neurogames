@@ -2,23 +2,19 @@ const {board,gradeBuild}=typeof module!=='undefined'?require('./pathway-model.js
 const levelRanges={essentials:[0,1],advanced:[2,3,4]}
 const boards=[
   board('Down and in · right eye',
-    "Adduct the right eye, then ask for downgaze. Trace the motor supply to its main depressor in this position.",
+    "Adduct the right eye, then ask for downgaze. Trace the voluntary vertical-gaze command through the caudal midbrain, the dorsal crossing and the contralateral CN IV output to the superior oblique.",
     [
-      ["nucleus","Left trochlear nucleus",0],
-      ["fasc","Left pre-crossing fascicle",1],
-      ["cross","Superior medullary velum crossing",2],
-      ["exit","Right dorsal midbrain exit",3],
-      ["nerve","Right trochlear nerve",4],
-      ["sinus","Lateral cavernous sinus wall",5],
-      ["fiss","Superior orbital fissure",11],
-      ["so","Right superior oblique",10],
-      ["pulley","Tendon through trochlea",9],
-      ["globe","Pull behind globe equator",8],
-      ["down","Right eye depresses in adduction",7]
+      ["fef","Frontal eye field · voluntary gaze initiation",0],
+      ["rimlf","Rostral interstitial nucleus of MLF (riMLF) · vertical saccadic gaze center",1],
+      ["nucleus","Left trochlear nucleus · caudal midbrain",2],
+      ["decussation","Decussation · superior medullary velum",3],
+      ["nerve","Contralateral trochlear nerve (CN IV) · dorsal midbrain exit",4],
+      ["muscle","Right superior oblique muscle",5],
+      ["down","Depression of the adducted right eye",6]
     ],
-    ["nucleus fasc cross exit nerve sinus fiss so pulley globe down"],
-    [["other0","Right trochlear nucleus"],["other1","Right inferior rectus"]],
-    "A left nuclear or right peripheral lesion can weaken the right superior oblique. The medial rectus adducts the eye first. Test inferior rectus depression in abduction."),
+    ["fef rimlf nucleus decussation nerve muscle down"],
+    [["other0","Ipsilateral trochlear nerve (CN IV)"],["other1","Abducens nucleus"],["other2","Inferior rectus muscle"],["other3","Oculomotor nerve (CN III)"],["other4","Superior rectus muscle"]],
+    "For this right-eye example, the left trochlear nucleus supplies the right superior oblique because CN IV fibres cross in the superior medullary velum before exiting dorsally. The muscle depresses the adducted eye; inferior rectus is the main depressor in abduction."),
   board('Vertical diplopia · head tilt',
     "A patient sees double on stairs. Follow the three-step findings to the suspected muscle, then explain the effect of tilting right.",
     [

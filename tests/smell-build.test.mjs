@@ -16,10 +16,24 @@ for(const model of boards){
 }
 test('Direct cortical access, amplification, feedback and distinct chemical senses',()=>{
   const [core,cilia,bulb,central,flavour]=boards
-  assert.ok(core.arrows.has('lateral:piriform')&&core.arrows.has('piriform:ofc'))
+  assert.ok(core.arrows.has('lateral:piriform')&&core.arrows.has('piriform:md')&&core.arrows.has('md:ofc')&&core.arrows.has('piriform:limbic'))
   assert.ok(cilia.arrows.has('clChannel:cl')&&cilia.arrows.has('boost:potential'))
   for(const key of ['lc:ne','band:ach','raphe:ser','feedback:bulb'])assert.ok(bulb.arrows.has(key))
   for(const key of ['piriform:ofc','piriform:md','md:ofc','aon:commissure','commissure:right'])assert.ok(central.arrows.has(key))
   for(const key of ['ortho:epithelium','retro:epithelium','five:sting','gustatory:flavour'])assert.ok(flavour.arrows.has(key))
   assert.ok(!flavour.arrows.has('five:smell'))
+})
+
+test('olfactory essentials matches the primary pathway and its two target branches',()=>{
+  const model=boards[0]
+  const cells=Object.values(model.layout).reverse()
+  const edges=[...model.arrows].map(pair=>pair.split(':').map(id=>cells.indexOf(id)))
+  assert.deepEqual([...model.arrows],[
+    'odor:receptor','receptor:fila','fila:plate','plate:bulb','bulb:tract','tract:lateral',
+    'lateral:piriform','piriform:md','md:ofc','piriform:limbic'
+  ])
+  assert.ok(gradeBuild(model,cells,edges).complete)
+  assert.deepEqual(Object.values(model.distractors),[
+    'Medial olfactory stria','Lateral geniculate nucleus','Trigeminal ganglion','Optic chiasm','Cochlear nerve'
+  ])
 })

@@ -32,13 +32,13 @@ test('macular paths preserve hemifields, eye-specific LGN layers and near-respon
   assert.ok(!near.arrows.has('cg:rectus'))
 })
 
-test('Essentials is a single route from cornea to V1 with two distractors',()=>{
+test('Essentials follows the central visual-acuity route with distractors',()=>{
   const [core]=boards
   assert.equal(core.title,'Essentials')
-  assert.equal(Object.keys(core.distractors).length,2)
-  const route='cornea lens cone bipolar ganglion nerve chiasm tract lgn radiations v1'.split(' ')
+  assert.equal(Object.keys(core.distractors).length,5)
+  const route='light optics cone bipolar ganglion nerve chiasm tract lgn radiations v1 association'.split(' ')
   assert.deepEqual([...core.arrows],route.slice(1).map((id,i)=>route[i]+':'+id))
-  assert.ok(core.task.includes('Use '+route.length+' names'))
+  assert.ok(core.task.includes('Visual acuity primarily assesses central'))
 })
 
 test('colour builds separate red–green, S-ON and luminance routes from naming',()=>{

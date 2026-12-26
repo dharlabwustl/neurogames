@@ -1,24 +1,30 @@
 const {board,gradeBuild}=typeof module!=='undefined'?require('./pathway-model.js'):PathwayModel
+const levelRanges={essentials:[0,3],advanced:[4,6]}
+
+const quadrantViews=[
+  {id:'upper-right',title:'Upper right quadrant',label:'upper right',tract:'Left optic tract',lgn:'Left lateral geniculate nucleus',radiation:'Left temporal Meyer loop',cortex:'Left lower calcarine bank',crossRetina:'Right inferior nasal retina',crossNerve:'Right optic nerve',stayRetina:'Left inferior temporal retina',stayNerve:'Left optic nerve',cross:'Crosses at chiasm',stay:'Stays left at chiasm',side:'left'},
+  {id:'lower-right',title:'Lower right quadrant',label:'lower right',tract:'Left optic tract',lgn:'Left lateral geniculate nucleus',radiation:'Left parietal radiation',cortex:'Left upper calcarine bank',crossRetina:'Right superior nasal retina',crossNerve:'Right optic nerve',stayRetina:'Left superior temporal retina',stayNerve:'Left optic nerve',cross:'Crosses at chiasm',stay:'Stays left at chiasm',side:'left'},
+  {id:'upper-left',title:'Upper left quadrant',label:'upper left',tract:'Right optic tract',lgn:'Right lateral geniculate nucleus',radiation:'Right temporal Meyer loop',cortex:'Right lower calcarine bank',crossRetina:'Left inferior nasal retina',crossNerve:'Left optic nerve',stayRetina:'Right inferior temporal retina',stayNerve:'Right optic nerve',cross:'Crosses at chiasm',stay:'Stays right at chiasm',side:'right'},
+  {id:'lower-left',title:'Lower left quadrant',label:'lower left',tract:'Right optic tract',lgn:'Right lateral geniculate nucleus',radiation:'Right parietal radiation',cortex:'Right upper calcarine bank',crossRetina:'Left superior nasal retina',crossNerve:'Left optic nerve',stayRetina:'Right superior temporal retina',stayNerve:'Right optic nerve',cross:'Crosses at chiasm',stay:'Stays right at chiasm',side:'right'}
+]
+
+function quadrantBoard(view){
+  const rows=[
+    ['target',view.title,0],
+    ['crossRetina',view.crossRetina,1],['crossNerve',view.crossNerve,2],['cross',view.cross,3],
+    ['tract',view.tract,4],['lgn',view.lgn,5],['radiation',view.radiation,6],['cortex',view.cortex,7],
+    ['stayRetina',view.stayRetina,8],['stayNerve',view.stayNerve,9],['stay',view.stay,10]
+  ]
+  return board('Essentials · '+view.title,
+    'Trace the '+view.label+' from visual space through each eye, the chiasm and the correct optic radiation to cortex. Build both retinal routes before they join the same post-chiasmal pathway.',
+    rows,
+    ['target crossRetina crossNerve cross tract lgn radiation cortex','target stayRetina stayNerve stay tract'],
+    [['other0',view.side==='left'?'Right optic tract':'Left optic tract'],['other1',view.label.includes('upper')?'Parietal radiation':'Temporal Meyer loop']],
+    'The '+view.label+' is represented on the opposite side of each retina. Nasal retinal fibres cross at the chiasm; temporal retinal fibres remain on the same side. Upper field information travels through temporal radiations to the lower calcarine bank, while lower field information travels through parietal radiations to the upper bank.')
+}
 
 const boards=[
-  board('Essentials',
-    "A target is above and to the patient’s right. Trace each eye separately until the fibres join, then follow the shared route to cortex.",
-    [
-      ["target","Upper right visual field",1],
-      ["rn","Right inferior nasal retina",6],
-      ["right","Right optic nerve",7],
-      ["cross","Crosses at chiasm",8],
-      ["lt","Left inferior temporal retina",12],
-      ["left","Left optic nerve",13],
-      ["stay","Stays left at chiasm",14],
-      ["tract","Left optic tract",9],
-      ["lgn","Left lateral geniculate nucleus",10],
-      ["loop","Left temporal Meyer loop",11],
-      ["cortex","Left lower calcarine bank",17]
-    ],
-    ["target rn right cross tract lgn loop cortex","target lt left stay tract"],
-    [["other0","Right optic tract"],["other1","Left parietal radiations"],["other2","Left upper calcarine bank"]],
-    "A left temporal radiation lesion can remove the upper right quadrant in both eyes. Monocular loss suggests a lesion before the chiasm; bitemporal loss suggests the chiasm. Compare both eyes before assigning a side."),
+  ...quadrantViews.map(quadrantBoard),
   board('Retina and optic disc',
     'Use the right eye only. Build four routes from fixation, a far temporal target and two nasal targets to the optic disc. For the nasal targets, choose points above and below the horizontal meridian outside the macula. Join the bundles at the disc and continue into the nerve.',
     [
@@ -76,4 +82,31 @@ const boards=[
     [['right','Right homonymous hemianopia'],['nasal','Binasal hemianopia'],['motor','Left facial nerve']],
     'Ask what changed: the eye, the side of space, or competition from a second target? A left field cut affects single targets in the left hemifield. Left extinction emerges with competing stimuli despite detection on either side alone. This comparison assumes reliable fixation and an adequate response.')
 ]
-if(typeof module!=='undefined')module.exports={boards,gradeBuild}
+
+function renderFieldVisual(model){
+  const figure=document.querySelector('#field-visual')
+  if(!figure)return
+  const view=quadrantViews.find(item=>model.title.endsWith(item.title))
+  if(!view){figure.hidden=true;return}
+  figure.hidden=false
+  const points={
+    'upper-right':'M120 24 H216 A24 24 0 0 1 240 48 V120 H120 Z',
+    'lower-right':'M120 120 H240 V192 A24 24 0 0 1 216 216 H120 Z',
+    'upper-left':'M24 48 A24 24 0 0 1 48 24 H120 V120 H24 Z',
+    'lower-left':'M24 120 H120 V216 H48 A24 24 0 0 1 24 192 Z'
+  }
+  figure.innerHTML='<svg viewBox="0 0 264 240" role="img" aria-labelledby="field-visual-title field-visual-desc">'+
+    '<title id="field-visual-title">'+view.title+' diagram</title>'+
+    '<desc id="field-visual-desc">A visual field divided into four quadrants. The '+view.label+' quadrant is highlighted for this game.</desc>'+
+    '<rect x="12" y="12" width="240" height="216" rx="34" fill="#102438" stroke="#456782" stroke-width="2"/>'+
+    '<path d="'+points[view.id]+'" fill="#86ead4" opacity=".8"/>'+
+    '<path d="M132 24 V216 M24 120 H240" stroke="#9bb4c9" stroke-width="1.5" stroke-dasharray="4 4"/>'+
+    '<circle cx="132" cy="120" r="5" fill="#ffda99" stroke="#081522" stroke-width="2"/>'+
+    '<text x="16" y="116" text-anchor="start" fill="#bdd3e5" font-size="11">patient’s right</text>'+
+    '<text x="248" y="116" text-anchor="end" fill="#bdd3e5" font-size="11">patient’s left</text>'+
+    '<text x="132" y="23" text-anchor="middle" fill="#bdd3e5" font-size="11">up</text>'+
+    '<text x="132" y="226" text-anchor="middle" fill="#bdd3e5" font-size="11">down</text>'+
+    '</svg><figcaption id="field-visual-caption">Highlighted target: '+view.title+'. Keep fixation at the centre.</figcaption>'
+}
+
+if(typeof module!=='undefined')module.exports={boards,gradeBuild,quadrantViews,renderFieldVisual}

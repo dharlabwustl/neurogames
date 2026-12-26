@@ -389,8 +389,9 @@ review before clinical teaching use. They are not instructions for performing te
 ### Visual acuity · free build
 
 The link in the visual acuity cell opens [Essentials and four detailed builds](docs/acuity-build.html).
-Essentials follows one simplified route from cornea to primary visual cortex,
-omitting intervening optical media, parallel outputs and recognition networks.
+Essentials follows the central/foveal route from light and optical focusing through
+the midget/parvocellular-biased retinal pathway, LGN, optic radiations, V1 and
+visual association cortex, with plausible parallel-path distractors.
 They use the saved acuity lesson and assignment: a simplified optical and
 ventral route with parallel retinal targets, bilateral macular hemifields,
 representative geniculate streams, and the near triad. Arrows indicate ordered

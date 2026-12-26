@@ -11,7 +11,9 @@ test('33 distinct manoeuvres have pathways and numbered sources',()=>{
     assert.ok(row.prompt && row.name && row.pathway && row.refs.length)
     for(const n of row.refs) assert.ok(examSources[n-1][1].startsWith('https://'))
   }
-  assert.match(readFileSync('docs/index.html','utf8'),/href="cranial-exam.html"/)
+  const index = readFileSync('docs/index.html','utf8')
+  assert.match(index,/href="cranial-exam.html"/)
+  assert.ok(index.indexOf('href="cranial-exam.html"') < index.indexOf('href="brachial-plexus.html"'))
 })
 test('search matches prompts, never concealed pathways',()=>{
   const find = query=>examRows.filter(row=>matchesExam(row,query)).map(row=>row.id)

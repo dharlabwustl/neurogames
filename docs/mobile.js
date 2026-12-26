@@ -81,75 +81,105 @@
       voiceButton.title='Voice input is not supported in this browser.'
       return
     }
+    let recognition=null
+    let listening=false
+    let transcript=''
+    function resetVoiceButton(){
+      voiceButton.textContent='🎙 Speak'
+      voiceButton.setAttribute('aria-pressed','false')
+    }
+    function placeVoiceTranscript(spoken){
+      const buttons=[...bank.querySelectorAll('button')]
+      const items=buttons.map(button=>({name:button.textContent.trim(),button}))
+      const match=VoiceInput?.findVoiceMatch(spoken,items)
+      if(!match){
+        voiceMessage('I heard “'+spoken+'”, but could not find that name. Try again or use the name buttons.')
+        return
+      }
+      const sourceRect=match.item.button.getBoundingClientRect()
+      const fallbackRect=voiceButton.getBoundingClientRect()
+      const source=sourceRect.width?sourceRect:fallbackRect
+      const target=grid.querySelector('.node.empty')
+      if(!target){
+        voiceMessage('There are no empty boxes left. Choose a box to replace.')
+        return
+      }
+      const targetId=target.id
+      match.item.button.click()
+      const nextTarget=grid.querySelector('#'+CSS.escape(targetId))
+      if(!nextTarget){
+        voiceMessage('Choose an empty box for that name.')
+        return
+      }
+      const targetRect=nextTarget.getBoundingClientRect()
+      nextTarget.click()
+      const placed=grid.querySelector('#'+CSS.escape(targetId))
+      if(placed)animateVoicePlacement(source,targetRect,match.item.name,placed)
+      voiceMessage('Placed “'+match.item.name+'”.')
+    }
+    function startRecognition(){
+      if(!listening)return
+      try{recognition.start()}
+      catch(error){setTimeout(startRecognition,120)}
+    }
     voiceButton.onclick=()=>{
       if(document.body.classList.contains('study')){
         voiceMessage('Resume the puzzle before using voice input.')
         return
       }
-      const recognition=new Recognition()
+      if(listening){
+        listening=false
+        voiceButton.textContent='Finishing…'
+        voiceMessage(transcript?'Finishing speech input…':'No name heard yet.')
+        recognition.stop()
+        return
+      }
+      recognition=new Recognition()
       recognition.lang=document.documentElement.lang||'en-US'
-      recognition.interimResults=false
+      recognition.continuous=true
+      recognition.interimResults=true
       recognition.maxAlternatives=3
-      let heardResult=false
-      let recognitionError=''
-      voiceButton.disabled=true
-      voiceButton.textContent='Listening…'
-      voiceMessage('Listening. Say the full name of a box, then pause.')
-      recognition.onstart=()=>voiceMessage('Listening. Say the full name of a box, then pause.')
+      transcript=''
+      listening=true
+      voiceButton.textContent='Stop speaking'
+      voiceButton.setAttribute('aria-pressed','true')
+      voiceMessage('Listening continuously. Say a full box name, then tap Stop speaking.')
+      recognition.onstart=()=>voiceMessage('Listening continuously. Say a full box name, then tap Stop speaking.')
       recognition.onresult=event=>{
-        heardResult=true
-        const alternatives=[...event.results[0]].map(result=>result.transcript)
-        const buttons=[...bank.querySelectorAll('button')]
-        const items=buttons.map(button=>({name:button.textContent.trim(),button}))
-        const matches=alternatives.map(text=>VoiceInput?.findVoiceMatch(text,items)).filter(Boolean)
-        const match=matches.sort((a,b)=>b.score-a.score)[0]
-        if(!match){
-          voiceMessage('I did not find that name. Try again or use the name buttons.')
-          return
-        }
-        const sourceRect=match.item.button.getBoundingClientRect()
-        const fallbackRect=voiceButton.getBoundingClientRect()
-        const source=sourceRect.width?sourceRect:fallbackRect
-        const target=grid.querySelector('.node.empty')
-        if(!target){
-          voiceMessage('There are no empty boxes left. Choose a box to replace.')
-          return
-        }
-        const targetId=target.id
-        match.item.button.click()
-        const nextTarget=grid.querySelector('#'+CSS.escape(targetId))
-        if(!nextTarget){
-          voiceMessage('Choose an empty box for that name.')
-          return
-        }
-        const targetRect=nextTarget.getBoundingClientRect()
-        nextTarget.click()
-        const placed=grid.querySelector('#'+CSS.escape(targetId))
-        if(placed)animateVoicePlacement(source,targetRect,match.item.name,placed)
-        voiceMessage('Placed “'+match.item.name+'”.')
+        const result=event.results[event.results.length-1]
+        transcript=[...result].map(item=>item.transcript).sort((a,b)=>b.length-a.length)[0].trim()
+        if(transcript)voiceMessage('Heard: “'+transcript+'”. Tap Stop speaking to place it.')
       }
       recognition.onerror=event=>{
-        recognitionError=event.error||'unknown'
+        const error=event.error||'unknown'
+        if(error==='no-speech'){
+          voiceMessage('Still listening. Say a full box name, then tap Stop speaking.')
+          return
+        }
         const messages={
           'not-allowed':'Microphone permission was denied. Allow the microphone and try again.',
           'service-not-allowed':'The browser speech service is unavailable. Check your connection or use Chrome/Edge.',
-          'no-speech':'No speech was detected. Tap Speak and say the full box name.',
           'audio-capture':'No microphone was found. Connect or enable a microphone and try again.',
           'network':'The speech service could not be reached. Check your connection and try again.',
           'language-not-supported':'English speech recognition is not supported by this browser.',
           'aborted':'Voice input was cancelled. Tap Speak to try again.'
         }
-        voiceMessage(messages[recognitionError]||'Voice input failed ('+recognitionError+'). Tap Speak to try again.')
+        listening=false
+        voiceMessage(messages[error]||'Voice input failed ('+error+'). Tap Speak to try again.')
       }
       recognition.onend=()=>{
-        if(!heardResult&&!recognitionError)voiceMessage('No speech was detected. Tap Speak and say the full box name.')
-        voiceButton.disabled=false
-        voiceButton.textContent='🎙 Speak'
+        if(listening){
+          setTimeout(startRecognition,120)
+          return
+        }
+        if(transcript)placeVoiceTranscript(transcript)
+        else voiceMessage('No name was heard. Tap Speak and try again.')
+        resetVoiceButton()
       }
       try{recognition.start()}
       catch(error){
-        voiceButton.disabled=false
-        voiceButton.textContent='🎙 Speak'
+        listening=false
+        resetVoiceButton()
         voiceMessage('Voice input could not start. Tap Speak to try again.')
       }
     }

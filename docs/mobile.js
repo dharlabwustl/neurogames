@@ -42,6 +42,96 @@
   find('#trail')?.parentElement.classList.add('phone-status')
   let compact = true
   let names
+  let voiceButton
+  function voiceMessage(text){
+    const status=find('#msg')||find('#help')
+    if(status)status.textContent=text
+  }
+  function animateVoicePlacement(sourceRect,targetRect,label,target){
+    if(!sourceRect.width||!sourceRect.height||!targetRect.width||!targetRect.height)return
+    const flight=document.createElement('button')
+    flight.type='button'
+    flight.className='voice-flight'
+    flight.textContent=label
+    flight.setAttribute('aria-hidden','true')
+    flight.style.left=sourceRect.left+'px'
+    flight.style.top=sourceRect.top+'px'
+    flight.style.width=Math.max(sourceRect.width,96)+'px'
+    flight.style.setProperty('--voice-dx',(targetRect.left-sourceRect.left)+'px')
+    flight.style.setProperty('--voice-dy',(targetRect.top-sourceRect.top)+'px')
+    document.body.append(flight)
+    target.classList.add('voice-landing')
+    flight.addEventListener('animationend',()=>{
+      flight.remove()
+      target.classList.remove('voice-landing')
+    },{once:true})
+  }
+  function addVoiceControl(){
+    if(!controls||!bank)return
+    voiceButton=document.createElement('button')
+    voiceButton.type='button'
+    voiceButton.id='voice'
+    voiceButton.className='quick voice-control'
+    voiceButton.textContent='🎙 Speak'
+    voiceButton.setAttribute('aria-label','Speak a name to place it on the grid')
+    controls.prepend(voiceButton)
+    const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition
+    if(!Recognition){
+      voiceButton.disabled=true
+      voiceButton.title='Voice input is not supported in this browser.'
+      return
+    }
+    voiceButton.onclick=()=>{
+      if(document.body.classList.contains('study')){
+        voiceMessage('Resume the puzzle before using voice input.')
+        return
+      }
+      const recognition=new Recognition()
+      recognition.lang=document.documentElement.lang||'en-US'
+      recognition.interimResults=false
+      recognition.maxAlternatives=3
+      voiceButton.disabled=true
+      voiceButton.textContent='Listening…'
+      voiceMessage('Say the name of a box.')
+      recognition.onresult=event=>{
+        const alternatives=[...event.results[0]].map(result=>result.transcript)
+        const buttons=[...bank.querySelectorAll('button')]
+        const items=buttons.map(button=>({name:button.textContent.trim(),button}))
+        const matches=alternatives.map(text=>VoiceInput?.findVoiceMatch(text,items)).filter(Boolean)
+        const match=matches.sort((a,b)=>b.score-a.score)[0]
+        if(!match){
+          voiceMessage('I did not find that name. Try again or use the name buttons.')
+          return
+        }
+        const sourceRect=match.item.button.getBoundingClientRect()
+        const fallbackRect=voiceButton.getBoundingClientRect()
+        const source=sourceRect.width?sourceRect:fallbackRect
+        const target=grid.querySelector('.node.empty')
+        if(!target){
+          voiceMessage('There are no empty boxes left. Choose a box to replace.')
+          return
+        }
+        const targetId=target.id
+        match.item.button.click()
+        const nextTarget=grid.querySelector('#'+CSS.escape(targetId))
+        if(!nextTarget){
+          voiceMessage('Choose an empty box for that name.')
+          return
+        }
+        const targetRect=nextTarget.getBoundingClientRect()
+        nextTarget.click()
+        const placed=grid.querySelector('#'+CSS.escape(targetId))
+        if(placed)animateVoicePlacement(source,targetRect,match.item.name,placed)
+        voiceMessage('Placed “'+match.item.name+'”.')
+      }
+      recognition.onerror=event=>voiceMessage(event.error==='not-allowed'?'Microphone permission was denied.':'Voice input was not understood.')
+      recognition.onend=()=>{
+        voiceButton.disabled=false
+        voiceButton.textContent='🎙 Speak'
+      }
+      recognition.start()
+    }
+  }
   function showNames(open) {
     drawer.classList.toggle('open',open)
     names.setAttribute('aria-expanded',String(open))
@@ -65,6 +155,10 @@
       }
     })
   }
+  const voiceScript=document.createElement('script')
+  voiceScript.src='voice-input.js'
+  voiceScript.onload=addVoiceControl
+  document.head.append(voiceScript)
   const more = action('More',()=>{
     const open = tools.classList.toggle('expanded')
     more.textContent = open ? 'Less' : 'More'

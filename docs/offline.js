@@ -6,7 +6,7 @@ const files = [
   'cranial-teaching.js', 'cranial-contrasts.js', 'cranial-maps.js',
   'acuity-assignment.js',
   'acuity-build.html','acuity-build.js','acuity-board.js',
-  'pathway-model.js','pathway-build.css','colour-build.html','colour-build.js',
+  'pathway-model.js','pathway-build.css','voice-input.js','colour-build.html','colour-build.js',
   'fields-build.html','fields-build.js',
   'smell-build.html','smell-build.js',
   'light-build.html','light-build.js',
